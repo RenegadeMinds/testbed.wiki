@@ -22,6 +22,7 @@ are equivalent to:
 
 To be more specific, the `blockData` parameter returns `moves` which is an array of `move` data. Here's one example:
 
+```json
 	{
 	  "block": {
 		"hash": "dda7eccde4857742e5000bd66cf72154ce26c22876582654bc8b8d78dadbce8c",
@@ -44,6 +45,7 @@ To be more specific, the `blockData` parameter returns `moves` which is an array
 	  ],
 	  "reqtoken": "1fba0f4f9e76a65b1f09f3ea40a59af8"
 	}
+```
 
 As such, when we say "moves" or "move", it is that data in `blockData` that we are referring to.
 
