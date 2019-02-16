@@ -2,10 +2,12 @@
 
 The forwardCallbackResult method is where the main XAYA game logic resides. Its signature is:
 
+```csharp
 	public static string forwardCallbackResult(string oldState, 
 		string blockData, 
 		string undoData, 
 		out string newData)
+```
 
 `oldState` is the current game state. It must be cast as a `GameState`.
 
