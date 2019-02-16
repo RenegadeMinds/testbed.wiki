@@ -32,7 +32,7 @@ Before doing any kind of development, make sure that you've backed up your walle
 
 # Xaya-cli vs. XAYA QT Console
 
-The examples here use xaya-cli from a console (command prompt/terminal) instead of using the QT wallet's console. 
+The examples here use [xaya-cli](xaya-cli) from a console (command prompt/terminal) instead of using the QT wallet's console. 
 
 For those unfamiliar, you can simply delete the "xaya-cli -regtest" from the beginning and the run the rest of the command in the QT console, e.g. the xaya-cli command:
 
@@ -46,11 +46,9 @@ One major advantage of using xaya-cli is that you can pipe output to a file. e.g
 
 	xaya-cli -regtest getbalance >mybalance.txt
 
-Also, should you wish, you can program against xaya-cli very easily, whereas remotely controlling a GUI application, such as the QT wallet, is very difficult. 
-
 # Firing Up Regtestnet
 
-To use regtestnet, you'll most likely want to work with the XAYA QT wallet and xaya-cli. If you haven't already, you can download that [here](https://github.com/xaya/xaya/releases).
+To use regtestnet, you'll need to download the XAYA QT wallet and xaya-cli. If you haven't already, you can download that [here](https://github.com/xaya/xaya/releases). (You still can use xaya-cli with the Electron wallet, which is most convenient when starting with XAYA.)
 
 Open a command prompt or terminal and navigate to the folder where you extracted the QT files.
 
@@ -62,7 +60,7 @@ The XAYA QT wallet program will open up and you'll have a zero CHI balance. You 
 
 ![Fire up regtestnet](img/XAYA%20QT%20wallet%20-regtest%20-server=1.png)
 
-You're now running your own regtestnet. 
+You're now running your own private regtestnet. 
 
 ## Multiple Peers in Your Regtestnet Network
 
@@ -112,7 +110,7 @@ That will output an address for you, e.g. "ceeABTxXdFaeL4eJKrAHqEatXXb7mwk1tS". 
 
 # Mine Some CHI
 
-When coins are mined, they are "immature" and cannot be spent until they become "mature" after 100 confirmation.
+When coins are mined, they are "immature" and cannot be spent until they become "mature" after 100 confirmations.
 
 Consequently, in order to get 1 block reward of coins that are spendable, you must mine at least 101 blocks. 
 
@@ -137,7 +135,7 @@ Here we see the Overview with 50 CHI available, and 5000 CHI immature.
 
 ![XAYA QT Overview 50 CHI.png](img/XAYA%20QT%20Overview%2050%20CHI.png)
 
-You can also check the Transactions tab and scroll to see that only 1 is fully confirmed.
+You can also check the Transactions tab and scroll to see that only 1 is fully mature (confirmed).
 
 ![XAYA QT Transactions](img/XAYA%20QT%20Transactions.png)
 
@@ -153,12 +151,12 @@ Depending upon your requirements, you may wish to create a small program that le
 
 There are times when a blockchain undergoes a reorg. These situations are difficult to deal with, but that hard work is all done for you through the [libxayagame](https://github.com/xaya/libxayagame/) library. 
 
-During the development of your game, you'll need to test your undo data, but this can't realistically be done on mainnet or testnet as you cannot predict when a reorg event will happen. Consequently, you must use regtestnet. You'll need the `invalidateblock` and `reconsiderblock` methods to do this.
+During the development of your game, you'll need to test your undo data, but this can't realistically be done on mainnet or testnet as you cannot predict when a reorg event will happen. Consequently, you **must** use regtestnet. You'll need the `invalidateblock` and `reconsiderblock` methods to do this.
 
 Your testing workflow will typically follow this pattern:
 
 1. Call the `invalidateblock` method
-2. Do some alternative moves in your game
+2. Do a move in your game
 3. Call the `generatetoaddress` method to mine the move in step #2 onto the blockchain
 4. Possibly repeat steps #2 and #3 to get more moves into the blockchain
 5. Call the `reconsiderblock` method
@@ -172,7 +170,7 @@ The `invalidateblock` and `reconsiderblock` methods take a blockhash as their pa
 
 ## Resetting Regtestnet
 
-To reset regtestnet, simply rename or delete the regtest folder in the data directory. 
+To reset regtestnet, simply rename or delete the regtest folder in the [data directory](data-directory). 
 
 # Summary
 
@@ -187,8 +185,10 @@ In this tutorial we looked at:
 
 # Where to Go from Here?
 
-There are other tutorials, but perhaps what would be most useful at this point is for you to create a regtestnet program that lets you mine new blocks in a controlled way. Using xaya-cli may be an option for you if you like using consoles. However, you may wish to create a program with a GUI. If so, you'll most likely want to use the RPC interface to issue commands directly to the daemon. There are 2 RPC tutorials to help you get started there:
+There are other tutorials, but perhaps what would be most useful at this point is for you to create a regtestnet program that lets you mine new blocks in a controlled way. Using xaya-cli may be an option for you if you like using consoles. However, you may wish to create a program with a GUI for convenience. If so, you'll most likely want to use the RPC interface to issue commands directly to the daemon. There are 2 RPC tutorials to help you get started there:
 
-- [XAYA RPC Methods](XAYA%20RPC%20Methods.md)
-- [RPC Windows C# Tutorial](RPC%20Windows%20C%23%20Tutorial/README.md)
+- [XAYA RPC Methods](XAYA-RPC-Methods)
+- [RPC Windows C# Tutorial](RPC-Windows-C%23-Tutorial)
+
+The RPC methods are the same ones used above as xaya-cli commands. 
 

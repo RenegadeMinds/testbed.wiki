@@ -29,7 +29,7 @@ Further, the Electron wallet contains 2 distinct wallets:
 - game.dat: Has no password. Meant for storing smaller amounts of CHI to play games
 - vault.dat: Is password protected. Meant for storing larger amounts of CHI
 
-Refer to the [Wallets](XAYA%20Electron%20Help/Top.md#Wallets) section of the [XAYA Electron Help](XAYA%20Electron%20Help) documentation for a more in depth description. 
+Refer to the [Wallets](Top#Wallets) section of the [XAYA Electron Help](Electron-Help) documentation for a more in depth description. 
 
 However, even if you do choose to use the Electron wallet, you should still download the QT wallet as it has some [**important tools** that you'll enjoy using](#XAYA-QT-Toolkit). 
 
@@ -40,6 +40,8 @@ The QT wallets are all standard wallets and very similar to the Bitcoin Core QT 
 If you choose to use a QT wallet during development, you can refer to the [Bitcoin Core help](https://bitcoin.org/en/bitcoin-core/help) for those parts that are common to both XAYA and Bitcoin. 
 
 You can also get help through the XAYA QT console by typing "help" or "help &lt;command&gt;".
+
+## Startup Flags
 
 However, when you run the QT wallet, you must set several flags or you won't be able to connect to it. Run the QT wallet or xayad with these flags (note that datadir is optional):
 
@@ -54,20 +56,26 @@ However, when you run the QT wallet, you must set several flags or you won't be 
 - -zmqpubrawtx=tcp://127.0.0.1:28332: See below
 - -zmqpubgameblocks=tcp://127.0.0.1:28332: See below
 
-For information about the ZeroMQ flags, refer to the Bitcoin documentation on it [here](https://github.com/bitcoin/bitcoin/blob/master/doc/zmq.md).
+For information about the ZeroMQ flags, refer to the Bitcoin documentation on it [here](https://github.com/bitcoin/bitcoin/blob/master/doc/zmq).
 
 By default, the wallet runs on mainnet. If you wish to use testnet or regtestnet, you can use 1 of these flags (but not both).
 
 - -testnet
 - -regtest
 
-### XAYA QT Toolkit
+### xaya.conf
+
+You can also set those flags in the xaya.conf file. It resides in the Xaya data directory. You can read more about the data directory in this [Bitcoin documentation](https://en.bitcoin.it/wiki/Data_directory); the only difference is changing "Bitcoin" to "Xaya" in the path.
+
+The configurations are the same as above, except you remove the "-" (dash). Use 1 per line.
+
+## XAYA QT Toolkit
 
 The XAYA QT wallet download includes useful tools that will make your life much easier and more enjoyable.
 
 The XAYA Command Line Interface (CLI), xaya-cli, is very useful for running commands quickly. You can think of this as a more convenient version of the QT wallet's console. 
 
-Here's a [quick tutorial on xaya-cli](xaya-cli.md) that you may wish to read later.
+Here's a [quick tutorial on xaya-cli](xaya-cli) that you may wish to read later.
 
 ## About xayad
 
@@ -79,7 +87,7 @@ You can develop your game using testnet or regtestnet, in which case you don't n
 
 For testnet CHI, you can mine some yourself or you can contact us to send you some.
 
-For regtestnet CHI, you must mine this yourself. Find out more about [regtestnet here](Regtestnet.md).
+For regtestnet CHI, you must mine this yourself. Find out more about [regtestnet here](Regtestnet).
 
 Both testnet and regtestnet are free, but at some point you will want to run your game on mainnet. You can purchase CHI on an exchange. See the [XAYA website](https://xaya.io/) for more information.
 
@@ -89,12 +97,12 @@ The libxayagame daemon does much of the heavy lifting that blockchain programmin
 
 - [libxayagame](https://github.com/xaya/libxayagame): The C++ source code
 - [libxayagame_wrapper](https://github.com/xaya/libxayagame_wrapper): A wrapper for libxayagame. Creates a statically linked library for Windows
-- [Precompiled binaries for Windows](XayaStateProcessor/): Statically linked library with all its dependencies
-- XAYAWrapper: A C# project that wraps the libxayagame DLL 
+- [Precompiled binaries for Windows](XayaStateProcessor): Statically linked library with all its dependencies
+- [XAYAWrapper](XAYAWrapper): A C# project that wraps the libxayagame DLL 
 
 You don't need to decide on this right now, but you will need to download whichever option you need when it comes time to start coding. 
 
-For information on GSPs and how libxayagame relates to the XAYA daemon and your game, see [libxayagame Component Relationships](libxayagame%20Component%20Relationships.md)
+For information on GSPs and how libxayagame relates to the XAYA daemon and your game, see [libxayagame Component Relationships](libxayagame-Component-Relationships)
 
 # RPC and JSON libraries
 

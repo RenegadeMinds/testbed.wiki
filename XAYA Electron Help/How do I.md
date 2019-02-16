@@ -25,7 +25,7 @@ Click in the side navigation panel for specific tasks.
 
 # Encrypt Vault Wallet
 
-It is STRONGLY recommended that you encrypt your vault wallet. This will help to 
+It is **STRONGLY** recommended that you encrypt your vault wallet. This will help to 
 keep the CHI and blockchain assets in it secure.
 
 You must back up your vault wallet after you encrypt it and ensure that you have 
@@ -43,10 +43,10 @@ manner that seeks to eliminate potential errors.
 
 1. If you have any coins in your vault wallet, send them all to your game 
 wallet. Check the "Subtract fee from amount?" checkbox. See [here for how to 
-send coins](#send). Similar for other blockchain assets, i.e. names. 
+send coins](Navigation#send). Similar for other blockchain assets, i.e. names. 
 Transfer 
 any names to your game wallet. See [here for how to transfer 
-names](#transfer-a-name).
+names](Navigation#transferring-a-name).
 
 2. Your empty vault wallet should look like this:  
    
@@ -80,13 +80,13 @@ correctly.
     
 9. Restart the wallet software.
     
-10. Ensure that the vault wallet is selected. See [here for how to select the vault wallet](#wallets).
+10. Ensure that the vault wallet is selected. See [here for how to select the vault wallet](Top#Wallets).
     
-11. Test your new password by clicking UNLOCK WALLET in the upper-right corner of the wallet on the [Overview screen](#overview) and entering your password. 
+11. Test your new password by clicking UNLOCK WALLET in the upper-right corner of the wallet on the [Overview screen](Navigation#overview) and entering your password. 
     
     ![unlock-wallet-button](img/unlock-wallet-button.png)
     
-12. If your wallet was successfully unlocked, you will see a message in the upper-right corner of the wallet on the [Overview screen](#overview).  
+12. If your wallet was successfully unlocked, you will see a message in the upper-right corner of the wallet on the [Overview screen](Navigation#overview).  
     
     ![wallet-unlocked-until](img/wallet-unlocked-until.png)
     
@@ -107,7 +107,7 @@ at step 1.
 
 If for any reason you want or need a new wallet, it's very simple to do.
 
-> This is simple for advanced users. If you aren't comfortable working outside of regular user folders, proceed with caution and always make backups of your wallets as described in <a href="Navigation.md#backing-up-your-wallets">Settings</a>.
+> This is simple for advanced users. If you aren't comfortable working outside of regular user folders, proceed with caution and always make backups of your wallets as described in [Settings](Navigation#backing-up-your-wallets).
 
 
 The XAYA Electron wallet has 2 wallets: a game wallet and a vault wallet. They 
@@ -169,7 +169,7 @@ result in the loss of your CHI and blockchain assets.
 There are 2 ways to back up your wallets.
 
 * [Use the back up feature in the XAYA Electron wallet to back them up to a safe 
-location](#backing-up-your-wallets) 
+location](Navigation#backing-up-your-wallets) 
 * [Manually back up your wallets by copying them to a safe 
 location](#manually-backing-up-wallets) 
 
@@ -185,12 +185,12 @@ you decide on what is right for you.
 ## Wallet Backup Feature
 
 The easiest way to back up your wallets is to use the backup feature in 
-[Settings](#settings).
+[Settings](Navigation#settings).
 
 ![wallet-backup-feature](img/wallet-backup-feature.png)
 
 [Click here for help with the built-in backup 
-feature](#backing-up-your-wallets).
+feature](Navigation#backing-up-your-wallets).
 
 > Unless you are comfortable with manual backups, you should only use the built-in backup feature.
 
@@ -297,7 +297,7 @@ exchange listings.
 # Get an Account Name
 
 Names are used as accounts inside of games. See [Create 
-Names](#create-names) 
+Names](Navigation#create-names) 
 for information on how to create your own names.
 
 — [Top](#top) — [Encrypt Vault Wallet](#Encrypt-vault-wallet) — [Get a New Wallet](#Get-a-new-wallet) — [Back up wallets](#Back-up-wallets) — [Buy CHI](#Buy-chi) — [Get an Account Name](#Get-an-account-name) — [Transfer a Name](#Transfer-a-name) — [Mine CHI](#Mine-chi) — [Get Support](#Get-support) — [Fix Stuck Wallet](#Fix-stuck-wallet) — 
@@ -309,7 +309,7 @@ name to another person using one of their CHI addresses.
 
 To transfer a name:
 
-1. Click [My Names](#my-names) in the left-side navigation.
+1. Click [My Names](Navigation#my-names) in the left-side navigation.
 
 2. Find the name that you wish to transfer.
 
@@ -334,7 +334,7 @@ Your name will remain in your wallet while the transfer is being confirmed. Once
 it is confirmed, it will disappear.
 
 Once you have transferred the name to your other wallet, you can check [My 
-Names](#my-names) or [Transactions](#transactions) in that wallet.
+Names](Navigation#my-names) or [Transactions](Navigation#transactions) in that wallet.
 
 — [Top](#top) — [Encrypt Vault Wallet](#Encrypt-vault-wallet) — [Get a New Wallet](#Get-a-new-wallet) — [Back up wallets](#Back-up-wallets) — [Buy CHI](#Buy-chi) — [Get an Account Name](#Get-an-account-name) — [Transfer a Name](#Transfer-a-name) — [Mine CHI](#Mine-chi) — [Get Support](#Get-support) — [Fix Stuck Wallet](#Fix-stuck-wallet) — 
 
@@ -360,7 +360,7 @@ There are different reasons why your wallet may get stuck synchronising.
 
 Advanced users may wish to run the wallet from the command line with a "-reindex" and/or "-rescan" option. 
 
-You can also delete the blockchain data and resynchronise. See [Delete Chain](#delete-chain) for more information.
+You can also delete the blockchain data and resynchronise. See [Delete Chain](Navigation#delete-chain) for more information.
 
 — [Top](#top) — [Encrypt Vault Wallet](#Encrypt-vault-wallet) — [Get a New Wallet](#Get-a-new-wallet) — [Back up wallets](#Back-up-wallets) — [Buy CHI](#Buy-chi) — [Get an Account Name](#Get-an-account-name) — [Transfer a Name](#Transfer-a-name) — [Mine CHI](#Mine-chi) — [Get Support](#Get-support) — [Fix Stuck Wallet](#Fix-stuck-wallet) — 
 

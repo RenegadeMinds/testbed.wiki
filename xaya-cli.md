@@ -26,7 +26,9 @@ You don't need to run the XAYA QT wallet to use xaya-cli. It will work with the 
 
 	xaya-qt -server=1
 
-On the other hand, the Electron wallet does run as a server by default. It's pre-configured to work with games. If you've not already got the Electron wallet running, start it. 
+> For more information about flags, see [Startup Flags in Prerequisites](Prerequisites#startup-flags) and [Daemon Flags](Daemon-Flags).
+
+On the other hand, the Electron wallet does run as a server by default. It's pre-configured to work with games. If you've not already got the Electron wallet running, start it up. 
 
 # Let's Get Started!
 
@@ -58,7 +60,7 @@ The `[options]` are from the help that you just viewed. For many operations we d
 
 As above, these are safe commands and you won't do any damage by using them. We'll warn you for commands that have real consequences. 
 
-To interact with XAYA with zero fear, you can run regtestnet. See the [Getting Started with Regtestnet](Regtestnet.md) tutorial for information about that. For now, we return back to the real world mainnet.
+To interact with XAYA with zero fear, you can run regtestnet. See the [Getting Started with Regtestnet](Regtestnet) tutorial for information about that. For now, we return back to the real world mainnet.
 
 ## Options vs. Commands
 
@@ -92,7 +94,7 @@ You can also check the [Bitcoin documentation](https://bitcoin.org/en/developer-
 
 ## Continuing on...
 
-Whether or not you need options will in part depend upon the wallet software that you are running (Electron vs. QT) and any starting parameters that were passed to the wallet software when it started up, or any parameters that were passed to the wallet from inside the xaya.conf file in the data directory. You can find the data directory here on Windows, Linux, and Mac OS X, respectively:
+Whether or not you need options will in part depend upon the wallet software that you are running (Electron vs. QT) and any starting parameters that were passed to the wallet software when it started up, or any parameters that were passed to the wallet from inside the xaya.conf file in the [data directory](Data-Directory). You can find xaya.conf in the data directory here on Windows, Linux, and Mac OS X, respectively:
 
 	%appdata%\Xaya\xaya.conf
 	~/.xaya/xaya.conf
@@ -100,7 +102,7 @@ Whether or not you need options will in part depend upon the wallet software tha
 
 ## Dealing with Wallets
 
-When working with real wallets, such as the Electron game wallet, we must specify which wallet to use with the `-rpcwallet=&lt;walletname&gt;` flag. The following command gets the balance from the game wallet and vault wallet, respectively.
+When working with real wallets, such as the Electron game wallet, we must specify which wallet to use with the `-rpcwallet=<walletname>` flag. The following command gets the balance from the game wallet and vault wallet, respectively.
 
 	xaya-cli -rpcwallet=game.dat getbalance
 	xaya-cli -rpcwallet=vault.dat getbalance
@@ -129,7 +131,7 @@ You can unload the default QT wallet as shown below:
 
 # Some Cooler Stuff You Can Do
 
-Now that we've looked a bit at wallets, let's do some cooler stuff starting with backing up a wallet. For this, we must specify the wallet to back up with a xaya-cli option, e.g. "-rpcwallet=game.dat". We must also specify a complete path, e.g. "C:\XAYA Backups\MyFirstBackup.dat". Make certain that the folder exists.
+Now that we've looked a bit at wallets, let's do some cooler stuff starting with **backing up a wallet**. For this, we must specify the wallet to back up with a xaya-cli option, e.g. "-rpcwallet=game.dat". We must also specify a complete path, e.g. "C:\XAYA Backups\MyFirstBackup.dat". Make certain that the folder exists.
 
 	xaya-cli -rpcwallet=game.dat backupwallet "C:\XAYA Backups\MyFirstBackup.dat"
 
@@ -158,9 +160,9 @@ The arguments are:
 - Name: "p/Bugs Bunny"
 - Value: "{}"
 
-The name must have a namespace. For player accounts this is "p/". Everything after that is the "name" per se. 
+The name must have a namespace. For player accounts this is "p/". Everything after that is the "name" per se. Refer to [Name and Value Restrictions](https://github.com/xaya/xaya_docs/blob/master/blockchain.md#name-and-value-restrictions-) for more information. 
 
-The value must be valid JSON. In this case we simply send an empty value. There's no reason to do more than that if the goal is to simply register a name. However, it could include an initial move in a game. 
+The value must be valid JSON. In this case we simply send an empty value. There's no reason to do more than that if the goal is to simply register a name. However, it could include an initial move in a game. (Refer to [Moves](https://github.com/xaya/xaya_docs/blob/master/games.md#moves-) for the "move" specification.)
 
 The return value for that command was "1e57a1136711e008f5046025613c1835515eb7adf175a15bab8a52b3eec28e5f". You can verify this on the XAYA blockchain by using xaya-cli, or you can check the XAYA blockchain explorer [here](https://explorer.xaya.io/tx/1e57a1136711e008f5046025613c1835515eb7adf175a15bab8a52b3eec28e5f).
 
@@ -170,11 +172,11 @@ As mentioned above, you can get more help on the `name_register` operation with 
 
 # Summary
 
-We've taken a slow journey into examining xaya-cli. We walked through different kinds of examples. In some examples we used options for xaya-cli and in others we didn't need any options. We looked at several generic commands that are also found in Bitcoin. We also looked at some commands that are specific to XAYA. 
+We've taken a leisurely journey into examining xaya-cli. We walked through different kinds of examples. In some examples we used options for xaya-cli and in others we didn't need any options. We looked at several generic commands that are also found in Bitcoin. We also looked at some commands that are specific to XAYA. 
 
 The techniques you learned above through examples can be applied more generally. Check the documentation for the options and commands as shown above. 
 
-Remember to check the [regtestnet tutorial](Regtestnet.md) to find out how you can experiment in a private blockchain without fear of making a mistake. 
+Remember to check the [regtestnet tutorial](Regtestnet) to find out how you can experiment in a private blockchain without fear of making a mistake. 
 
 
 
