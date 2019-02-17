@@ -62,7 +62,7 @@ Open up another command prompt or terminal and navigate again to the xayad folde
 
 # xaya-cli and curl
 
-Now that we have the daemon running, we'll use the XAYA Command Line Interface (xaya-cli) or curl to issue commands. It's very easy and you'll learn along the way. 
+Now that we have the daemon running, we'll use the XAYA Command Line Interface (xaya-cli) or curl to issue commands. It's very easy and you'll learn along the way. For XAYA, you'll find that xaya-cli is far easier than curl. 
 
 # Check the Network
 
@@ -186,7 +186,7 @@ If you wish to purchase CHI (i.e. real CHI on mainnet), see our [website](https:
 
 Names are the core of XAYA. Only **YOU** can control your name and do moves in games. Creating names is very easy.
 
-In your command prompt, issue a command like this where "<my name>" is your chosen name:
+In your command prompt, issue a command like this where "\<my name\>" is your chosen name:
 
 	xaya-cli name_register "p/<my name>" "{}"
 
@@ -206,17 +206,17 @@ Congratulations! You've immortalised yourself on the XAYA blockchain!
 
 Now that you have a name, it's time to say hello!
 
-Try running the following command.
+Try running the following command with the name you registered above.
 
-	xaya-cli name_upgade "p/<your name>" "{\"g\":{\"helloworld\":{\"m\":\"Hello everybody!\"}}}"
+	xaya-cli name_upgade "p/<my name>" "{\"g\":{\"helloworld\":{\"m\":\"Hello everybody!\"}}}"
 
 Note how the value is escaped with back slashes. 
 
 # Show Your Name
 
-Now we can look at what you did above. Try running the following command.
+Now we can look at what you did above. Try running the following command with your name.
 
-	xaya-cli name_show "p/<yourname>"
+	xaya-cli name_show "p/<my name>"
 
 Run that and you should see some information about your name along with the value you set for it.
 
