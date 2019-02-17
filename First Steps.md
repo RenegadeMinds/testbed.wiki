@@ -1,4 +1,4 @@
-# XAYA in a Nutshell
+# First Steps Tutorial
 
 XAYA is a platform that enables true blockchain gaming. Fully decentralised autonomous universes running without servers and virtually unstoppable. 
 
@@ -33,6 +33,8 @@ There are 3 main components to a XAYA application or game.
 1. XAYA daemon
 2. Game state processor
 3. Front end
+
+![3 main parts](img/XAYA-3-main-parts.png)
 
 **The daemon (xayad)** is responsible for the blockchain portion of a XAYA game. It processes transactions, such as when Alice sends a ChessX move. xayad also provides the entire blockchain database so that everyone can see what happened with perfect transparency. 
 
