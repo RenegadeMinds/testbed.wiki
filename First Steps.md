@@ -4,7 +4,7 @@ XAYA is a platform that enables true blockchain gaming. Fully decentralised auto
 
 For minimal fees, people can create unique names and update them with a value. These are stored on the XAYA blockchain where anyone can see them. Only the person who created a name has its private key and can update it. 
 
-For example, Alice created her name "p/ALICE". It cost a total of 0.010413 CHI. 0.01 CHI is stored in Alice's new name, and 0.000413 CHI covers the transaction fee. Now, she can update her name with any value she pleases. 
+For example, [Alice created her name "p/ALICE"](https://explorer.xaya.io/tx/28d489d22ec3908978ce678746ad270a60254d8edd4a978d286d1251ebfb8043). It cost a total of 0.010413 CHI. 0.01 CHI is stored in Alice's new name, and 0.000413 CHI covers the transaction fee, which is variable. Now, she can update her name with any value she pleases. 
 
 These name values can be used for moves or orders or items or virtually anything in games. 
 
