@@ -3,13 +3,24 @@
 There are different moving parts to a game running on the XAYA platform. The following is a "concept" checklist for you to check off as you master those different concepts. It is arranged in order. The first elements are required before you can do anything. Many of them are very simple or even trivial, but they are required. Later down the list you can find more complex and difficult concepts that need to be mastered. 
 
 1. ⚪ [Familiarise yourself with the basic architecture]()
+1. ⚪ [Learn about xayad]()
+	1. ⚪ [Learn xayad flags]()
+	1. ⚪ [Configure and run xayad with flags]()
 1. ⚪ [Learn about XAYA RPC methods]()
+	1. ⚪ [name_list]()
+	1. ⚪ [name_register]()
+	1. ⚪ [name_update]()
+	1. ⚪ [others]()
 1. ⚪ [Learn about xaya-cli]()
 1. ⚪ [Use XAYA RPC methods live on the blockchain]()
-1. ⚪ 
-1. ⚪ 
-1. ⚪ 
-1. ⚪ 
+	1. ⚪ [name_list]()
+	1. ⚪ [name_register]()
+	1. ⚪ [name_update]()
+	1. ⚪ [others]()
+1. ⚪ []()
+1. ⚪ []() 
+1. ⚪ []()
+1. ⚪ []() 
 1. ⚪ []()
 1. ⚪ []()
 1. ⚪ []()
