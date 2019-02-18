@@ -6,7 +6,7 @@ There are different moving parts to a game running on the XAYA platform. The fol
 1. 🔲 [Learn about XAYA RPC methods]()
 1. 🔲 [Learn about xaya-cli]()
 1. 🔲 [Use XAYA RPC methods live on the blockchain]()
-1. 🔲 []()
+1. 🔲 [Write a AAA+ MMORPG on XAYA]()
 1. 🔲 []()
 1. 🔲 []()
 1. 🔲 []()
