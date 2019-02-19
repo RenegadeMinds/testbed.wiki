@@ -18,7 +18,7 @@ There are different moving parts to a game running on the XAYA platform. The fol
 	1. ⚪ [name_register]()
 	1. ⚪ [name_update]()
 	1. ⚪ [others]()
-1. ⚪ [Write an RPC utility]()
+1. ⚪ [Write an RPC utility for regtest]()
 1. ⚪ []()
 1. ⚪ []()
 1. ⚪ []()
