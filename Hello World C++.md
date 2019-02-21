@@ -69,7 +69,7 @@ Hello World will run as a daemon, and in order for us to connect to our Hello Wo
 - storage_type: The type of storage to use for game data  (memory, sqlite or lmdb)
 - datadir: The base data directory for game data (will be extended by the game ID and chain); must be set if --storage_type is not memory
 
-We're using the Google Flags libary (gflags) for these. It provides various "DEFINE_xxx" methods. Each has 3 parameters:
+We're using the Google Flags libary ([gflags](https://gflags.github.io/gflags/)) for these. It provides various "DEFINE_xxx" methods. Each has 3 parameters:
 
 1. Variable name
 1. Variable value
@@ -128,10 +128,9 @@ In there we get our `GameStateData` into a string buffer, then store it in a JSO
 
 # Write the GetInitialStateInternal Method
 
-Next, our `GetInitialStateInternal` is similarly quite easy. It decides which chain to run on and which block to start at. It's only ever used once, but it's critical to get it right. 
+Next, our `GetInitialStateInternal` is similarly quite easy. It decides which chain to run on and which block to start at. It's only ever used once, but it's critical to get it right. We don't want to start at block 1 because then we need to look at every block before the game starts. 
 
 Start writing that method as shown below.
-
 
 ```c++
 xaya::GameStateData
@@ -139,11 +138,11 @@ GetInitialStateInternal (unsigned& height, std::string& hashHex) override
 { }
 ```
 
+Again, `GetInitialStateInternal` overrides the `GetInitialStateInternal` method in xaya::CachingGame similar to how `GameStateToJson` did above.  
 
 ## Choose Which Chain to Run On
 
 In `GetInitialStateInternal` we'll decide which chain our Hello World game will run on, i.e. mainnet, testnet, or regtest. We'll use the xaya::Chain enumeration to choose. Add in a switch case block as shown below. 
-
 
 ```c++
 switch (GetChain ())
@@ -168,7 +167,11 @@ The `GetChain` method detects which chain we're on, i.e. mainnet, testnet, or re
 - --xaya_rpc_url="http://user:password@localhost:18396"
 - --xaya_rpc_url="http://user:password@localhost:18493"
 
-With that decided, we set the height and hashHex values. The height is the block height that we want our game to start at. This should be the highest possible block height that is prior to any moves being made in our game. The hashHex is the block hash for that block. You can look up the block hash at https://explorer.xaya.io/. We're going to start our game at [block 555,555](https://explorer.xaya.io/block/555555). 
+With that decided, we set the height and hashHex values. 
+
+The height is the block height that we want our game to start at. This should be the highest possible block height that is prior to any moves being made in our game. There's no sense in processing blocks with no game data in them. 
+
+The hashHex is the block hash for that block. You can look up the block hash at https://explorer.xaya.io/. We're going to start our game at [block 555,555](https://explorer.xaya.io/block/555555). 
 
 Go ahead and add that to the mainnet case as shown below.
 
@@ -180,7 +183,7 @@ case xaya::Chain::MAIN:
 	break;
 ```
 
-Fill in the values for testnet and regtest. You can leave them blank if you wish as we won't be using them. In a real game, you would have to fill in those values because you would need to use testnet and regtest during development. 
+You can fill in the values for testnet and regtest or leave them blank if you wish as we won't be using them. In a real game, you would have to fill in those values because you would need to use testnet and regtest during development. We'll look at testnet and [regtest](Regtestnet) in other tutorials. 
 
 Since the initial state is only run once, and we need to have a valid value for our GameStateData, return a simple, valid JSON string as shown below. 
 
