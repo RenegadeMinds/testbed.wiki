@@ -61,7 +61,8 @@ Now we can add code to our anonymous namespace.
 
 # Define Connection Variables
 
-In order to connect to the daemon, we need several flags. 
+Hello World will run as a daemon, and in order for us to connect to our Hello World daemon, we need several flags. We'll pass these flags to the daemon as command line arguments when we run it. 
+
 - xaya_rpc_url: URL at which Xaya Core's JSON-RPC interface is available
 - game_rpc_port: The port at which the game daemon's JSON-RPC server will be start (if non-zero). 
 - enable_pruning: If non-negative (including zero), enable pruning of old undo data and keep as many blocks as specified by the value
