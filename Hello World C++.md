@@ -390,7 +390,7 @@ The flags we listed above are now populated with the appropriate values.
 
 We must check for errors in our flags. 
 
-We must have a correct RPC URL. You can write code to do thorough error checking or copy and paste the check here.
+We must have a correct RPC URL. You can write code to do thorough error checking or copy and paste the following check into your main method.
 
 ```c++
 if (FLAGS_xaya_rpc_url.empty ())
@@ -408,7 +408,7 @@ libxayagame can use 3 different types of storage:
 
 Memory doesn't require a data directory, but the other 2 do. Let's check for an error there. The strings for each are as above, but lower case. 
 
-Write some code to check or copy and paste the following code. 
+Write some code to check or copy and paste the following code into your main method. 
 
 ```c++
 if (FLAGS_datadir.empty () && FLAGS_storage_type != "memory")
@@ -421,7 +421,7 @@ if (FLAGS_datadir.empty () && FLAGS_storage_type != "memory")
 
 ## Wire Up and Set a Daemon Configuration
 
-libxayagame expects a configuration. Copy and paste the following.
+libxayagame expects a daemon configuration. Copy and paste the following into your main method.
 
 	xaya::GameDaemonConfiguration config;
 
@@ -439,15 +439,19 @@ We'll fill the configuration with data from our flags. Write code to fill the fl
 	  config.DataDirectory = FLAGS_datadir;
 ```
 
-**NOTE:** The configuration requires an RPC server type. It is set as follows. 
+### RPC Server Type
+
+**NOTE:** The configuration requires an RPC server type but we didn't have a flag set for it because it's an enumeration. It is set as follows. 
 	
 ```c++
 	config.GameRpcServer = xaya::RpcServerType::HTTP;
 ```
 
-## Instantiate an Instance of Your HelloWorld Class
+In your own game you can use TCP, i.e. `xaya::RpcServerType::TCP`. However, in Hello World we use HTTP. 
 
-It's time to put our HelloWorld class to work. Instantiate an instance of it now. 
+## Instantiate Your HelloWorld Class
+
+The HelloWorld class is all the game logic. It's time to put it to work. Create an instance of it now. 
 	  
 ```c++
 	  HelloWorld logic;
@@ -470,13 +474,13 @@ Our game logic is our **`HelloWorld` class**.
 ## Start libxayagame
 
 Copy and paste the following at the end of your main method.
-	  
+
 ```c++
 	  const int res = xaya::DefaultMain (config, "helloworld", logic);
 	  return res;
 ```
 
-Connecting to libxayagame is a blocking operation, so `return res;` will never be reached<!-- unless the user presses CTRL+C -->. 
+Connecting to libxayagame is a blocking operation, so `return res;` will never be reached. 
 
 CONGRATULATIONS! You can now compile and run your Hello World application. It will run like a daemon now. 
 
