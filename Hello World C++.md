@@ -138,11 +138,11 @@ GetInitialStateInternal (unsigned& height, std::string& hashHex) override
 { }
 ```
 
-Again, `GetInitialStateInternal` overrides the `GetInitialStateInternal` method in xaya::CachingGame similar to how `GameStateToJson` did above.  
+Again, `GetInitialStateInternal` overrides the `GetInitialStateInternal` method in `xaya::CachingGame` similar to how `GameStateToJson` did above.  
 
 ## Choose Which Chain to Run On
 
-In `GetInitialStateInternal` we'll decide which chain our Hello World game will run on, i.e. mainnet, testnet, or regtest. We'll use the xaya::Chain enumeration to choose. Add in a switch case block as shown below. 
+In `GetInitialStateInternal` we'll decide which chain our Hello World game will run on, i.e. mainnet, testnet, or regtest. We'll use the `xaya::Chain` enumeration to choose. Add in a switch case block as shown below. 
 
 ```c++
 switch (GetChain ())
@@ -191,11 +191,11 @@ Since the initial state is only run once, and we need to have a valid value for 
 return "{}";
 ```
 
-That's the end of GetInitialStateInternal. We now turn our attention to the meaty goodness of processing "moves" in the game. 
+That's the end of `GetInitialStateInternal`. We now turn our attention to the meaty goodness of processing "moves" in the game. 
 
 # Write the UpdateState Method
 
-The `UpdateState` method iterates over the various players in our game and creates a game state. Game states are representations of what the game world looks like at a particular block height. 
+The `UpdateState` method iterates over the various players in our game and creates a game state. Game states are representations of what the game world looks like at a particular "time" or block height. (See [Time on the Blockchain](Blockchain-Basics#time-on-the-blockchain) for more information about it.)
 
 Wire up your `UpdateState` method as shown below.
 
