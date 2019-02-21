@@ -11,22 +11,36 @@ In this tutorial we're going to build a Hello World console application in C++ f
 
 Our application will incorporate libxayagame and will run as a daemon. In another command prompt or terminal, we'll send moves to the game and retrieve the results, which mimics a "front end" as it were. 
 
-Download the code and ancillary files [here](helloworld.zip). There are some extra files to help with compilation and running for people that need them. 
+# What Does Hello World Do?
+
+The Hello World game that you're about to write does 1 simple thing: give people a way to say "Hello!" and then return a list of the last message that they sent. No more. No less. 
+
+# Download the Code
+
+Download just the [source code here](helloworld.zip).
+
+Download the [source code and precompiled binaries for Windows here](HelloWorld-exe+dependencies.zip).
+
+There are some extra files/scripts to help with compilation and running. 
 
 # Create helloworld.cpp and Add Includes
 
 Open up your text editor and create a helloworld.cpp file. Next, add in these includes:
 
-	#include <xayagame/defaultmain.hpp>
 
-	#include <gflags/gflags.h>
-	#include <glog/logging.h>
+```c++
+#include <xayagame/defaultmain.hpp>
 
-	#include <json/json.h>
+#include <gflags/gflags.h>
+#include <glog/logging.h>
 
-	#include <cstdlib>
-	#include <iostream>
-	#include <sstream>
+#include <json/json.h>
+
+#include <cstdlib>
+#include <iostream>
+#include <sstream>
+
+```
 
 "xayagame/defaultmain.hpp" adds in libxayagame. This is the core daemon that processes game states for you. 
 
