@@ -67,7 +67,7 @@ Hello World will run as a daemon, and in order for us to connect to our Hello Wo
 - game_rpc_port: The port at which the game daemon's JSON-RPC server will be start (if non-zero). 
 - enable_pruning: If non-negative (including zero), enable pruning of old undo data and keep as many blocks as specified by the value
 - storage_type: The type of storage to use for game data  (memory, sqlite or lmdb)
-- datadir: base data directory for game data (will be extended by the game ID and chain); must be set if --storage_type is not memory
+- datadir: The base data directory for game data (will be extended by the game ID and chain); must be set if --storage_type is not memory
 
 We're using the Google Flags libary (gflags) for these. It provides various "DEFINE_xxx" methods. Each has 3 parameters:
 
@@ -89,7 +89,9 @@ Next, change `xaya_rpc_url` and `game_rpc_port` according to your environment. L
 
 # Create the HelloWorld Class
 
-Our `HelloWorld` class inherits from `xaya::CachingGame`. Let's add it.
+Our HelloWorld class contains all the game logic. In our `main` method, we'll instatiate an instance of HelloWorld and pass that to libxayagame. libxayagame will understand everything in HelloWorld, process it, and return values for us, i.e. new game states. 
+
+The `HelloWorld` class inherits from `xaya::CachingGame`. `CachingGame` is an easy way to create simple games. It's main advantage is that we don't need to create any undo data, which we'll look at in a future tutorial. Let's add the `HelloWorld` class now.
 
 ```c++
 class HelloWorld : public xaya::CachingGame
@@ -100,16 +102,15 @@ class HelloWorld : public xaya::CachingGame
 
 We're going to add 3 methods to this class.
 
-1. GetInitialStateInternal
-1. UpdateState
-1. GameStateToJson
+1. GetInitialStateInternal: Sets the starting point on the blockchain
+1. UpdateState: Receives the previous game state and updates it
+1. GameStateToJson: A simple helper method
 
 # Write the GameStateToJson Method
 
 `GameStateToJson` is the simplest, so let's add it to our `HelloWorld` class first. 
 
 While we may not strictly need this method in our Hello World game, it's nice to have. Copy and paste it into our `HelloWorld` class.
-
 
 ```c++
 GameStateToJson (const xaya::GameStateData& state) override
@@ -120,7 +121,6 @@ GameStateToJson (const xaya::GameStateData& state) override
 	return jsonState;
 }
 ```
-
 
 In there we get our GameStateData into a string buffer, then store it in a JSON value and return the JSON. This makes dealing with our GameStateData easier to handle because it's now just a big bunch of key/value pairs stored in JSON. 
 
