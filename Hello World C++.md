@@ -482,7 +482,7 @@ Copy and paste the following at the end of your main method.
 
 Connecting to libxayagame is a blocking operation, so `return res;` will never be reached. 
 
-CONGRATULATIONS! You can now compile and run your Hello World application. It will run like a daemon now. 
+**CONGRATULATIONS!** You can now compile and run your Hello World daemon.  
 
 # Compile Hello World
 
@@ -567,7 +567,7 @@ With those files copied, all our dependencies are covered, and we can run Hello 
 
 # Run Hello World
 
-Our Hello World application needs several parameters to be set. Recall from [Set Flags](#set-flags) above that we have 5 flags that we set:
+Our Hello World daemon needs several parameters to be set. Recall from [Set Flags](#set-flags) above that we have 5 flags that we set:
 
 - FLAGS_xaya_rpc_url
 - FLAGS_game_rpc_port
