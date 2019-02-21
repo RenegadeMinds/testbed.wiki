@@ -15,7 +15,7 @@ This distributed ledger is composed of individual "blocks" that are cryptographi
 While Bitcoin is mainly used for financial transactions, blockchain technology is more versatile. Blocks can contain other data. Namecoin is the first fork of Bitcoin. From the Namecoin website:
 
 > _Bitcoin frees money – Namecoin frees DNS, identities, and other technologies._
-
+>
 > **Namecoin** was the first fork of [Bitcoin](https://bitcoin.org/) and still is one of the most innovative “altcoins”. It was first to implement [merged mining](https://bitcoin.stackexchange.com/questions/273/how-does-merged-mining-work) and a [decentralized DNS](https://bit.namecoin.org/). **Namecoin** was also the first solution to [Zooko’s Triangle](https://en.wikipedia.org/wiki/Zooko%27s_triangle), the long-standing problem of producing a naming system that is simultaneously secure, decentralized, and human-meaningful.
 
 This extensibility of blockchain technology is opening up countless new opportunities for people. 
@@ -24,7 +24,7 @@ With respect to the XAYA blockchain, it derives in part from Bitcoin, Namecoin, 
 
 ## Decentralised
 
-One of the main benefits of blockchain is that it decentralised. While there are centralised blockchains, we won't consider them here as either they are misusing blockchain where they should be using a centralised database, or there is a special use-case. 
+One of the main benefits of blockchain is that it decentralised. While there are centralised blockchains, we won't consider them here. 
 
 Decentralisation allows anyone to participate. There are no gatekeepers to exclude anyone. For the case of Bitcoin, it is "the internet of money" and enables true financial freedom in the sense that no authority can prevent 2 willing participants from transacting with each other. The value here is obvious when considering the various regulations that one must comply with in order to send fiat money, e.g. amounts are limited, banks require various levels of KYC/AML (Know Your Customer/Anti-Money Laundering) for their customers, multiple levels of banks may be involved in clearing transactions, lack of privacy, etc. With a cryptocurrency running on a blockchain, people are free to transact as they please without restrictions. 
 

@@ -2,9 +2,38 @@
 
 XAYA provides a convenient solution for developers to put their games up to 100% on the blockchain. The following materials can help you get started quickly. 
 
-Read the [prerequisites](#prerequisites) and "[getting started](#getting-started)" steps in order. You will need to be familiar with the various concepts introduced at each stage before progressing further.
+The XAYA blockchain (daemon) is a decentralised data store. There are 3 main components to a XAYA application or game.
+
+1. XAYA daemon
+2. Game state processor
+3. Front end
+
+![3 main parts](img/XAYA-3-main-parts.png)
+
+**The XAYA daemon (xayad)** is the software that interfaces with the XAYA blockchain. It has an RPC interface to create accounts, make moves in games, etc.
+
+**The Game State Processor (GSP)** is where moves are processed, and new game states are created.
+
+**The front end** is where the game is displayed for players. This is what players interact with. All the blockchain goodness is invisible to them. 
+
+We'll look at the different parts in order, gradually building up to the point where you can confidently create your own games on the XAYA platform. 
+
+# First Steps
+
+Read and complete the [First Steps tutorial here](First-steps) before you do anything else. It will give you a high-level overview and understanding of important fundamentals that you must understand in order to progress with XAYA. 
+
+Next, read the prerequisites and "getting started" steps in order. You will need to be familiar with the various concepts introduced at each stage before progressing further.
 
 The [Guides and Tutorials](#Guides-and-Tutorials) section provides high-level overviews of the various documents and tutorials. 
+
+# Next...
+
+Skim over the following documents. Don't worry if you don't understand everything. A quick skim will familiarise you enough and you'll find new material easier to follow as we progress through various tutorials and documents. 
+
+- [XAYA Specification on Games](https://github.com/xaya/xaya_docs/blob/master/games.md)
+- [Blockchain Basics](Blockchain-Basics)
+- [Getting Started with Regtestnet](Regtestnet)
+- [XAYA RPC Methods](XAYA-RPC-Methods)
 
 # Prerequisites
 
