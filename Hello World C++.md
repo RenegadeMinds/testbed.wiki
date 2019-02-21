@@ -521,11 +521,13 @@ Now you have libxayagame built and available.
 
 Our script compiled Hello World as the "hello" executable file.
 
+##  Copy Dependencies
+
 However, hello won't run quite yet. libxayagame is built into it, but libxayagame has some dependencies. In a file explorer, navigate to the folder with the dependencies that we need to run hello:
 
 	C:\msys64\mingw64\bin
 
-In there we must copy the following files into the same folder as the new Hello World executable. These are also listed in the "Required dependencies.txt" file. 
+In there we must copy the following files into the same folder as the new Hello World executable. These are also listed in the "Required dependencies.txt" file. File names will be comparable on Linux. These are from Windows. 
 
 1. libbrotlicommon.dll
 1. libbrotlidec.dll
@@ -692,7 +694,7 @@ Run one of those now.
 
 ![Screenshot of Hello World](img/hello-running-in-command-prompt.png)
 
-**CONGRATULATIONS!** 
+**CONGRATULATIONS!** Hello World is running!
 
 Our next tasks are to check the state of the game and make a move.
 
