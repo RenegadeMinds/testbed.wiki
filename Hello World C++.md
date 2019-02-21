@@ -794,7 +794,7 @@ However, there's a general format for all games. Here you can see the above embe
 
 The "g" means the game namespace and "helloworld" is the name of the game. 
 
-## Time to Make Your Move!
+## Do You Have a Name?
 
 Let's find out if you have a name in your XAYA wallet. In your command prompt/terminal, navigate to the folder with the XAYA QT wallet because xaya-cli is in there. We're going to issue a `name_list` command.
 
@@ -805,6 +805,8 @@ Type or copy and paste this command (we must remember that we ran xayad with a u
 ![name_list](img/name_list-in-command-prompt.png)
 
 If you have any names, they'll be listed. If you don't have any, go back and [complete that portion of the First Steps tutorial](First-steps#create-a-xaya-name).
+
+## Time to Make Your Move!
 
 Moves are made through the `name_update` RPC method. The following is an example that updates your name to have no value.
 
@@ -820,6 +822,9 @@ You will receive an error code if you made a mistake, or if all went well you'll
 
 ![name_update](img/name_update-alice-in-wonderland.png)
 
+If you watch your xayad command prompt, you'll see that xayad saw the `name_update` transaction and is processing it.
+
+![xayad sees all](img/xayad-sees-name_update.png)
 
 **CONGRATULATIONS!** 
 
@@ -827,10 +832,7 @@ You made a move in Hello World!
 
 Now, check the game state as you did above. You may need to wait a minute until it's mined into the blockchain. (Miners provide an invaluable service.) 
 
-
-And we getcurrentstate from our hello daemon with curl.
-
-	curl --data-binary "{\"jsonrpc\": \"2.0\", \"id\":\"curltest\", \"method\": \"getcurrentstate\"}" -H "content-type: text/plain;" http://127.0.0.1:29050/
+And we getcurrentstate from our hello daemon with curl just as we did above under [See What People Are Saying with GetCurrentState](#See-What-People-Are-Saying-with-GetCurrentState)
 
 ![Alice getcurrentstate](img/alice-in-wonderland-getcurrentstate.png)
 
@@ -838,6 +840,7 @@ And we getcurrentstate from our hello daemon with curl.
 
 Or prettified:
 
+```json
 {
   "id": "curltest",
   "jsonrpc": "2.0",
@@ -856,6 +859,7 @@ Or prettified:
     "state": "up-to-date"
   }
 }
+```
 
 Looking in our hello daemon, we can see the `name_update` output. 
 
