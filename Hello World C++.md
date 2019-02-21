@@ -210,7 +210,11 @@ Notice again that `UpdateState` overrides the `UpdateState` method in `xaya::Cac
 
 ## Get the Previous Game State
 
-We need to have the game state from the previous block and the new moves in order to process our game logic and come up with a new game state. So, first we get the old game state (`oldState`), store it in a string buffer and then put it into a JSON value so that we can use it easily. Type or copy and paste the following into your `UpdateState` method.
+We need 1) the game state from the previous block, and 2) the new moves in order to process our game logic and create a new game state. We'll just use the new moves raw as they're already delivered to us as a `Json::Value&`.
+
+Get the previous game state (`oldState`), store it in a string buffer, and then put it into a `Json::Value` so that we can use it easily. 
+
+Type or copy and paste the following into your `UpdateState` method.
 
 ```c++
 std::istringstream in(oldState);
@@ -259,43 +263,83 @@ for (const auto& entry : blockData["moves"])
 
 }
 ```
-As mentioned above, we're really only interested in "name" and "move". Let's get them from our blockData into a string and an auto&.
 
+As mentioned above, we're really only interested in "name" and "move". Let's get them from our `blockData` into a `string` and an `auto&`.
 
 ```c++
 const std::string name = entry["name"].asString ();
 const auto& mvData = entry["move"];
 ```
 
-The "name" is simple enough, but we don't know anything about the "move" is. We know what a valid move should look like, but we don't know what **THIS** move is, so we must do some error checking. Check to see if we have a valid string. If it's not valid, then we send ourselves a message and go back to the top of our for loop. Go ahead and add some code to do that or copy and paste the following into your `UpdateState` method.
+### Check for Errors
+
+The "name" is simple enough, but we don't know anything about the "move" is. We know what a valid move should look like, but we don't know what **THIS** move is, so we must do some error checking. 
+
+Check to see if we have a valid object. If it's not valid, then we send ourselves a message and go back to the top of our for loop. 
+
+Go ahead and add some code to do that or copy and paste the following into your `UpdateState` method.
 
 ```c++
-if (mvData.empty ())
+if (!mvData.isObject ())
 {
 	LOG (WARNING)
-		<< "Move data for " << name << " is not a string: " << mvData;
+		<< "Move data for " << name << " is not an object: " << mvData;
 	continue;
 }
 ```
 
-The inferred data type is `Json::Value`. Above we only check for whether or not it is empty, but more thorough error checking is certainly recommended.
+### Get Hello World Message 
 
-## Update the Game State
+At last we've reached the point where we can get the actual messages that people are sending. 
 
-At this point, we know that we have a valid string, so we use the players name as a key for our game state (`state`) and we assign its value as our move. 
+If you recall from the JSON above, our "move" data looks like this:
 
-If you remember from above, "m" stores our Hello World message. Get "m" out of mvData and store it in our game state with the player's name as the key. 
+```json
+"move": { 
+    "m": "Hello world!"
+    }
+```
+
+So we can access the message through "m". 
+
+Go ahead and store it in a variable. 
 
 ```c++
-const auto& message = mvData["m"].asString ();
-state[name] = message;
+const auto& message = mvData["m"];
+```
+
+### Check the Message for Errors
+
+Anyone can submit a move into the XAYA blockchain, and there's no guarantee that a move will be valid. Let's check to make certain that we have a string. 
+
+Go ahead and write some error checking code, or copy and paste the following.
+
+```c++
+if (!message.isString ())
+  {
+	LOG (WARNING)
+		<< "Message data for " << name << " is not a string: " << message;
+	continue;
+  }
+```
+
+Next, we'll update the game state.
+
+### Update the Game State
+
+At this point, we know that we have a valid string. We now use the player's name as a key for our game state (`state`) and we assign its value as our `message` from above. 
+
+```c++
+state[name] = message.asString ();
 ```
 
 You've just updated the game state. Time to return it. 
 
 ## Return the Game State
 
-With our game state updated, we can return it. Create an output string buffer to store our game state in, and then return it as a string. Write that code on your own or copy and paste the following.
+With our game state completely updated, we can return it. Create an output string buffer to store our game state in, and then return it as a string. 
+
+Write that code on your own or copy and paste the following.
 
 ```c++
 std::ostringstream out;
@@ -308,7 +352,6 @@ Congratulations! We're finished our `HelloWorld` class and can move on to `main`
 # Write the main Method
 
 Our main method will be written outside of the anonymous namespace. Wire it up as usual.
-
 
 ```c++
 int main (int argc, char** argv)
