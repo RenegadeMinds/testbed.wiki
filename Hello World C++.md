@@ -288,7 +288,7 @@ if (!mvData.isObject ())
 }
 ```
 
-### Get Hello World Message 
+### Get the Hello World Message 
 
 At last we've reached the point where we can get the actual messages that people are sending. 
 
@@ -296,8 +296,8 @@ If you recall from the JSON above, our "move" data looks like this:
 
 ```json
 "move": { 
-    "m": "Hello world!"
-    }
+        "m": "Hello world!"
+        }
 ```
 
 So we can access the message through "m". 
@@ -360,13 +360,13 @@ int main (int argc, char** argv)
 
 ## Set Logging
 
-If you remember the glog include way up above, we're going to start using that now. Add logging as shown below. 
+If you remember the [glog](https://github.com/google/glog) include way up above, we're going to start using that now. Add logging as shown below. 
 
 ```c++
 google::InitGoogleLogging (argv[0]);
 ```
 
-`argv[0]` is the FLAGS_xaya_rpc_url URL, so glog will send output to libxayagame, which in turn will feed our console the logging output. 
+`argv[0]` is the FLAGS_xaya_rpc_url URL, so glog will send output to libxayagame. (Remember from above that we're going to compiled libxayagame directly into our Hello World game.)
 
 ## Set Flags
 
@@ -388,9 +388,9 @@ The flags we listed above are now populated with the appropriate values.
 
 ## Check for Errors
 
-We must check for some errors. 
+We must check for errors in our flags. 
 
-We must have a correct RPC URL. You can write code to do thorough error checking or copy and paste the basic check here.
+We must have a correct RPC URL. You can write code to do thorough error checking or copy and paste the check here.
 
 ```c++
 if (FLAGS_xaya_rpc_url.empty ())
@@ -407,6 +407,8 @@ libxayagame can use 3 different types of storage:
 - lmdb
 
 Memory doesn't require a data directory, but the other 2 do. Let's check for an error there. The strings for each are as above, but lower case. 
+
+Write some code to check or copy and paste the following code. 
 
 ```c++
 if (FLAGS_datadir.empty () && FLAGS_storage_type != "memory")
