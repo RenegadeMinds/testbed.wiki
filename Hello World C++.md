@@ -27,7 +27,6 @@ There are some extra files/scripts to help with compilation and running.
 
 Open up your text editor and create a helloworld.cpp file. Next, add in these includes:
 
-
 ```c++
 #include <xayagame/defaultmain.hpp>
 
@@ -54,24 +53,28 @@ The other includes are simply standard libraries.
 
 Much of our code will be in an anonymous namespace, so go ahead and create that.
 
-
 ```c++
 namespace { }
 ```
-
 
 Now we can add code to our anonymous namespace. 
 
 # Define Connection Variables
 
-In order to connect to the daemon, we need several flags.
-
+In order to connect to the daemon, we need several flags. 
 - xaya_rpc_url: URL at which Xaya Core's JSON-RPC interface is available
 - game_rpc_port: The port at which the game daemon's JSON-RPC server will be start (if non-zero). 
 - enable_pruning: If non-negative (including zero), enable pruning of old undo data and keep as many blocks as specified by the value
 - storage_type: The type of storage to use for game data  (memory, sqlite or lmdb)
 - datadir: base data directory for game data (will be extended by the game ID and chain); must be set if --storage_type is not memory
 
+We're using the Google Flags libary (gflags) for these. It provides various "DEFINE_xxx" methods. Each has 3 parameters:
+
+1. Variable name
+1. Variable value
+1. Comment about the variable, i.e. documentation
+
+Go ahead and create the variables listed above as shown below. You can copy and paste that into your helloworld.cpp file under the includes.
 
 ```c++
 DEFINE_string (xaya_rpc_url, "http://127.0.0.1", "");
@@ -81,14 +84,11 @@ DEFINE_string (storage_type, "memory", "");
 DEFINE_string (datadir, "", "");
 ```
 
-Copy and paste that into your helloworld.cpp file under the includes.
-
 Next, change `xaya_rpc_url` and `game_rpc_port` according to your environment. Leave the others as they are. We aren't using a data directory in this example, so blank is fine. 
 
 # Create the HelloWorld Class
 
 Our `HelloWorld` class inherits from `xaya::CachingGame`. Let's add it.
-
 
 ```c++
 class HelloWorld : public xaya::CachingGame
@@ -96,7 +96,6 @@ class HelloWorld : public xaya::CachingGame
 	protected:
 }
 ```
-
 
 We're going to add 3 methods to this class.
 
