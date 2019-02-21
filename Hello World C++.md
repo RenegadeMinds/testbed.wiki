@@ -195,7 +195,7 @@ That's the end of `GetInitialStateInternal`. We now turn our attention to the me
 
 # Write the UpdateState Method
 
-The `UpdateState` method iterates over the various players in our game and creates a game state. Game states are representations of what the game world looks like at a particular "time" or block height. (See [Time on the Blockchain](Blockchain-Basics#time-on-the-blockchain) for more information about it.)
+The `UpdateState` method iterates over the various players in our game and creates a game state. Game states are representations of what the game world looks like at a particular "time" or block height. (See [Time on the Blockchain](Blockchain-Basics#time-on-the-blockchain) for more information about that.)
 
 Wire up your `UpdateState` method as shown below.
 
@@ -205,6 +205,8 @@ UpdateState (const xaya::GameStateData& oldState,
     const Json::Value& blockData) override
 { }
 ```
+
+Notice again that `UpdateState` overrides the `UpdateState` method in `xaya::CachingGame`. 
 
 ## Get the Previous Game State
 
