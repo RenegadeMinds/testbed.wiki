@@ -77,8 +77,8 @@ We're using the Google Flags libary (gflags) for these. It provides various "DEF
 Go ahead and create the variables listed above as shown below. You can copy and paste that into your helloworld.cpp file under the includes.
 
 ```c++
-DEFINE_string (xaya_rpc_url, "http://127.0.0.1", "");
-DEFINE_int32 (game_rpc_port, 8900, "");
+DEFINE_string (xaya_rpc_url, "http://127.0.0.1:8396", "");
+DEFINE_int32 (game_rpc_port, 29050, "");
 DEFINE_int32 (enable_pruning, -1, "");
 DEFINE_string (storage_type, "memory", "");
 DEFINE_string (datadir, "", "");
