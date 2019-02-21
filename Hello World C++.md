@@ -89,7 +89,7 @@ Next, change `xaya_rpc_url` and `game_rpc_port` according to your environment. L
 
 # Create the HelloWorld Class
 
-Our HelloWorld class contains all the game logic. In our `main` method, we'll instatiate an instance of HelloWorld and pass that to libxayagame. libxayagame will understand everything in HelloWorld, process it, and return values for us, i.e. new game states. 
+Our HelloWorld class contains all the game logic. In our `main` method, we'll create an instance of HelloWorld and pass that to libxayagame. libxayagame will understand everything in HelloWorld, process it, and return values for us, i.e. new game states. 
 
 The `HelloWorld` class inherits from `xaya::CachingGame`. `CachingGame` is an easy way to create simple games. Its main advantage is that we don't need to create any undo data, which we'll look at in a future tutorial. Let's add the `HelloWorld` class now.
 
@@ -167,7 +167,7 @@ The `GetChain` method detects which chain we're on, i.e. mainnet, testnet, or re
 - --xaya_rpc_url="http://user:password@localhost:18396"
 - --xaya_rpc_url="http://user:password@localhost:18493"
 
-With that decided, we set the height and hashHex values. 
+With that decided, we set the `height` and `hashHex` values. 
 
 The height is the block height that we want our game to start at. This should be the highest possible block height that is prior to any moves being made in our game. There's no sense in processing blocks with no game data in them. 
 
@@ -275,7 +275,7 @@ const auto& mvData = entry["move"];
 
 The "name" is simple enough, but we don't know anything about the "move" is. We know what a valid move should look like, but we don't know what **THIS** move is, so we must do some error checking. 
 
-Check to see if we have a valid object. If it's not valid, then we send ourselves a message and go back to the top of our for loop. 
+Check to see if we have a valid object. If it's not valid, then we send ourselves a message and go back to the top of our `for` loop. 
 
 Go ahead and add some code to do that or copy and paste the following into your `UpdateState` method.
 
@@ -646,7 +646,7 @@ The host should be the local host or 127.0.0.1.
 
 	http://user:password@127.0.0.1:port
 
-The port depends upon which chain we want to run. Recall from [Choose Which Chain to Run On](#Choose-Which-Chain-to-Run-On) that the port number for mainnet, testnet and regest are 8396, 18396 and 18493, respectively. We're going to run on mainnet. 
+The port depends upon which chain we want to run. Recall from [Choose Which Chain to Run On](#Choose-Which-Chain-to-Run-On) that the port number for mainnet, testnet and regtest are 8396, 18396 and 18493, respectively. We're going to run on mainnet. 
 
 	http://user:password@127.0.0.1:8396
 
@@ -834,7 +834,7 @@ You made a move in Hello World!
 
 Now, check the game state as you did above. You may need to wait a minute until it's mined into the blockchain. (Miners provide an invaluable service.) 
 
-And we getcurrentstate from our hello daemon with curl just as we did above under [See What People Are Saying with GetCurrentState](#See-What-People-Are-Saying-with-GetCurrentState)
+And we `getcurrentstate` from our hello daemon with curl just as we did above under [See What People Are Saying with GetCurrentState](#See-What-People-Are-Saying-with-GetCurrentState). 
 
 ![Alice getcurrentstate](img/alice-in-wonderland-getcurrentstate.png)
 
@@ -879,7 +879,7 @@ We copied all the dependencies for our hello daemon and ran it.
 
 We used a JSON RPC to get the game state from the hello daemon.
 
-We made a move through JSON RPC and the name_update method. 
+We made a move through JSON RPC and the `name_update` method. 
 
 We checked our move once it was mined into the blockchain.
 
