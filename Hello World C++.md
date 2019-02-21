@@ -581,7 +581,7 @@ We're going to need 3 command prompts or terminals.
 
 ![hello and daemons](img/xayad-hello-xaya-cli.png)
 
-Open them up in turn when they are required. 
+Open them up when they are required. 
 
 ## Run xayad with Proper Flags
 
@@ -602,13 +602,27 @@ Or, all on 1 line:
 
 -rpcuser=user -rpcpassword=password -wallet=game.dat -server=1 -rpcallowip=127.0.0.1 -zmqpubhashtx=tcp://127.0.0.1:28332 -zmqpubhashblock=tcp://127.0.0.1:28332 -zmqpubrawblock=tcp://127.0.0.1:28332 -zmqpubrawtx=tcp://127.0.0.1:28332 -zmqpubgameblocks=tcp://127.0.0.1:28332
 
+**NOTE:** You can change rpcuser name and the rpcpassword. Also, in this example we're using the game wallet. It resides in the "game.dat" folder in the [data directory](Data-Directory). If you wish to use the main wallet in the data directory folder, you can simply delete "-wallet=game.dat" and xayad will default to it. 
+
 In a command prompt, navigate to the folder where you have xayad (it's included with the XAYA QT wallet download and in the same folder as xaya-cli). Start xayad as shown below.
 
 xayad -rpcuser=user -rpcpassword=password -wallet=game.dat -server=1 -rpcallowip=127.0.0.1 -zmqpubhashtx=tcp://127.0.0.1:28332 -zmqpubhashblock=tcp://127.0.0.1:28332 -zmqpubrawblock=tcp://127.0.0.1:28332 -zmqpubrawtx=tcp://127.0.0.1:28332 -zmqpubgameblocks=tcp://127.0.0.1:28332
 
-xayad will immediately begin scrolling information.
+xayad will immediately begin scrolling information and adding more as blocks come in.
 
-## Run Hellow World with Proper Flags
+![xayad](img/xayad-running-in-command-prompt.png)
+
+The output you can see in the screenshot happens whenever a new move is made. We didn't look at this above, but you can add hello daemon output as we've done like this:
+
+
+```c++
+// Some output is nice.
+std::cout << name << " said " << message << "\r\n";
+```
+
+Our main output we'll see below when we get the current game state. 
+
+## Hello World Needs Proper Flags
 
 Our Hello World daemon needs several parameters to be set. Recall from [Set Flags](#set-flags) above that we have 5 flags that we set:
 
@@ -618,47 +632,47 @@ Our Hello World daemon needs several parameters to be set. Recall from [Set Flag
 - storage_type
 - datadir
 
-
-
-
-<!-- ## Run with Electron Wallet
-
-If you are running the XAYA Electron wallet, the user and password are in the .cookie file in the data directory. (See [Data Directory](Data-Directory) for more information about that.) Your run command for hello will look similar to the following.
-
-hello --xaya_rpc_url="http://__cookie__:62c7a564a2eea4b0e56b4ee9d0abdbb12c1a859139af4f3b045534bf5445c59d@127.0.0.1:8396" --game_rpc_port=29050 --storage_type=memory --datadir=/tmp/xayagame
-
-## Run with xayad
-
-If you are running the XAYA QT wallet, you'll need to configure it with a xaya.conf file. That's in the data directory mentioned above. 
-
-hello --xaya_rpc_url="http://user:password@127.0.0.1:8396" --game_rpc_port=29050 --storage_type=memory --datadir=/tmp/xayagame -->
-
-
-
-
-
 We set the `enable_pruning` flag independently of any command line arguments. So, we must pass in the other 4 when we run Hello World. 
 
 The value for our `xaya_rpc_url` **depends upon how we started xayad**. It takes this form:
 
 	http://user:password@host:port
 
-The user and password must be set or we won't be able to do many things. 
+The user and password must be set or we won't be able to do many things. Above we ran xayad with "user" and "password", so those are fine in the URL above. 
 
 The host should be the local host or 127.0.0.1. 
 
-The port depends upon which chain we want to run. Recall from [Choose Which Chain to Run On](#Choose-Which-Chain-to-Run-On) that the port number for mainnet, testnet and regest are 8396, 18396 and 18493, respectively.
+	http://user:password@127.0.0.1:port
 
+The port depends upon which chain we want to run. Recall from [Choose Which Chain to Run On](#Choose-Which-Chain-to-Run-On) that the port number for mainnet, testnet and regest are 8396, 18396 and 18493, respectively. We're going to run on mainnet. 
 
+	http://user:password@127.0.0.1:8396
+
+That completes our RPC URL. 
+
+So far to run hello, we have:
+
+	hello --xaya_rpc_url="http://user:password@127.0.0.1:8396"
+
+We set our game RPC port to 29050. This could be any free port and is completely arbitrary. This is our command so far. 
+
+	hello --xaya_rpc_url="http://user:password@127.0.0.1:8396" --game_rpc_port=29050 
+
+Hello World is very simple and doesn't require a database, so we set storage to "memory".
+
+	hello --xaya_rpc_url="http://user:password@127.0.0.1:8396" --game_rpc_port=29050 --storage_type=memory 
+
+We don't need to set a data directory if we're not using SQLite or lmdb, but let's just set one anyways.
+
+	hello --xaya_rpc_url="http://user:password@127.0.0.1:8396" --game_rpc_port=29050 --storage_type=memory --datadir=/tmp/xayagame
+
+Our flags to run hello are complete. 
 
 ## Running Hello World
 
-Open up another command prompt to run
+Navigate in a command prompt to the hello executable. 
 
-
-
-
-Running on the regtest chain will look something like this:
+Running on the regtest chain will look like this:
 
 	./hello --xaya_rpc_url="http://user:password@localhost:18493" --game_rpc_port=29050  --storage_type=memory --datadir=/tmp/xayagame
 
@@ -666,7 +680,7 @@ Or on Windows like this:
 
 	hello.exe --xaya_rpc_url="http://user:password@localhost:18493" --game_rpc_port=29050 --storage_type=memory --datadir=/tmp/xayagame
 
-Running on mainnet will look something like this:
+Running on mainnet will look like this (these are the flags we created above):
 
 	./hello --xaya_rpc_url="http://user:password@localhost:8396" --game_rpc_port=29050  --storage_type=memory --datadir=/tmp/xayagame
 
@@ -676,9 +690,9 @@ Or on Windows like this:
 
 Run one of those now. 
 
-![Screenshot of Hello World]()
+![Screenshot of Hello World](img/hello-running-in-command-prompt.png)
 
-CONGRATULATIONS! IT WORKS! 
+**CONGRATULATIONS!** 
 
 Our next tasks are to check the state of the game and make a move.
 
@@ -707,7 +721,6 @@ Our result is JSON.
 	{"id":"curltest","jsonrpc":"2.0","result":{"blockhash":"cd8235ac63697d20732d65bd9d49bcf8107f24d4a4bc32f83e93786dd8276c6a","chain":"main","gameid":"helloworld","gamestate":{"ALICE":"","BOB":"HELLO WORLD!","Crawling Chaos":"...Hello, ALICE!","Wile E. Coyote":"Hello Road Runner!"},"height":610662,"state":"up-to-date"}}
 
 Or prettified:
-
 
 ```json
 {
@@ -752,11 +765,10 @@ However, of most interest is our game state.
 If you recall from above in [Update the Game State](#Update-the-Game-State), we added players to our game state with their name as the key and their message as the value.
 
 ```c++
-const auto& message = mvData["m"].asString ();
-state[name] = message;
+state[name] = message.asString ();
 ```
 
-Now we have those back in a nice neat list.
+Now we have those back in a nice and neat list.
 
 If we were to have a front end for our Hello World game, we would take that game state and process it. That might mean displaying all players in a list with their messages like this:
 
@@ -764,15 +776,15 @@ If we were to have a front end for our Hello World game, we would take that game
 
 Now that we know how to get the game state, let's make a move!
 
-# Making Moves in Hello World
+# Moves in Hello World
 
-With our Hello World game now running as a daemon with libxayagame embedded inside it, we must use another command line or terminal to send moves to the XAYA blockchain. Go ahead and open one now. 
+With our Hello World game now running as a daemon and libxayagame embedded inside it, we must use another command line or terminal to send moves to the XAYA blockchain. Go ahead and open one now. 
 
 Moves are made through JSON RPC to the XAYA daemon, i.e. to xayad. There are many ways to do that, but we'll limit our methods to xaya-cli and curl. 
 
 If you're not already familiar with xaya-cli, see the [Getting Started with xaya-cli](https://github.com/xaya/xaya_tutorials/wiki/xaya-cli) tutorial. 
 
-Each game has it's own format for sending moves. For Hello World, it's trivial.
+Each game has it's own format for sending moves. For Hello World, it's trivial. ("m" stands for "message".)
 
 	"m":"<hello message>"
 
@@ -784,31 +796,88 @@ The "g" means the game namespace and "helloworld" is the name of the game.
 
 ## Time to Make Your Move!
 
-Let's find out if you have a name in your XAYA wallet. In your command prompt/terminal, navigate to the folder with the XAYA QT wallet because xaya-cli is in there. 
+Let's find out if you have a name in your XAYA wallet. In your command prompt/terminal, navigate to the folder with the XAYA QT wallet because xaya-cli is in there. We're going to issue a `name_list` command.
 
-Type or copy and paste this command:
+Type or copy and paste this command (we must remember that we ran xayad with a username and password):
 
-	xaya-cli name_list
+	xaya-cli -rpcuser=user -rpcpassword=password name_list
+
+![name_list](img/name_list-in-command-prompt.png)
 
 If you have any names, they'll be listed. If you don't have any, go back and [complete that portion of the First Steps tutorial](First-steps#create-a-xaya-name).
 
-Moves are made through the name_update RPC method. The following is an example that updates your name to have no value.
+Moves are made through the `name_update` RPC method. The following is an example that updates your name to have no value.
 
-	xaya-cli name_update "p/<my name>" "{}"
+	xaya-cli -rpcuser=user -rpcpassword=password name_update "p/<my name>" "{}"
 
 Combining that with our move structure from above yields the following.
 
-	xaya-cli name_update "p/<my name>" "{\"g\":{\"helloworld\":{\"m\":\"Hello World!\"}}}"
+	xaya-cli -rpcuser=user -rpcpassword=password name_update "p/<my name>" "{\"g\":{\"helloworld\":{\"m\":\"Hello World!\"}}}"
 
 Replace your name in that command and run it to make a move in our Hello World game. 
 
 You will receive an error code if you made a mistake, or if all went well you'll receive a transaction ID (or txid as is more commonly used). 
 
-CONGRATULATIONS! You made a move in Hello World! Now, check the game state as you did above. You may need to wait a minute until it's mined into the blockchain. (Miners provide an invaluable service.) 
+![name_update](img/name_update-alice-in-wonderland.png)
+
+
+**CONGRATULATIONS!** 
+
+You made a move in Hello World! 
+
+Now, check the game state as you did above. You may need to wait a minute until it's mined into the blockchain. (Miners provide an invaluable service.) 
+
+
+And we getcurrentstate from our hello daemon with curl.
+
+	curl --data-binary "{\"jsonrpc\": \"2.0\", \"id\":\"curltest\", \"method\": \"getcurrentstate\"}" -H "content-type: text/plain;" http://127.0.0.1:29050/
+
+![Alice getcurrentstate](img/alice-in-wonderland-getcurrentstate.png)
+
+	{"id":"curltest","jsonrpc":"2.0","result":{"blockhash":"8ebedb732eb33f97e49553db1fbfcddbaeedae9ecaaf41e80de66281ef0a79b9","chain":"main","gameid":"helloworld","gamestate":{"ALICE":"","Alice in Wonderland":"Hello World!","BOB":"HELLO WORLD!","Crawling Chaos":"...Hello, ALICE!","Wile E. Coyote":"Hello Road Runner!"},"height":613228,"state":"up-to-date"}}
+
+Or prettified:
+
+{
+  "id": "curltest",
+  "jsonrpc": "2.0",
+  "result": {
+    "blockhash": "8ebedb732eb33f97e49553db1fbfcddbaeedae9ecaaf41e80de66281ef0a79b9",
+    "chain": "main",
+    "gameid": "helloworld",
+    "gamestate": {
+      "ALICE": "",
+      "Alice in Wonderland": "Hello World!",
+      "BOB": "HELLO WORLD!",
+      "Crawling Chaos": "...Hello, ALICE!",
+      "Wile E. Coyote": "Hello Road Runner!"
+    },
+    "height": 613228,
+    "state": "up-to-date"
+  }
+}
+
+Looking in our hello daemon, we can see the `name_update` output. 
+
+![name_update in hello](img/alice-in-wonderland-in-hello.png)
 
 # Summary
 
+We wrote a Hello World game on the XAYA platform and learned about a lot of different moving parts. 
 
+We compiled libxayagame in such a way that we can add it to any game we choose, just as we did with Hello World.
+
+We compiled Hello World with libxayagame embedded in our executable file. 
+
+We copied all the dependencies for our hello daemon and ran it. 
+
+We used a JSON RPC to get the game state from the hello daemon.
+
+We made a move through JSON RPC and the name_update method. 
+
+We checked our move once it was mined into the blockchain.
+
+We did a lot! Congratulations! You're well on your way to becoming a XAYA gaming maven!
 
 
 
