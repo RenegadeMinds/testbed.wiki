@@ -91,7 +91,7 @@ Next, change `xaya_rpc_url` and `game_rpc_port` according to your environment. L
 
 Our HelloWorld class contains all the game logic. In our `main` method, we'll instatiate an instance of HelloWorld and pass that to libxayagame. libxayagame will understand everything in HelloWorld, process it, and return values for us, i.e. new game states. 
 
-The `HelloWorld` class inherits from `xaya::CachingGame`. `CachingGame` is an easy way to create simple games. It's main advantage is that we don't need to create any undo data, which we'll look at in a future tutorial. Let's add the `HelloWorld` class now.
+The `HelloWorld` class inherits from `xaya::CachingGame`. `CachingGame` is an easy way to create simple games. Its main advantage is that we don't need to create any undo data, which we'll look at in a future tutorial. Let's add the `HelloWorld` class now.
 
 ```c++
 class HelloWorld : public xaya::CachingGame
@@ -108,7 +108,7 @@ We're going to add 3 methods to this class.
 
 # Write the GameStateToJson Method
 
-`GameStateToJson` is the simplest, so let's add it to our `HelloWorld` class first. 
+`GameStateToJson` is the simplest method, so let's add it to our `HelloWorld` class first. 
 
 While we may not strictly need this method in our Hello World game, it's nice to have. Copy and paste it into our `HelloWorld` class.
 
@@ -122,7 +122,9 @@ GameStateToJson (const xaya::GameStateData& state) override
 }
 ```
 
-In there we get our GameStateData into a string buffer, then store it in a JSON value and return the JSON. This makes dealing with our GameStateData easier to handle because it's now just a big bunch of key/value pairs stored in JSON. 
+The `GameStateToJson` method overrides the `GameStateToJson` method in the xaya::CachingGame class. 
+
+In there we get our `GameStateData` into a string buffer, then store it in a JSON value and return the JSON. This makes dealing with our `GameStateData` easier to handle because it's now just a big bunch of key/value pairs stored in JSON. 
 
 # Write the GetInitialStateInternal Method
 
