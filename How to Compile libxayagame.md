@@ -21,7 +21,7 @@ You will need several files.
 - stubgeneratorfactory.cpp
 - stubgeneratorfactory.h
 
-Download them [here](libxayagame-compiler-files2.zip).
+Download them [here](libxayagame-compiler-files.zip).
 
 # Copy Required Files
 

@@ -17,9 +17,9 @@ The Hello World game that you're about to write does 1 simple thing: give people
 
 # Download the Code
 
-Download just the [source code here](helloworld.zip).
+Download just the [source code here](Hello-World-source-code.zip).
 
-Download the [source code and precompiled binaries for Windows here](HelloWorld-exe+dependencies.zip).
+Download the [source code and precompiled binaries for Windows here](Hello-World-with-depenencies.zip).
 
 There are some extra files/scripts to help with compilation and running. 
 
