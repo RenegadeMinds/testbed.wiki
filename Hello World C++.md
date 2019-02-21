@@ -492,13 +492,15 @@ Our Hello World needs libxayagame to work. For that, we must compile libxayagame
 
 Once that's done we can compile Hello World.
 
-# MSYS2 and g++
+# MSYS2
 
-In this tutorial we are using MSYS2 (64-bit) and g++ to compile libxayagame and Hello World. You can use other compilers if you wish. 
+In this tutorial we are using MSYS2 (64-bit) to compile libxayagame and Hello World. You can use other tools if you wish. If you don't already have it, download MSYS2 x86_64 (https://www.msys2.org/) from this link: 
+
+http://repo.msys2.org/distrib/x86_64/msys2-x86_64-20180531.exe
 
 ## Compiling libxayagame
 
-There is a separate tutorial to show you how to compile libxayagame. It has all the scripts and instructions needed. Finish the [How to Compile libxayagame](Compiling%20libxayagame%20-%202.md) tutorial then return back here. If all goes well, you can complete that tutorial in a few minutes. 
+There is a separate tutorial to show you how to compile libxayagame. It has all the scripts and instructions needed. Finish the [How to Compile libxayagame](Compiling%20libxayagame%20-%202.md) tutorial then return back here. If all goes well, you can complete that tutorial in a few minutes as it is very short. 
 
 ## Compiling Hello World
 
@@ -515,13 +517,15 @@ Now you have libxayagame built and available.
 	
 	./build.sh
 
-1. Done.
+1. Done. 
 
-However, hello won't run quite yet. libxayagame is built into it, but libxayagame has some dependencies. In a file explorer, navigate to this folder:
+Our script compiled Hello World as the "hello" executable file.
+
+However, hello won't run quite yet. libxayagame is built into it, but libxayagame has some dependencies. In a file explorer, navigate to the folder with the dependencies that we need to run hello:
 
 	C:\msys64\mingw64\bin
 
-In there we must copy the following files into the same folder as the new Hello World executable. 
+In there we must copy the following files into the same folder as the new Hello World executable. These are also listed in the "Required dependencies.txt" file. 
 
 1. libbrotlicommon.dll
 1. libbrotlidec.dll
@@ -569,26 +573,92 @@ With those files copied, all our dependencies are covered, and we can run Hello 
 
 # Run Hello World
 
+We're going to need 3 command prompts or terminals. 
+
+1. To run xayad 
+2. To run hello 
+3. To execute RPC commands with xaya-cli
+
+![hello and daemons](img/xayad-hello-xaya-cli.png)
+
+Open them up in turn when they are required. 
+
+## Run xayad with Proper Flags
+
+To run xayad properly configured for games like our Hello World game, run it with the following flags. 
+
+- -rpcuser=user
+- -rpcpassword=password
+- -wallet=game.dat
+- -server=1
+- -rpcallowip=127.0.0.1
+- -zmqpubhashtx=tcp://127.0.0.1:28332
+- -zmqpubhashblock=tcp://127.0.0.1:28332
+- -zmqpubrawblock=tcp://127.0.0.1:28332
+- -zmqpubrawtx=tcp://127.0.0.1:28332
+- -zmqpubgameblocks=tcp://127.0.0.1:28332
+
+Or, all on 1 line:
+
+-rpcuser=user -rpcpassword=password -wallet=game.dat -server=1 -rpcallowip=127.0.0.1 -zmqpubhashtx=tcp://127.0.0.1:28332 -zmqpubhashblock=tcp://127.0.0.1:28332 -zmqpubrawblock=tcp://127.0.0.1:28332 -zmqpubrawtx=tcp://127.0.0.1:28332 -zmqpubgameblocks=tcp://127.0.0.1:28332
+
+In a command prompt, navigate to the folder where you have xayad (it's included with the XAYA QT wallet download and in the same folder as xaya-cli). Start xayad as shown below.
+
+xayad -rpcuser=user -rpcpassword=password -wallet=game.dat -server=1 -rpcallowip=127.0.0.1 -zmqpubhashtx=tcp://127.0.0.1:28332 -zmqpubhashblock=tcp://127.0.0.1:28332 -zmqpubrawblock=tcp://127.0.0.1:28332 -zmqpubrawtx=tcp://127.0.0.1:28332 -zmqpubgameblocks=tcp://127.0.0.1:28332
+
+xayad will immediately begin scrolling information.
+
+## Run Hellow World with Proper Flags
+
 Our Hello World daemon needs several parameters to be set. Recall from [Set Flags](#set-flags) above that we have 5 flags that we set:
 
-- FLAGS_xaya_rpc_url
-- FLAGS_game_rpc_port
-- FLAGS_enable_pruning
-- FLAGS_storage_type
-- FLAGS_datadir
+- xaya_rpc_url
+- game_rpc_port
+- enable_pruning
+- storage_type
+- datadir
 
-# Run Hello World
 
-## Run with Electron Wallet
+
+
+<!-- ## Run with Electron Wallet
+
+If you are running the XAYA Electron wallet, the user and password are in the .cookie file in the data directory. (See [Data Directory](Data-Directory) for more information about that.) Your run command for hello will look similar to the following.
 
 hello --xaya_rpc_url="http://__cookie__:62c7a564a2eea4b0e56b4ee9d0abdbb12c1a859139af4f3b045534bf5445c59d@127.0.0.1:8396" --game_rpc_port=29050 --storage_type=memory --datadir=/tmp/xayagame
 
 ## Run with xayad
 
+If you are running the XAYA QT wallet, you'll need to configure it with a xaya.conf file. That's in the data directory mentioned above. 
+
+hello --xaya_rpc_url="http://user:password@127.0.0.1:8396" --game_rpc_port=29050 --storage_type=memory --datadir=/tmp/xayagame -->
 
 
 
-We set the `FLAGS_enable_pruning` flag independently of any command line arguments. So, we must pass in the other 4 when we run Hello World. Running on the regtest chain will look something like this:
+
+
+We set the `enable_pruning` flag independently of any command line arguments. So, we must pass in the other 4 when we run Hello World. 
+
+The value for our `xaya_rpc_url` **depends upon how we started xayad**. It takes this form:
+
+	http://user:password@host:port
+
+The user and password must be set or we won't be able to do many things. 
+
+The host should be the local host or 127.0.0.1. 
+
+The port depends upon which chain we want to run. Recall from [Choose Which Chain to Run On](#Choose-Which-Chain-to-Run-On) that the port number for mainnet, testnet and regest are 8396, 18396 and 18493, respectively.
+
+
+
+## Running Hello World
+
+Open up another command prompt to run
+
+
+
+
+Running on the regtest chain will look something like this:
 
 	./hello --xaya_rpc_url="http://user:password@localhost:18493" --game_rpc_port=29050  --storage_type=memory --datadir=/tmp/xayagame
 
@@ -607,8 +677,6 @@ Or on Windows like this:
 Run one of those now. 
 
 ![Screenshot of Hello World]()
-
-It will scroll quickly until it reaches the current block height.
 
 CONGRATULATIONS! IT WORKS! 
 
