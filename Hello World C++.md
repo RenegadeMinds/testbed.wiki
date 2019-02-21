@@ -500,7 +500,7 @@ http://repo.msys2.org/distrib/x86_64/msys2-x86_64-20180531.exe
 
 ## Compiling libxayagame
 
-There is a separate tutorial to show you how to compile libxayagame. It has all the scripts and instructions needed. Finish the [How to Compile libxayagame](How-to-Compile-libxayagame.md) tutorial then return back here. If all goes well, you can complete that tutorial in a few minutes as it is very short. 
+There is a separate tutorial to show you how to compile libxayagame. It has all the scripts and instructions needed. Finish the [How to Compile libxayagame](How-to-Compile-libxayagame) tutorial then return back here. If all goes well, you can complete that tutorial in a few minutes as it is very short. 
 
 ## Compiling Hello World
 
