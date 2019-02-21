@@ -490,9 +490,11 @@ Compiling Hello World has quite a few requirements, and for some people this is 
 
 Our Hello World needs libxayagame to work. For that, we must compile libxayagame. 
 
-Once that's done we have to compile Hello World.
+Once that's done we can compile Hello World.
 
-In this tutorial we are using MSYS2 (64-bit) and g++ to compile both libxayagame and Hello World. You can use other compilers if you wish. 
+# MSYS2 and g++
+
+In this tutorial we are using MSYS2 (64-bit) and g++ to compile libxayagame and Hello World. You can use other compilers if you wish. 
 
 ## Compiling libxayagame
 
