@@ -534,7 +534,7 @@ However, hello won't run quite yet. libxayagame is built into it, but libxayagam
 
 	C:\msys64\mingw64\bin
 
-In there we must copy the following files into the same folder as the new Hello World executable. These are also listed in the "Required dependencies.txt" file. File names will be comparable on Linux. These are from Windows. <!-- I'd like to get a *.bat to do this.  -->
+In there we must copy the following files into the same folder as the new Hello World executable. These are also listed in the "Required dependencies.txt" file. File names will be comparable on Linux. These are from Windows. <!-- I'd like to get a *.bat to do this. For the sake of expediency, you can download a batch file to your hello world folder and run that. Get it [here for Windows](). --> 
 
 1. libbrotlicommon.dll
 1. libbrotlidec.dll
