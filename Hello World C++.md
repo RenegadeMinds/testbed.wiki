@@ -162,7 +162,7 @@ switch (GetChain ())
 }
 ```
 
-The `GetChain` method detects which chain we're on, i.e. mainnet, testnet, or regtest. We'll actually decide what chain we want to run on at runtime when we pass in a command line argument for `xaya_rpc_url`. Here are some possibilities for mainnet, testnet, and regtest, respectively:
+The `GetChain` method detects which chain we're on, i.e. mainnet, testnet, or [regtest](Regtestnet). We'll actually decide what chain we want to run on at runtime when we pass in a command line argument for `xaya_rpc_url`. Here are some possibilities for mainnet, testnet, and regtest, respectively:
 
 - --xaya_rpc_url="http://user:password@localhost:8396"
 - --xaya_rpc_url="http://user:password@localhost:18396"
@@ -186,7 +186,7 @@ case xaya::Chain::MAIN:
 
 You can fill in the values for testnet and regtest or leave them blank if you wish as we won't be using them. In a real game, you would have to fill in those values because you would need to use testnet and regtest during development. We'll look at testnet and [regtest](Regtestnet) in other tutorials. 
 
-Since the initial state is only run once, and we need to have a valid value for our GameStateData, return a simple, valid JSON string as shown below. 
+Since the initial state is only run once, and we need to have a valid value for our GameStateData, return a simple, valid JSON string after the switch case block as shown below. 
 
 ```c++
 return "{}";
