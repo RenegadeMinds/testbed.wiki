@@ -207,7 +207,7 @@ UpdateState (const xaya::GameStateData& oldState,
 { }
 ```
 
-Notice again that `UpdateState` overrides the `UpdateState` method in `xaya::CachingGame`. 
+Notice again that `UpdateState` overrides the `UpdateState` method in libxayagame's `xaya::CachingGame`. 
 
 ## Get the Previous Game State
 
@@ -256,7 +256,7 @@ We need to look at all the new moves in the new block data. Our `blockData` will
 
 The "moves" node is an array. We are only interested in the "move" and the "name". 
 
-Go ahead and wire up a for statement to iterate over all the "moves" in our `blockData`.
+Go ahead and wire up a `for` statement to iterate over all the "moves" in our `blockData`.
 
 ```c++
 for (const auto& entry : blockData["moves"])
@@ -274,9 +274,11 @@ const auto& mvData = entry["move"];
 
 ### Check for Errors
 
-The "name" is simple enough, but we don't know anything about the "move" is. We know what a valid move should look like, but we don't know what **THIS** move is, so we must do some error checking. 
+The "name" is simple enough, but we don't know anything about what the "move" is. 
 
-Check to see if we have a valid object. If it's not valid, then we send ourselves a message and go back to the top of our `for` loop. 
+We know what a valid move should look like, but we don't know what **THIS** move is, so we must do some error checking. 
+
+Check to see if we have a valid object. If it's not valid, then we log ourselves a message and go back to the top of our `for` loop. 
 
 Go ahead and add some code to do that or copy and paste the following into your `UpdateState` method.
 
@@ -311,7 +313,7 @@ const auto& message = mvData["m"];
 
 ### Check the Message for Errors
 
-Anyone can submit a move into the XAYA blockchain, and there's no guarantee that a move will be valid. Let's check to make certain that we have a string. 
+Anyone can submit a move into the XAYA blockchain, and there's no guarantee that a move will be valid. Let's check to make certain that we have a string and not something else. 
 
 Go ahead and write some error checking code, or copy and paste the following.
 
@@ -348,11 +350,11 @@ out << state;
 return out.str ();
 ```
 
-Congratulations! We're finished our `HelloWorld` class and can move on to `main` method!
+**CONGRATULATIONS!** We're finished our `HelloWorld` class and can move on to `main` method!
 
 # Write the main Method
 
-Our main method will be written outside of the anonymous namespace. Wire it up as usual.
+Our `main` method will be written outside of the anonymous namespace. Wire it up as usual.
 
 ```c++
 int main (int argc, char** argv)
