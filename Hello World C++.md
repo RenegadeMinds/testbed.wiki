@@ -9,7 +9,7 @@ In this tutorial we're going to build a Hello World console application in C++ f
 5. Check the game state
 6. Make a move and say hello!
 
-Our application will incorporate libxayagame and will run as a daemon. In another command prompt or terminal, we'll send moves to the game and retrieve the results, which mimics a "front end" as it were. 
+Our application will incorporate libxayagame and will run as a daemon. In another command prompt or terminal, we'll send moves to the game via JSON RPC and retrieve the results as serialised JSON. Our sending and receiving there mimics a "front end" as it were. 
 
 # What Does Hello World Do?
 
