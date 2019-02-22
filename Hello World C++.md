@@ -922,19 +922,29 @@ Looking in our hello daemon, we can see our move output.
 
 # Summary
 
-We wrote a Hello World game on the XAYA platform and learned about a lot of different moving parts. 
+We wrote a Hello World game on the XAYA platform and learned about a lot of different moving parts. In particular, we overrode 3 libxayagame methods:
+
+1. GetInitialStateInternal
+1. UpdateState
+1. GameStateToJson
+
+We then created a main method where we:
+
+1. Processed command line flags
+1. Did some error checking
+1. Started libxayagame with `const int res = xaya::DefaultMain (config, "helloworld", logic);`
 
 We compiled libxayagame in such a way that we can add it to any game we choose, just as we did with Hello World.
 
 We compiled Hello World with libxayagame embedded in our executable file. 
 
-We copied all the dependencies for our hello daemon and ran it. 
+We copied (or installed) all the dependencies for our hello daemon and ran it. 
 
-We used a JSON RPC to get the game state from the hello daemon.
+We used a JSON RPC to get the game state from the hello daemon with curl.
 
-We made a move through JSON RPC and the `name_update` method. 
+We made a move through JSON RPC and the `name_update` method with xaya-cli. 
 
-We checked our move once it was mined into the blockchain.
+We checked our move once it was mined into the blockchain, again with curl.
 
 We did a lot! Congratulations! You're well on your way to becoming a XAYA gaming maven!
 
