@@ -123,7 +123,7 @@ GameStateToJson (const xaya::GameStateData& state) override
 }
 ```
 
-The `GameStateToJson` method overrides the `GameStateToJson` method in the xaya::CachingGame class. 
+The `GameStateToJson` method overrides the `GameStateToJson` method in libxayagame's xaya::CachingGame class. 
 
 In there we get our `GameStateData` into a string buffer, then store it in a JSON value and return the JSON. This makes dealing with our `GameStateData` easier to handle because it's now just a big bunch of key/value pairs stored in JSON. 
 
@@ -139,11 +139,11 @@ GetInitialStateInternal (unsigned& height, std::string& hashHex) override
 { }
 ```
 
-Again, `GetInitialStateInternal` overrides the `GetInitialStateInternal` method in `xaya::CachingGame` similar to how `GameStateToJson` did above.  
+Again, `GetInitialStateInternal` overrides the `GetInitialStateInternal` method in libxayagame's `xaya::CachingGame` similar to how `GameStateToJson` did above.  
 
 ## Choose Which Chain to Run On
 
-In `GetInitialStateInternal` we'll decide which chain our Hello World game will run on, i.e. mainnet, testnet, or regtest. We'll use the `xaya::Chain` enumeration to choose. Add in a switch case block as shown below. 
+In `GetInitialStateInternal` we'll decide which chain our Hello World game will run on, i.e. mainnet, testnet, or regtest. We'll use libxayagame's `xaya::Chain` enumeration to choose. Add in a switch case block as shown below. 
 
 ```c++
 switch (GetChain ())
