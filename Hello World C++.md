@@ -38,7 +38,6 @@ Open up your text editor and create a helloworld.cpp file. Next, add in these in
 #include <cstdlib>
 #include <iostream>
 #include <sstream>
-
 ```
 
 "xayagame/defaultmain.hpp" adds in libxayagame. This is the core daemon that processes game states for you. 
