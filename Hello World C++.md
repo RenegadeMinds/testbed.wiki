@@ -526,11 +526,11 @@ Now you have libxayagame built and available.
 
 1. Done. 
 
-Our script compiled Hello World as the "hello" executable file.
+Our build.sh script compiled Hello World as the "hello" executable file.
 
 ##  Copy Dependencies
 
-However, hello won't run quite yet. libxayagame is built into it, but libxayagame has some dependencies. In a file explorer, navigate to the folder with the dependencies that we need to run hello:
+However, hello won't run quite yet. libxayagame is built into it, but libxayagame has many dependencies. In a file explorer, navigate to the folder with the dependencies that we need to run hello:
 
 	C:\msys64\mingw64\bin
 
