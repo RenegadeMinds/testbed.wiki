@@ -84,13 +84,13 @@ DEFINE_string (storage_type, "memory", "");
 DEFINE_string (datadir, "", "");
 ```
 
-Next, change `xaya_rpc_url` and `game_rpc_port` if required by your environment. Keep in mind that we'll be using those values throughout this tutorial.
+Next, change `xaya_rpc_url` and `game_rpc_port` if required by your environment. Keep in mind that we'll be using those values throughout this tutorial, so if you change them, you must maintain consistency.
 
 Leave the others as they are. We aren't using a data directory in this example, so blank is fine. 
 
 # Create the HelloWorld Class
 
-Our HelloWorld class contains all the game logic. In our `main` method, we'll create an instance of HelloWorld and pass that to libxayagame. libxayagame will understand everything in HelloWorld, process it, and return values for us, i.e. new game states. 
+Our `HelloWorld` class contains all the game logic. In our `main` method, we'll create an instance of `HelloWorld` and pass that to libxayagame. libxayagame will understand everything in `HelloWorld`, process it, and return values for us, i.e. new game states. 
 
 The `HelloWorld` class inherits from `xaya::CachingGame`. `CachingGame` is an easy way to create simple games. Its main advantage is that we don't need to create any undo data, which we'll look at in a future tutorial. Let's add the `HelloWorld` class now.
 
