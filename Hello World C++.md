@@ -485,7 +485,7 @@ return res;
 
 Connecting to libxayagame is a blocking operation, so `return res;` will never be reached. 
 
-**CONGRATULATIONS!** You have now compiled and run your Hello World daemon.  
+**CONGRATULATIONS!** You can now compile and run your Hello World daemon.  
 
 # Compile Hello World
 
