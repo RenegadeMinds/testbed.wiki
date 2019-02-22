@@ -84,7 +84,9 @@ DEFINE_string (storage_type, "memory", "");
 DEFINE_string (datadir, "", "");
 ```
 
-Next, change `xaya_rpc_url` and `game_rpc_port` according to your environment. Leave the others as they are. We aren't using a data directory in this example, so blank is fine. 
+Next, change `xaya_rpc_url` and `game_rpc_port` if required by your environment. Keep in mind that we'll be using those values throughout this tutorial.
+
+Leave the others as they are. We aren't using a data directory in this example, so blank is fine. 
 
 # Create the HelloWorld Class
 
