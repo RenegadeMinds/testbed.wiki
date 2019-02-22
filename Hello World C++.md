@@ -618,7 +618,7 @@ We're going to need 3 command prompts or terminals.
 
 1. To run xayad 
 2. To run hello 
-3. To execute RPC commands with xaya-cli
+3. To execute RPC commands with xaya-cli and curl
 
 ![hello and daemons](img/xayad-hello-xaya-cli.png)
 
@@ -653,15 +653,7 @@ xayad will immediately begin scrolling information and adding more as blocks com
 
 ![xayad](img/xayad-running-in-command-prompt.png)
 
-The output you can see in the screenshot happens whenever a new move is made. We didn't look at this above, but you can add hello daemon output as we've done like this:
-
-
-```c++
-// Some output is nice.
-std::cout << name << " said " << message << "\r\n";
-```
-
-Our main output we'll see below when we get the current game state. 
+We'll see other output from our Hello World game (technically, its from libxayagame) below when we get the current game state with curl. 
 
 ## Hello World Needs Proper Flags
 
@@ -733,9 +725,18 @@ Run one of those now.
 
 ![Screenshot of Hello World](img/hello-running-in-command-prompt.png)
 
+The output you can see in the screenshot above happens whenever a new move is made. We didn't add this to our code, but you can add that hello daemon output as we've done in the screenshot like this:
+
+```c++
+// Some output is nice.
+std::cout << name << " said " << message << "\r\n";
+```
+
+Put that just before you store the player's message in the game state.
+
 **CONGRATULATIONS!** Hello World is running!
 
-Our next tasks are to check the state of the game and make a move.
+Our next tasks are to check the state of the game with curl and make a move with xaya-cli.
 
 ## Trouble Shooting
 
@@ -745,9 +746,19 @@ See the [First Steps tutorial](https://github.com/xaya/xaya_tutorials/wiki/First
 
 Alternatively, you can run the XAYA Electron wallet as it is preconfigured to run with all the proper flags set for games, such as our Hello World example. 
 
+# A Quick Note About Front Ends
+
+Our Hello World game is running as a daemon, and we don't have a front end or GUI.
+
+Below we'll use curl and xaya-cli to mimic a front end. 
+
+We'll use curl to display results, and we'll use xaya-cli to make moves.
+
+With what we have so far, you can easily create a real GUI for yourself using any technology or language or toolkit that you prefer. You could do it with Unreal Engine, Unity, Windows Forms, WPF, or anything. You only need to be able to send RPC commands to the hello daemon (for game states to update your GUI) and xayad (to make moves). 
+
 # See What People Are Saying with GetCurrentState
 
-To get the game state and see what people are saying, we must issue an RPC command to the Hello World daemon. We can use curl for that. Note that we must use JSON 2.0. 
+To get the game state and see what people are saying, we must issue an RPC command to the Hello World daemon (technically, it's libxayagame that will return our results, but we built libxayagame into the hello daemon). We can use curl for that. Note that we must use JSON 2.0. 
 
 	curl --data-binary '{"jsonrpc": "2.0", "id":"curltest", "method": "getcurrentstate"}" -H 'content-type: text/plain;' http://127.0.0.1:29050/
 
@@ -755,9 +766,9 @@ Or on Windows:
 
 	curl --data-binary "{\"jsonrpc\": \"2.0\", \"id\":\"curltest\", \"method\": \"getcurrentstate\"}" -H "content-type: text/plain;" http://127.0.0.1:29050/
 
-Open up a new command window and try that now.  
+Open up a new command prompt or terminal and try that now.  
 
-Our result is JSON.
+Our result is JSON and will be similar to the following. 
 
 	{"id":"curltest","jsonrpc":"2.0","result":{"blockhash":"cd8235ac63697d20732d65bd9d49bcf8107f24d4a4bc32f83e93786dd8276c6a","chain":"main","gameid":"helloworld","gamestate":{"ALICE":"","BOB":"HELLO WORLD!","Crawling Chaos":"...Hello, ALICE!","Wile E. Coyote":"Hello Road Runner!"},"height":610662,"state":"up-to-date"}}
 
@@ -793,7 +804,6 @@ const int res = xaya::DefaultMain (config, "helloworld", logic);
 
 However, of most interest is our game state.
 
-
 ```json
 "gamestate" : {
       "ALICE" : "",
@@ -809,7 +819,7 @@ If you recall from above in [Update the Game State](#Update-the-Game-State), we 
 state[name] = message.asString ();
 ```
 
-Now we have those back in a nice and neat list.
+Now we have those back in a nice, neat key/value pair array.
 
 If we were to have a front end for our Hello World game, we would take that game state and process it. That might mean displaying all players in a list with their messages like this:
 
