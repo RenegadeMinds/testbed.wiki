@@ -756,7 +756,7 @@ The chain is "main", as discussed in [Choose Which Chain to Run On](#Choose-Whic
 You can also see our gameid is "helloworld", just as we set it above in [Start libxayagame](#start-libxayagame).
 
 ```c++
-	  const int res = xaya::DefaultMain (config, "helloworld", logic);
+const int res = xaya::DefaultMain (config, "helloworld", logic);
 ```
 
 However, of most interest is our game state.
