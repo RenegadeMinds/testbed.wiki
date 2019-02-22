@@ -68,7 +68,7 @@ Hello World will run as a daemon, and in order for us to connect to our Hello Wo
 - storage_type: The type of storage to use for game data  (memory, sqlite or lmdb)
 - datadir: The base data directory for game data (will be extended by the game ID and chain); must be set if --storage_type is not memory
 
-We're using the Google Flags library ([gflags](https://gflags.github.io/gflags/)) for these. It provides various "DEFINE_xxx" methods. Each has 3 parameters:
+We're using the Google Flags library ([gflags](https://gflags.github.io/gflags/)) for these as it greatly simplifies our code. It provides various "DEFINE_xxx" methods. Each has 3 parameters:
 
 1. Variable name
 1. Variable value
