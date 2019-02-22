@@ -479,13 +479,13 @@ Our game logic is our **`HelloWorld` class** that we named `logic`.
 Copy and paste the following at the end of your main method.
 
 ```c++
-	  const int res = xaya::DefaultMain (config, "helloworld", logic);
-	  return res;
+const int res = xaya::DefaultMain (config, "helloworld", logic);
+return res;
 ```
 
 Connecting to libxayagame is a blocking operation, so `return res;` will never be reached. 
 
-**CONGRATULATIONS!** You can now compile and run your Hello World daemon.  
+**CONGRATULATIONS!** You have now compiled and run your Hello World daemon.  
 
 # Compile Hello World
 
