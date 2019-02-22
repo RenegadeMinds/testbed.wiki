@@ -530,11 +530,11 @@ Our build.sh script compiled Hello World as the "hello" executable file.
 
 ##  Copy Dependencies
 
-However, hello won't run quite yet. libxayagame is built into it, but libxayagame has many dependencies. In a file explorer, navigate to the folder with the dependencies that we need to run hello:
+However, hello won't run quite yet. libxayagame is built into it, but libxayagame has many dependencies. In a file explorer, navigate to the folder with the dependencies that we need to run hello (this will differ on Linux or Mac OS X):
 
 	C:\msys64\mingw64\bin
 
-In there we must copy the following files into the same folder as the new Hello World executable. These are also listed in the "Required dependencies.txt" file. File names will be comparable on Linux. These are from Windows. 
+In there we must copy the following files into the same folder as the new Hello World executable. These are also listed in the "Required dependencies.txt" file. File names will be comparable on Linux. These are from Windows. <!-- I'd like to get a *.bat to do this.  -->
 
 1. libbrotlicommon.dll
 1. libbrotlidec.dll
@@ -590,7 +590,7 @@ We're going to need 3 command prompts or terminals.
 
 ![hello and daemons](img/xayad-hello-xaya-cli.png)
 
-Open them up when they are required. 
+Open them up when they are required and navigate to the appropriate paths. 
 
 ## Run xayad with Proper Flags
 
@@ -609,13 +609,13 @@ To run xayad properly configured for games like our Hello World game, run it wit
 
 Or, all on 1 line:
 
--rpcuser=user -rpcpassword=password -wallet=game.dat -server=1 -rpcallowip=127.0.0.1 -zmqpubhashtx=tcp://127.0.0.1:28332 -zmqpubhashblock=tcp://127.0.0.1:28332 -zmqpubrawblock=tcp://127.0.0.1:28332 -zmqpubrawtx=tcp://127.0.0.1:28332 -zmqpubgameblocks=tcp://127.0.0.1:28332
+	-rpcuser=user -rpcpassword=password -wallet=game.dat -server=1 -rpcallowip=127.0.0.1 -zmqpubhashtx=tcp://127.0.0.1:28332 -zmqpubhashblock=tcp://127.0.0.1:28332 -zmqpubrawblock=tcp://127.0.0.1:28332 -zmqpubrawtx=tcp://127.0.0.1:28332 -zmqpubgameblocks=tcp://127.0.0.1:28332
 
 **NOTE:** You can change rpcuser name and the rpcpassword. Also, in this example we're using the game wallet. It resides in the "game.dat" folder in the [data directory](Data-Directory). If you wish to use the main wallet in the data directory folder, you can simply delete "-wallet=game.dat" and xayad will default to it. 
 
 In a command prompt, navigate to the folder where you have xayad (it's included with the XAYA QT wallet download and in the same folder as xaya-cli). Start xayad as shown below.
 
-xayad -rpcuser=user -rpcpassword=password -wallet=game.dat -server=1 -rpcallowip=127.0.0.1 -zmqpubhashtx=tcp://127.0.0.1:28332 -zmqpubhashblock=tcp://127.0.0.1:28332 -zmqpubrawblock=tcp://127.0.0.1:28332 -zmqpubrawtx=tcp://127.0.0.1:28332 -zmqpubgameblocks=tcp://127.0.0.1:28332
+	xayad -rpcuser=user -rpcpassword=password -wallet=game.dat -server=1 -rpcallowip=127.0.0.1 -zmqpubhashtx=tcp://127.0.0.1:28332 -zmqpubhashblock=tcp://127.0.0.1:28332 -zmqpubrawblock=tcp://127.0.0.1:28332 -zmqpubrawtx=tcp://127.0.0.1:28332 -zmqpubgameblocks=tcp://127.0.0.1:28332
 
 xayad will immediately begin scrolling information and adding more as blocks come in.
 
