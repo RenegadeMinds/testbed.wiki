@@ -42,7 +42,7 @@ Open up your text editor and create a helloworld.cpp file. Next, add in these in
 
 "xayagame/defaultmain.hpp" adds in libxayagame. This is the core daemon that processes game states for you. 
 
-The "gflags/gflags.h" and "glog/logging.h" includes are for command line flag processing and the Google logging module. You can find them [here](https://github.com/gflags/gflags) and [here](https://github.com/google/glog), respectively. Don't get hung up on these though. They're just libraries that we'll be using.
+The "gflags/gflags.h" and "glog/logging.h" includes are for command line flag processing and the Google logging module. You can find them [here](https://github.com/gflags/gflags) and [here](https://github.com/google/glog), respectively. Don't get hung up on these though. They're just libraries that we'll be using to make our lives easier.
 
 We need to use JSON RPC, and "json/json.h" gives us that.
 
