@@ -19,7 +19,7 @@ The Hello World game that you're about to write does 1 simple thing: give people
 
 Download just the [source code here](Hello-World-source-code.zip).
 
-Download the [source code and precompiled binaries for Windows here](Hello-World-with-depenencies.zip).
+Download the [source code and precompiled binaries for Windows here](Hello-World-with-dependencies.zip).
 
 There are some extra files/scripts to help with compilation and running. 
 
@@ -566,7 +566,7 @@ In a file explorer, navigate to the folder with the dependencies that we need to
 
 	C:\msys64\mingw64\bin
 
-In there we must copy the following files into the same folder as the new Hello World executable. These are also listed in the "Required dependencies.txt" file. <!-- I'd like to get a *.bat to do this. For the sake of expediency, you can download a batch file to your hello world folder and run that. Get it [here for Windows](). --> 
+In there we must copy the following files into the same folder as the new Hello World executable. These are also listed in the "Required dependencies.txt" file. For the sake of expediency, you can run the "copy-dependencies.bat" batch file from a Windows command prompt in the Hello World build folder to do it quickly.  
 
 1. libbrotlicommon.dll
 1. libbrotlidec.dll
