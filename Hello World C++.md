@@ -855,7 +855,9 @@ Type or copy and paste this command (we must remember that we ran xayad with a u
 
 ![name_list](img/name_list-in-command-prompt.png)
 
-If you have any names, they'll be listed. If you don't have any, go back and [complete that portion of the First Steps tutorial](First-steps#create-a-xaya-name).
+If you have any names, they'll be listed. If you don't have any, go back and [complete that portion of the First Steps tutorial](First-steps#create-a-xaya-name). 
+
+Do keep in mind that we can have multiple XAYA wallets, and when we run xayad, we must specify which wallet we want to use if we don't want to use the default wallet. In this tutorial we're using the game wallet. For more information about wallets, consult the [Wallet topic in the XAYA Electron wallet help](Top#Wallets) and the [data directory document](data-directory).
 
 ## Time to Make Your Move!
 
@@ -869,7 +871,9 @@ Combining that with our move structure from above yields the following.
 
 Replace your name in that command and run it to make a move in our Hello World game. 
 
-You will receive an error code if you made a mistake, or if all went well you'll receive a transaction ID (or txid as is more commonly used). 
+You will receive an error code if you made a mistake, such as using a name that you don't own in your wallet. 
+
+If all went well you'll receive a transaction ID (or txid as is more commonly used). 
 
 ![name_update](img/name_update-alice-in-wonderland.png)
 
