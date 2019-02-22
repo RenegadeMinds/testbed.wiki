@@ -556,15 +556,17 @@ Our build.sh script compiled Hello World as the "hello" executable file.
 
 ##  Copy Dependencies
 
-Our Hello World executable file, hello, won't run quite yet. libxayagame is built into it, but libxayagame has many dependencies. 
+**If you're on Windows**, our Hello World executable file, hello, won't run quite yet. libxayagame is built into it, but libxayagame has many dependencies. 
+
+**If you're on Linux or Mac OS X**, you already installed all the dependencies when you built libxayagame above in [Compiling libxayagame](#Compiling-libxayagame), so no further action is required from you at this point. You can skip down to [Run Hello World](#Run-Hello-World) and continue. 
 
 ### Copy Dependencies on Windows
 
-In a file explorer, navigate to the folder with the dependencies that we need to run hello (see below for Linux and Mac OS X):
+In a file explorer, navigate to the folder with the dependencies that we need to run hello:
 
 	C:\msys64\mingw64\bin
 
-In there we must copy the following files into the same folder as the new Hello World executable. These are also listed in the "Required dependencies.txt" file. File names will be comparable on Linux. These are from Windows. <!-- I'd like to get a *.bat to do this. For the sake of expediency, you can download a batch file to your hello world folder and run that. Get it [here for Windows](). --> 
+In there we must copy the following files into the same folder as the new Hello World executable. These are also listed in the "Required dependencies.txt" file. <!-- I'd like to get a *.bat to do this. For the sake of expediency, you can download a batch file to your hello world folder and run that. Get it [here for Windows](). --> 
 
 1. libbrotlicommon.dll
 1. libbrotlidec.dll
@@ -609,10 +611,6 @@ In there we must copy the following files into the same folder as the new Hello 
 1. zlib1.dll
 
 With those files copied, all our dependencies are covered, and we can run Hello World.
-
-### Copy Dependencies on Linux and Mac OS X
-
-If you built libxayagame as instructed above in [Compiling libxayagame](#Compiling-libxayagame), you should already have all your dependencies installed and no further action is needed. 
 
 # Run Hello World
 
