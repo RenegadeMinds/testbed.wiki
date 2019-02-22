@@ -444,20 +444,20 @@ config.DataDirectory = FLAGS_datadir;
 
 ### RPC Server Type
 
-**NOTE:** The configuration requires an RPC server type but we didn't have a flag set for it because it's an enumeration. It is set as follows. 
+**NOTE:** The configuration requires an RPC server type but we didn't have a flag set for it. It is set as follows. 
 	
 ```c++
-	config.GameRpcServer = xaya::RpcServerType::HTTP;
+config.GameRpcServer = xaya::RpcServerType::HTTP;
 ```
 
 In your own game you can use TCP, i.e. `xaya::RpcServerType::TCP`. However, in Hello World we use HTTP. 
 
 ## Instantiate Your HelloWorld Class
 
-The HelloWorld class is all the game logic. It's time to put it to work. Create an instance of it now. 
+The `HelloWorld` class is all the game logic. It's time to put it to work. Create an instance of it now. 
 	  
 ```c++
-	  HelloWorld logic;
+HelloWorld logic;
 ```	  
 
 ## libxayagame Startup Checklist	  
@@ -468,11 +468,11 @@ We need 3 things to start libxayagame:
 1. A game name
 1. Game logic
 
-We created the **daemon configuration** through the command line arguments that we parsed into flags. 
+We created the **daemon configuration** through the command line arguments that we parsed into flags above in [Wire Up and Set a Daemon Configuration](#wire-up-and-set-a-daemon-configuration). 
 
 Our game name is **"helloworld"**.
 
-Our game logic is our **`HelloWorld` class**.
+Our game logic is our **`HelloWorld` class** that we named `logic`.
 
 ## Start libxayagame
 
