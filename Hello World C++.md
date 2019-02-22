@@ -369,7 +369,7 @@ If you remember the [glog](https://github.com/google/glog) include way up above,
 google::InitGoogleLogging (argv[0]);
 ```
 
-`argv[0]` is the FLAGS_xaya_rpc_url URL, so glog will send output to libxayagame. (Remember from above that we're going to compiled libxayagame directly into our Hello World game.)
+`argv[0]` is the FLAGS_xaya_rpc_url URL, so glog will send output to libxayagame. (Remember from above that we're going to compile libxayagame directly into our Hello World game.)
 
 ## Set Flags
 
@@ -431,15 +431,15 @@ libxayagame expects a daemon configuration. Copy and paste the following into yo
 We'll fill the configuration with data from our flags. Write code to fill the flags or copy and paste the following into your main method. 
 
 ```c++
-	  config.XayaRpcUrl = FLAGS_xaya_rpc_url;
-	  if (FLAGS_game_rpc_port != 0)
-		{
-		  config.GameRpcServer = xaya::RpcServerType::HTTP;
-		  config.GameRpcPort = FLAGS_game_rpc_port;
-		}
-	  config.EnablePruning = FLAGS_enable_pruning;
-	  config.StorageType = FLAGS_storage_type;
-	  config.DataDirectory = FLAGS_datadir;
+config.XayaRpcUrl = FLAGS_xaya_rpc_url;
+if (FLAGS_game_rpc_port != 0)
+{
+  config.GameRpcServer = xaya::RpcServerType::HTTP;
+  config.GameRpcPort = FLAGS_game_rpc_port;
+}
+config.EnablePruning = FLAGS_enable_pruning;
+config.StorageType = FLAGS_storage_type;
+config.DataDirectory = FLAGS_datadir;
 ```
 
 ### RPC Server Type
