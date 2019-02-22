@@ -505,16 +505,32 @@ http://repo.msys2.org/distrib/x86_64/msys2-x86_64-20180531.exe
 
 ## Compiling libxayagame
 
-There is a separate tutorial to show you how to compile libxayagame. It has all the scripts and instructions needed. 
+There are separate tutorials to show you how to compile libxayagame. They have all the scripts and instructions needed. 
 
-Finish the [How to Compile libxayagame](How-to-Compile-libxayagame) tutorial then return back here. If all goes well, you can complete that tutorial in a few minutes as it is very short. 
+**ON WINDOWS:** Finish the [How to Compile libxayagame](How-to-Compile-libxayagame) tutorial then return back here. If all goes well, you can complete that tutorial in a few minutes as it is very short. 
+
+**ON LINUX OR MAC OS X:** Consult the [libxayagame repository here](https://github.com/xaya/libxayagame) for how to build libxayagame. You basically just run:
+
+	./autogen.sh && ./configure && make && sudo make install
+
+Make sure to pay attention to the dependencies listed in the libxayagame repository listed in [Prerequisites](https://github.com/xaya/libxayagame#prerequisites).
 
 ## Compiling Hello World
 
-Now you have libxayagame built and available. 
+Now that you have libxayagame built and available, let's compile Hello World. 
+
+### Compiling Hello World on Windows
 
 1. Open up MSYS2
-1. Create a new folder for Hello World and copy in all the files for it, i.e.:
+1. Create a new folder for Hello World:
+
+	C:\msys64\home\<username>\hello world\
+	
+	In MSYS2 that is:
+	
+	\home\<username>\hello world\
+
+1. Copy in all the files for it, i.e.:
 	* helloworld.cpp &lt;⸺ mandatory
 	* build.sh &lt;⸺ mandatory
 	* hellotest.py &lt;⸺ optional
@@ -528,9 +544,23 @@ Now you have libxayagame built and available.
 
 Our build.sh script compiled Hello World as the "hello" executable file.
 
+### Compiling Hello World on Linux or Mac OS X
+
+1. Open up a terminal
+1. Navigate to your Hello World folder
+1. Run build.sh as follows:
+
+	./build.sh
+
+1. Done. 
+
 ##  Copy Dependencies
 
-However, hello won't run quite yet. libxayagame is built into it, but libxayagame has many dependencies. In a file explorer, navigate to the folder with the dependencies that we need to run hello (this will differ on Linux or Mac OS X):
+Our Hello World executable file, hello, won't run quite yet. libxayagame is built into it, but libxayagame has many dependencies. 
+
+### Copy Dependencies on Windows
+
+In a file explorer, navigate to the folder with the dependencies that we need to run hello (see below for Linux and Mac OS X):
 
 	C:\msys64\mingw64\bin
 
@@ -579,6 +609,10 @@ In there we must copy the following files into the same folder as the new Hello 
 1. zlib1.dll
 
 With those files copied, all our dependencies are covered, and we can run Hello World.
+
+### Copy Dependencies on Linux and Mac OS X
+
+If you built libxayagame as instructed above in [Compiling libxayagame](#Compiling-libxayagame), you should already have all your dependencies installed and no further action is needed. 
 
 # Run Hello World
 
