@@ -497,13 +497,17 @@ Once that's done we can compile Hello World.
 
 # MSYS2
 
-In this tutorial we are using MSYS2 (64-bit) to compile libxayagame and Hello World. You can use other tools if you wish. If you don't already have it, download MSYS2 x86_64 (https://www.msys2.org/) from this link: 
+In this tutorial we are using MSYS2 (64-bit) to compile libxayagame and Hello World. 
+
+You can use other tools if you wish. If you don't already have it, download MSYS2 x86_64 (https://www.msys2.org/) from this link: 
 
 http://repo.msys2.org/distrib/x86_64/msys2-x86_64-20180531.exe
 
 ## Compiling libxayagame
 
-There is a separate tutorial to show you how to compile libxayagame. It has all the scripts and instructions needed. Finish the [How to Compile libxayagame](How-to-Compile-libxayagame) tutorial then return back here. If all goes well, you can complete that tutorial in a few minutes as it is very short. 
+There is a separate tutorial to show you how to compile libxayagame. It has all the scripts and instructions needed. 
+
+Finish the [How to Compile libxayagame](How-to-Compile-libxayagame) tutorial then return back here. If all goes well, you can complete that tutorial in a few minutes as it is very short. 
 
 ## Compiling Hello World
 
@@ -511,11 +515,11 @@ Now you have libxayagame built and available.
 
 1. Open up MSYS2
 1. Create a new folder for Hello World and copy in all the files for it, i.e.:
-	* helloworld.cpp
-	* build.sh
-	* hellotest.py
-	* run-regtest.sh
-	* run-mainnet.sh
+	* helloworld.cpp &lt;⸺ mandatory
+	* build.sh &lt;⸺ mandatory
+	* hellotest.py &lt;⸺ optional
+	* run-regtest.sh &lt;⸺ optional
+	* run-mainnet.sh &lt;⸺ optional
 1. Run build.sh as follows:
 	
 	./build.sh
