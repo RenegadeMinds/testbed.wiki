@@ -168,13 +168,42 @@ https://www.eriksmistad.no/getting-started-with-google-test-on-ubuntu/
 	sudo cp *.a /usr/lib
 
 
+# Install protobuf
+
+The last item on our checklist prior to libxayagame is protobuf.
+
+However, we must build it from source. 
+
+In your browser or with wget, download a "cpp" bundle (there are other versions, such as "csharp" and "java", but we're using C++, so make certain to get the proper "cpp" download), such as "[protobuf-cpp-3.7.0-rc-3.tar.gz](https://github.com/protocolbuffers/protobuf/releases/download/v3.7.0-rc.3/protobuf-cpp-3.7.0-rc-3.tar.gz)" from this page:
+
+https://github.com/protocolbuffers/protobuf/releases
+
+Extract the contents of the file into `~/Downloads/protobuf/` and navigate into that folder in your terminal (above we left off in /usr/src/gtest). 
+
+	cd ~/Downloads/protobuf
+
+Compile it.
+
+	sudo ./configure
+	sudo make
+	sudo make check
+	sudo make install
+	protoc --version
+
+And now... on to libxayagame!
+
 # Install libxayagame
 
-git clone https://github.com/xaya/libxayagame.git
+We've not got all our dependencies installed and ready. It's time to get started with libxayagame!
 
-cd libxayagame
 
-./autogen.sh && ./configure && make && sudo make install
+Clone the libxayagame repository there and then navigate into it. 
+
+	git clone https://github.com/xaya/libxayagame.git
+
+	cd libxayagame
+
+	./autogen.sh && ./configure && make && sudo make install
 
 ## Sources
 
