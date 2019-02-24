@@ -31,6 +31,8 @@ Some prerequisites.
 1. build-essential
 1. autoconf-archive
 1. cmake-curses-gui
+1. libtoolize
+1. pkg-config
 
 Other dependencies.
 
@@ -39,6 +41,7 @@ Other dependencies.
 	1. libjsonrpccpp-dev 
 	1. libjsonrpccpp-tools
 	1. libzmq3-dev **<<< May need to build from source**
+	1. libsqlite3-dev
 	1. liblmdb-dev
 1. Private dependencies of libxayagame
 	1. libgoogle-glog-dev
@@ -80,6 +83,13 @@ This is required for gflags.
 
 	sudo apt-get install cmake-curses-gui
 
+# libtoolize
+
+	sudo apt-get install libtool
+
+# pkg-config
+
+	sudo apt-get install pkg-config
 
 # JSON Libraries and Tools
 
@@ -106,6 +116,9 @@ uuid-dev ??? < -- got no warnings - should be good???
 - https://github.com/zeromq/libzmq
 - https://github.com/zeromq/cppzmq
 
+# Install SQLite
+
+	sudo apt-get install libsqlite3-dev
 
 # Install LMDB
 
@@ -165,7 +178,23 @@ https://www.eriksmistad.no/getting-started-with-google-test-on-ubuntu/
 	sudo make
 	sudo cp *.a /usr/lib
 
-Note: This also installs gmock. 
+When you compile libxayagame, it must know where to look for gtest. 
+	
+	export GTEST_CFLAGS="/usr/src/gtest"
+	export GTEST_LIBS="/usr/src/gtest"
+
+You can also enter the location of the gtest libraries into `/etc/environment`. 
+
+	sudo -H gedit /etc/environment
+
+Copy and paste the following on a new line.
+
+	GTEST_CFLAGS="/usr/src/gtest"
+	GTEST_LIBS="/usr/src/gtest"
+
+Save the file and exit. 
+
+Note: Installing gtest also installs gmock. 
 
 **Source Code:**
 
@@ -209,30 +238,15 @@ We've not got all our dependencies installed and ready. It's time to get started
 
 Clone the libxayagame repository there and then navigate into it. 
 
+	cd ~/Downloads/libxayagame
 	git clone https://github.com/xaya/libxayagame.git
-
-	cd libxayagame
-
 	./autogen.sh && ./configure && make && sudo make install
+	sudo ldconfig
+
 
 **Source Code:**
 
 - https://github.com/xaya/libxayagame
-
-
-# Trouble Shooting
-
-Small typos can sabotage your work. 
-
-	ccmake-curses-gui
-	vs. 
-	cmake-curses-gui 
-	
-Note the extra "c".
-
-Try to copy and paste rather than type.
-
-
 
 
 # CONGRATULATIONS! 

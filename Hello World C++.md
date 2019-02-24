@@ -554,6 +554,18 @@ Our build.sh script compiled Hello World as the "hello" executable file.
 
 1. Done. 
 
+#### Trouble Shooting
+
+If you get an error running build.sh, in your terminal run the following 2 commands, i.e. the contents of the file. 
+
+	packages="libxayagame jsoncpp libglog gflags libzmq openssl"
+
+	g++ hello.cpp -o hello -Wall -Werror -pedantic -std=c++14 DGLOG_NO_ABBREVIATED_SEVERITIES `pkg-config --cflags ${packages}` `pkg-config --libs ${packages}` -pthread -lstdc++fs
+
+That will build the hello executable file for you. 
+
+(The error is due to the shell being mapped to dash instead of bash. It throws an error on some systems.)
+
 ##  Copy Dependencies
 
 **If you're on Windows**, our Hello World executable file, hello, won't run quite yet. libxayagame is built into it, but libxayagame has many dependencies. 
