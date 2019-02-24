@@ -4,7 +4,9 @@ In this tutorial, we'll compile libxayagame in Ubuntu so that we can use it in o
 
 This tutorial assumes a fresh install of Ubuntu 18.04.02 (Bionic Beaver). You can get a [VirtualBox VM of that here](https://www.osboxes.org/ubuntu/).
 
-If you use a different Linux distribution, the following may require you to tweak some portions or to use a different installation method. Linux is about freedom, and sometimes there's a price for that. 
+If you use a different Linux distribution, the following may require you to tweak some portions or to use a different installation method. 
+
+If you have troubles, check Trouble Shooting at the end of this tutorial for some possible answers. Otherwise, YPSEIYF (Your Preferred Search Engine Is Your Friend). 
 
 # All Work Done in a Terminal
 
@@ -43,17 +45,20 @@ Other dependencies.
 
 We'll do those all below. 
 
+
 # build-essential
 
 This is very basic. Type this in your terminal:
 
 	sudo apt-get install build-essential
 
+
 # autoconf-archive
 
 We'll need this later on. If it's not installed on your system, you will need it. 
 
 	sudo apt-get install autoconf-archive
+
 
 # JSON Libraries and Tools
 
@@ -78,6 +83,7 @@ https://github.com/cinemast/libjson-rpc-cpp/
 	https://github.com/zeromq/libzmq
 	https://github.com/zeromq/cppzmq
 
+
 # Install LMDB
 
 	sudo apt-get install liblmdb-dev
@@ -95,6 +101,7 @@ http://www.openldap.org/software/repo.html
 
 	https://github.com/google/glog
 
+
 # Install OpenSSL
 
 	sudo apt-get install libssl-dev
@@ -102,6 +109,7 @@ http://www.openldap.org/software/repo.html
 ## Sources
 
 https://github.com/openssl/openssl
+
 
 # Install gflags
 
