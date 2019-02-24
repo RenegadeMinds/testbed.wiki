@@ -2,7 +2,7 @@
 
 In this tutorial, we'll compile libxayagame in Ubuntu so that we can use it in other tutorials and even in our own games. 
 
-This tutorial assumes a fresh install of Ubuntu 18.04.02 (Bionic Beaver). You can get a [VirtualBox VM of that here](https://www.osboxes.org/ubuntu/).
+This tutorial assumes **a fresh install of Ubuntu 18.04.02 (Bionic Beaver)**. You can get a [VirtualBox VM of that here](https://www.osboxes.org/ubuntu/).
 
 If you use a different Linux distribution, the following may require you to tweak some portions or to use a different installation method. 
 
@@ -167,12 +167,15 @@ https://www.eriksmistad.no/getting-started-with-google-test-on-ubuntu/
 	sudo make
 	sudo cp *.a /usr/lib
 
+Note: This also installs gmock. 
 
 # Install protobuf
 
 The last item on our checklist prior to libxayagame is protobuf.
 
-However, we must build it from source. 
+However, **we must build it from source**. 
+
+It will take quite some time to compile, so get a beverage and a book to read, or [perhaps a YouTube video](https://www.youtube.com/channel/UCUbYY8pe-xKkvNB3fr0AENw/featured) to otherwise keep yourself occupied/entertained. 
 
 In your browser or with wget, download a "cpp" bundle (there are other versions, such as "csharp" and "java", but we're using C++, so make certain to get the proper "cpp" download), such as "[protobuf-cpp-3.7.0-rc-3.tar.gz](https://github.com/protocolbuffers/protobuf/releases/download/v3.7.0-rc.3/protobuf-cpp-3.7.0-rc-3.tar.gz)" from this page:
 
@@ -213,7 +216,15 @@ https://github.com/xaya/libxayagame
 
 # Trouble Shooting
 
-ccmake-curses-gui vs cmake-curses-gui the extra c
+Small typos can sabotage your work. 
+
+	ccmake-curses-gui
+	vs. 
+	cmake-curses-gui 
+	
+Note the extra "c".
+
+Try to copy and paste rather than type.
 
 
 
