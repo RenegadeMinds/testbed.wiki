@@ -1,0 +1,183 @@
+# How to Compile libxayagame in Ubuntu
+
+In this tutorial, we'll compile libxayagame in Ubuntu so that we can use it in other tutorials and even in our own games. 
+
+This tutorial assumes a fresh install of Ubuntu 18.04.02 (Bionic Beaver). You can get a [VirtualBox VM of that here](https://www.osboxes.org/ubuntu/).
+
+If you use a different Linux distribution, the following may require you to tweak some portions or to use a different installation method. Linux is about freedom, and sometimes there's a price for that. 
+
+# All Work Done in a Terminal
+
+Note that we'll be working exclusively in a terminal. Open one now. 
+
+# Get Dependencies
+
+There are many dependencies for libxayagame. Some of them must be installed from source code. Here we will install those dependencies and link to sources for assistance. 
+
+We will need:
+
+Some prerequisites.
+
+1. build-essential
+1. autoconf-archive
+
+Other dependencies.
+
+1. Public dependencies of libxayagame 
+	1. libjsoncpp-dev
+	1. libjsonrpccpp-dev 
+	1. libjsonrpccpp-tools
+	1. libzmq3-dev **<<< May need to build from source**
+	1. liblmdb-dev
+1. Private dependencies of libxayagame
+	1. libgoogle-glog-dev
+	1. libssl-dev
+	1. libzmq **<<< Must build from source**
+1. Other private dependencies
+	1. libgflags-dev  **<<< May need to build from source**
+	1. gtest **<<< Must build from source** 
+	1. gflags
+1. Miscellaneous dependencies
+	1. protobuf
+	1. gmock **<<< Goddamn nightmare to get this fucker working - may not be needed - absorbed into gtest**
+
+We'll do those all below. 
+
+# build-essential
+
+This is very basic. Type this in your terminal:
+
+	sudo apt-get install build-essential
+
+# autoconf-archive
+
+We'll need this later on. If it's not installed on your system, you will need it. 
+
+	sudo apt-get install autoconf-archive
+
+# JSON Libraries and Tools
+
+Install some JSON libraries. This is how we communicate.
+
+	sudo apt-get install libjsoncpp-dev
+	sudo apt-get install libjsonrpccpp-dev 
+	sudo apt-get install libjsonrpccpp-tools
+
+## Sources
+
+https://github.com/open-source-parsers/jsoncpp
+https://github.com/cinemast/libjson-rpc-cpp/
+
+
+# Install ZeroMQ
+
+	sudo apt-get install libzmq3-dev
+
+## Sources
+
+	https://github.com/zeromq/libzmq
+	https://github.com/zeromq/cppzmq
+
+# Install LMDB
+
+	sudo apt-get install liblmdb-dev
+
+## Sources
+
+https://github.com/LMDB/lmdb
+http://www.openldap.org/software/repo.html
+
+# Install glog
+
+	sudo apt-get install libgoogle-glog-dev
+
+## Sources
+
+	https://github.com/google/glog
+
+# Install OpenSSL
+
+	sudo apt-get install libssl-dev
+
+## Sources
+
+https://github.com/openssl/openssl
+
+# Install gflags
+
+	// sudo apt-get install libgflags-dev
+
+You must build from source. 
+
+## Sources
+
+https://github.com/gflags/gflags
+
+## Install Instructions
+
+https://github.com/gflags/gflags/blob/master/INSTALL.md
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# CONGRATULATIONS! 
+
+Congratulations! You've just built your own GSP using libxayagame. You can now proceed on to the Hello World in C++ tutorial where we'll put libxayagame to good use! 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
