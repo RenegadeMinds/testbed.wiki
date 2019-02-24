@@ -40,112 +40,28 @@ Other dependencies.
 	1. libjsoncpp-dev
 	1. libjsonrpccpp-dev 
 	1. libjsonrpccpp-tools
-	1. libzmq3-dev **<<< May need to build from source**
+	1. libzmq3-dev
 	1. libsqlite3-dev
 	1. liblmdb-dev
 1. Private dependencies of libxayagame
 	1. libgoogle-glog-dev
 	1. libssl-dev
-	1. libzmq **<<< Must build from source**
+	1. libzmq 
 1. Other private dependencies
-	1. libgflags-dev  **<<< May need to build from source**
-	1. gtest **<<< Must build from source** 
+	1. libgflags-dev 
+	1. gtest 
 	1. gflags
 1. Miscellaneous dependencies
 	1. protobuf
-	1. gmock **<<< Goddamn nightmare to get this fucker working - may not be needed - absorbed into gtest**
 
 We'll do those all below. 
 
 
-# build-essential
+# Install Prerequisites
 
 This is a prerequisite. Type this in your terminal:
 
-	sudo apt-get install build-essential
-
-When you are prompted as follows:
-
-	Do you want to continue? [Y/n]
-
-Answer with "Y". This will be the same for many others below, so we won't repeat this step. 
-
-
-# autoconf-archive
-
-We'll need this later on. If it's not installed on your system, install it now. 
-
-	sudo apt-get install autoconf-archive
-
-# cmake-curses-gui
-
-This is required for gflags.
-
-	sudo apt-get install cmake-curses-gui
-
-# libtoolize
-
-	sudo apt-get install libtool
-
-# pkg-config
-
-	sudo apt-get install pkg-config
-
-# JSON Libraries and Tools
-
-Install some JSON libraries. This is how we communicate.
-
-	sudo apt-get install libjsoncpp-dev
-	sudo apt-get install libjsonrpccpp-dev 
-	sudo apt-get install libjsonrpccpp-tools
-
-**Source Code:**
-
-- https://github.com/open-source-parsers/jsoncpp
-- https://github.com/cinemast/libjson-rpc-cpp/
-
-
-# Install ZeroMQ
-
-	sudo apt-get install libzmq3-dev
-
-uuid-dev ??? < -- got no warnings - should be good???
-
-**Source Code:**
-
-- https://github.com/zeromq/libzmq
-- https://github.com/zeromq/cppzmq
-
-# Install SQLite
-
-	sudo apt-get install libsqlite3-dev
-
-# Install LMDB
-
-	sudo apt-get install liblmdb-dev
-
-**Source Code:**
-
-- https://github.com/LMDB/lmdb
-- http://www.openldap.org/software/repo.html
-
-# Install glog
-
-	sudo apt-get install libgoogle-glog-dev
-
-**Source Code:**
-
-- https://github.com/google/glog
-
-
-# Install OpenSSL
-
-	sudo apt-get install libssl-dev
-
-**Source Code:**
-
-- https://github.com/openssl/openssl
-
+	sudo apt-get install build-essential autoconf-archive cmake-curses-gui libtool pkg-config libjsoncpp-dev libjsonrpccpp-dev libjsonrpccpp-tools libzmq3-dev libsqlite3-dev liblmdb-dev libgoogle-glog-dev libssl-dev
 
 # Install gflags
 

@@ -40,20 +40,19 @@ Other dependencies.
 	1. libjsoncpp-dev
 	1. libjsonrpccpp-dev 
 	1. libjsonrpccpp-tools
-	1. libzmq3-dev **<<< May need to build from source**
+	1. libzmq3-dev
 	1. libsqlite3-dev
 	1. liblmdb-dev
 1. Private dependencies of libxayagame
 	1. libgoogle-glog-dev
 	1. libssl-dev
-	1. libzmq **<<< Must build from source**
+	1. libzmq 
 1. Other private dependencies
-	1. libgflags-dev  **<<< May need to build from source**
-	1. gtest **<<< Must build from source** 
+	1. libgflags-dev 
+	1. gtest 
 	1. gflags
 1. Miscellaneous dependencies
 	1. protobuf
-	1. gmock **<<< Goddamn nightmare to get this fucker working - may not be needed - absorbed into gtest**
 
 We'll do those all below. 
 
@@ -109,7 +108,6 @@ Install some JSON libraries. This is how we communicate.
 
 	sudo apt-get install libzmq3-dev
 
-uuid-dev ??? < -- got no warnings - should be good???
 
 **Source Code:**
 
