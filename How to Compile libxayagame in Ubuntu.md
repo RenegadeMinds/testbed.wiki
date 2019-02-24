@@ -60,6 +60,12 @@ This is a prerequisite. Type this in your terminal:
 
 	sudo apt-get install build-essential
 
+When you are prompted as follows:
+
+	Do you want to continue? [Y/n]
+
+Answer with "Y". This will be the same for many others below, so we won't repeat this step. 
+
 
 # autoconf-archive
 
