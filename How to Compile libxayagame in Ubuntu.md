@@ -15,7 +15,7 @@ Note that we'll be working exclusively in a terminal. Open one now.
 
 # Navigate to Downloads
 
-In your terminal, cd to your Downloads folder. We'll work in there. If you choose another folder, just remember that our assumption here is that you're in Downloads, so adjust as required. Navigate there now.
+In your terminal, `cd` to your Downloads folder. We'll work in there. If you choose another folder, just remember that our assumption here is that you're in Downloads, so adjust as required. Navigate there now.
 
 	cd ~/Downloads
 
@@ -89,11 +89,10 @@ Install some JSON libraries. This is how we communicate.
 	sudo apt-get install libjsonrpccpp-dev 
 	sudo apt-get install libjsonrpccpp-tools
 
-## Sources
+**Source Code:**
 
-https://github.com/open-source-parsers/jsoncpp
-
-https://github.com/cinemast/libjson-rpc-cpp/
+- https://github.com/open-source-parsers/jsoncpp
+- https://github.com/cinemast/libjson-rpc-cpp/
 
 
 # Install ZeroMQ
@@ -102,38 +101,37 @@ https://github.com/cinemast/libjson-rpc-cpp/
 
 uuid-dev ??? < -- got no warnings - should be good???
 
-## Sources
+**Source Code:**
 
-	https://github.com/zeromq/libzmq
-	https://github.com/zeromq/cppzmq
+- https://github.com/zeromq/libzmq
+- https://github.com/zeromq/cppzmq
 
 
 # Install LMDB
 
 	sudo apt-get install liblmdb-dev
 
-## Sources
+**Source Code:**
 
-https://github.com/LMDB/lmdb
-
-http://www.openldap.org/software/repo.html
+- https://github.com/LMDB/lmdb
+- http://www.openldap.org/software/repo.html
 
 # Install glog
 
 	sudo apt-get install libgoogle-glog-dev
 
-## Sources
+**Source Code:**
 
-	https://github.com/google/glog
+- https://github.com/google/glog
 
 
 # Install OpenSSL
 
 	sudo apt-get install libssl-dev
 
-## Sources
+**Source Code:**
 
-https://github.com/openssl/openssl
+- https://github.com/openssl/openssl
 
 
 # Install gflags
@@ -149,9 +147,9 @@ https://github.com/gflags/gflags/blob/master/INSTALL.md
 Once you've completed that, return back here and continue. 
 
 
-## Sources
+**Source Code:**
 
-https://github.com/gflags/gflags
+- https://github.com/gflags/gflags
 
 
 # Install gtest
@@ -168,6 +166,10 @@ https://www.eriksmistad.no/getting-started-with-google-test-on-ubuntu/
 	sudo cp *.a /usr/lib
 
 Note: This also installs gmock. 
+
+**Source Code:**
+
+- https://github.com/google/googletest
 
 # Install protobuf
 
@@ -195,6 +197,11 @@ Compile it.
 
 And now... on to libxayagame!
 
+**Source Code:**
+
+- https://github.com/protocolbuffers/protobuf/
+
+
 # Install libxayagame
 
 We've not got all our dependencies installed and ready. It's time to get started with libxayagame!
@@ -208,10 +215,9 @@ Clone the libxayagame repository there and then navigate into it.
 
 	./autogen.sh && ./configure && make && sudo make install
 
-## Sources
+**Source Code:**
 
-https://github.com/xaya/libxayagame
-
+- https://github.com/xaya/libxayagame
 
 
 # Trouble Shooting
