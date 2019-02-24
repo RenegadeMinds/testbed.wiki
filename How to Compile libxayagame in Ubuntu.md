@@ -138,39 +138,39 @@ https://github.com/openssl/openssl
 
 # Install gflags
 
-	// sudo apt-get install libgflags-dev
+You cannot use `sudo apt-get install libgflags-dev` because it does not include `pkg-config`. 
 
-You must build from source. 
+**You must build from source.** 
 
 Refer to the official instructions here:
 
 https://github.com/gflags/gflags/blob/master/INSTALL.md
+
+Once you've completed that, return back here and continue. 
 
 
 ## Sources
 
 https://github.com/gflags/gflags
 
-## Install Instructions
-
-https://github.com/gflags/gflags/blob/master/INSTALL.md
-
 
 # Install gtest
 
+Installing gtest only installs the source files. You must then compile the code yourself. The following instructions are from here:
+
 https://www.eriksmistad.no/getting-started-with-google-test-on-ubuntu/
 
-	sudo apt-get install libgtest-dev
-
-	Note that this package only install source files. You have to compile the code yourself to create the necessary library files. These source files should be located at /usr/src/gtest. Browse to this folder and use cmake to compile the library:
-
-	sudo apt-get install cmake # install cmake
-	cd /usr/src/gtest
-	sudo cmake CMakeLists.txt
-	sudo make
- 
-	# copy or symlink libgtest.a and libgtest_main.a to your /usr/lib folder
-	sudo cp *.a /usr/lib
+>	sudo apt-get install libgtest-dev
+>
+> Note that this package only install source files. You have to compile the code yourself to create the necessary library files. These source files should be located at /usr/src/gtest. Browse to this folder and use cmake to compile the library:
+>
+>	sudo apt-get install cmake # install cmake
+>	cd /usr/src/gtest
+>	sudo cmake CMakeLists.txt
+>	sudo make
+> 
+>	# copy or symlink libgtest.a and libgtest_main.a to your /usr/lib folder
+>	sudo cp *.a /usr/lib
 
 
 # Install libxayagame
