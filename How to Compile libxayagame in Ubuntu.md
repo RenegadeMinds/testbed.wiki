@@ -79,6 +79,8 @@ https://github.com/cinemast/libjson-rpc-cpp/
 
 	sudo apt-get install libzmq3-dev
 
+uuid-dev ???
+
 ## Sources
 
 	https://github.com/zeromq/libzmq
