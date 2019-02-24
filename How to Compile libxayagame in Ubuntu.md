@@ -48,14 +48,14 @@ We'll do those all below.
 
 # build-essential
 
-This is very basic. Type this in your terminal:
+This is a prerequisite. Type this in your terminal:
 
 	sudo apt-get install build-essential
 
 
 # autoconf-archive
 
-We'll need this later on. If it's not installed on your system, you will need it. 
+We'll need this later on. If it's not installed on your system, install it now. 
 
 	sudo apt-get install autoconf-archive
 
