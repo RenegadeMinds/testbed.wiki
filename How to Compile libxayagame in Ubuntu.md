@@ -45,6 +45,11 @@ Other dependencies.
 
 We'll do those all below. 
 
+# Navigate to Downloads
+
+In your terminal, cd to your Downloads folder. We'll work in there. If you choose another folder, just remember that our assumption here is that you're in Downloads, so adjust as required. Navigate there now.
+
+	cd ~/Downloads
 
 # build-essential
 
@@ -130,13 +135,17 @@ https://github.com/gflags/gflags
 https://github.com/gflags/gflags/blob/master/INSTALL.md
 
 
+# Install libxayagame
 
+git clone https://github.com/xaya/libxayagame.git
 
+cd libxayagame
 
+./autogen.sh && ./configure && make && sudo make install
 
+## Sources
 
-
-
+https://github.com/xaya/libxayagame
 
 
 
