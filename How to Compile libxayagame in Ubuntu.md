@@ -12,9 +12,17 @@ If you have troubles, check Trouble Shooting at the end of this tutorial for som
 
 Note that we'll be working exclusively in a terminal. Open one now. 
 
+
+# Navigate to Downloads
+
+In your terminal, cd to your Downloads folder. We'll work in there. If you choose another folder, just remember that our assumption here is that you're in Downloads, so adjust as required. Navigate there now.
+
+	cd ~/Downloads
+
+
 # Get Dependencies
 
-There are many dependencies for libxayagame. Some of them must be installed from source code. Here we will install those dependencies and link to sources for assistance. 
+There are many dependencies for libxayagame and/or the libraries that it uses. Some of them must be installed from source code. Here we will install those dependencies and link to sources for assistance. 
 
 We will need:
 
@@ -45,11 +53,6 @@ Other dependencies.
 
 We'll do those all below. 
 
-# Navigate to Downloads
-
-In your terminal, cd to your Downloads folder. We'll work in there. If you choose another folder, just remember that our assumption here is that you're in Downloads, so adjust as required. Navigate there now.
-
-	cd ~/Downloads
 
 # build-essential
 
