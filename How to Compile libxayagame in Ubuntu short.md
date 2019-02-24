@@ -57,9 +57,9 @@ Other dependencies.
 We'll do those all below. 
 
 
-# Install Prerequisites
+# Install Prerequisites and Dependencies
 
-This is a prerequisite. Type this in your terminal:
+The following will install the prerequisites and dependencies for you. Copy and paste this in your terminal:
 
 	sudo apt-get install build-essential autoconf-archive cmake-curses-gui libtool pkg-config libjsoncpp-dev libjsonrpccpp-dev libjsonrpccpp-tools libzmq3-dev libsqlite3-dev liblmdb-dev libgoogle-glog-dev libssl-dev
 

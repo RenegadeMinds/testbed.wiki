@@ -59,7 +59,7 @@ We'll do those all below.
 
 # build-essential
 
-This is a prerequisite. Type this in your terminal:
+This is a prerequisite. Copy and past this in your terminal:
 
 	sudo apt-get install build-essential
 
