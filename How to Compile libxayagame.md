@@ -4,13 +4,42 @@ In this tutorial, we'll compile libxayagame so that we can use it in other tutor
 
 # Get Downloads
 
+You will need to have several downloads and/or programs installed. 
+
+1. MSYS2
+1. Git
+1. libxayagame
+1. libxayagame compiler files
+
+# MSYS2
+
 Download MSYS2 x86_64 (https://www.msys2.org/) from this link: 
 
 http://repo.msys2.org/distrib/x86_64/msys2-x86_64-20180531.exe
 
 Install into default path `C:/msys64` then run MSYS2 (the 64-bit version and **NOT** the 32-bit version) from your Start menu.
 
-You will need several files. 
+# Git
+
+Git is a prerequisite for the scripts used to compile libxayagame. You can get Git from several sources. 
+
+https://gitforwindows.org/
+
+https://desktop.github.com/
+
+# libxayagame
+
+Open up MSYS2. You should be in your home folder, i.e. `/home/<username>/`. If not, navigate there.
+
+Use git to close the libxayagame repository.
+
+	git clone https://github.com/xaya/libxayagame.git
+
+Do not `cd` into the libxayagame folder. 
+
+# libxayagame Compiler Files
+
+You will need several files to compile libxayagame. 
 
 - input1.txt
 - input2.txt

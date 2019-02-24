@@ -30,6 +30,7 @@ Some prerequisites.
 
 1. build-essential
 1. autoconf-archive
+1. cmake-curses-gui
 
 Other dependencies.
 
@@ -73,6 +74,12 @@ We'll need this later on. If it's not installed on your system, install it now.
 
 	sudo apt-get install autoconf-archive
 
+# cmake-curses-gui
+
+This is required for gflags.
+
+	sudo apt-get install cmake-curses-gui
+
 
 # JSON Libraries and Tools
 
@@ -93,7 +100,7 @@ https://github.com/cinemast/libjson-rpc-cpp/
 
 	sudo apt-get install libzmq3-dev
 
-uuid-dev ???
+uuid-dev ??? < -- got no warnings - should be good???
 
 ## Sources
 
@@ -135,6 +142,11 @@ https://github.com/openssl/openssl
 
 You must build from source. 
 
+Refer to the official instructions here:
+
+https://github.com/gflags/gflags/blob/master/INSTALL.md
+
+
 ## Sources
 
 https://github.com/gflags/gflags
@@ -175,6 +187,9 @@ https://github.com/xaya/libxayagame
 
 
 
+# Trouble Shooting
+
+ccmake-curses-gui vs cmake-curses-gui the extra c
 
 
 
