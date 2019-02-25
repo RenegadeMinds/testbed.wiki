@@ -745,7 +745,13 @@ Or on Windows like this:
 
 Run one of those now. 
 
+Hello World on Windows:
+
 ![Screenshot of Hello World](img/hello-running-in-command-prompt.png)
+
+Hello World on Linux:
+
+![Screenshot of Hello World](img/helloworld-ubuntu.png)
 
 The output you can see in the screenshot above happens whenever a new move is made. We didn't add this to our code, but you can add that hello daemon output as we've done in the screenshot like this:
 
