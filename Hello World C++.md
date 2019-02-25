@@ -741,6 +741,8 @@ Or on Windows like this:
 
 	hello.exe --xaya_rpc_url="http://user:password@localhost:8396" --game_rpc_port=29050 --storage_type=memory --datadir=/tmp/xayagame
 
+### Real-world Hello World
+
 Run one of those now. 
 
 ![Screenshot of Hello World](img/hello-running-in-command-prompt.png)
