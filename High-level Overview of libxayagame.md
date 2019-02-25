@@ -15,7 +15,7 @@ libxayagame reads all the relevant game information from the blockchain through 
 
 It can store the game state in memory or in a database, such as SQLite or LMDB.
 
-![Data storage for libxayagame game states](img/libxayagame-data-storage.png)
+![Data storage for libxayagame game states](img/libxayagame-data-storage-3.png)
 
 The GSP runs autonomously and processes new blocks as they come in, in real time.
 
