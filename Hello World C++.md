@@ -1,13 +1,16 @@
 # Hello World C++
 
-In this tutorial we're going to build a Hello World console application in C++ from scratch. Once we're finished, we'll run it, check its game state, then make a move and say hello to everyone. This all involves several major steps. 
+99% of everything you need to know about creating games on the XAYA blockchain gaming platform is covered in this tutorial. Only a few topics aren't covered, such as game logic.
+
+In this tutorial we're going to build a Hello World console application in C++ from scratch. Once we're finished, we'll run it, check its game state, then make a move and say hello to everyone. This involves several major steps. 
 
 1. Write our Hello World code
-2. Compile libxayagame so that we can include it in our executable
-3. Compile our Hello World game with libxayagame
-4. Sort out the extra dependency files that we need
-5. Check the game state
-6. Make a move and say hello!
+1. Compile libxayagame so that we can include it in our executable
+1. Compile our Hello World game with libxayagame
+1. Sort out the extra dependency files that we need
+1. Start xayad and Hello World with the proper flags
+1. Check the game state
+1. Make a move and say hello!
 
 Our application will incorporate libxayagame and will run as a daemon. In another command prompt or terminal, we'll send moves to the game via JSON RPC and retrieve the results as serialised JSON. Our sending and receiving there mimics a "front end" as it were. 
 
@@ -16,6 +19,8 @@ Our application will incorporate libxayagame and will run as a daemon. In anothe
 The Hello World game that you're about to write does 1 simple thing: give people a way to say "Hello!" and then return a list of the last message that they sent. No more. No less. 
 
 # Download the Code
+
+All the code for Hello World is available for you as a finished product here. You can either write the code yourself as we progress, or you can open up the code in your editor and follow along. 
 
 Download just the [source code here](Hello-World-source-code.zip).
 
