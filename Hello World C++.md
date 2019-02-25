@@ -946,7 +946,13 @@ Or prettified:
 
 Looking in our hello daemon, we can see our move output. 
 
+In Windows:
+
 ![name_update in hello](img/alice-in-wonderland-in-hello.png)
+
+In Linux:
+
+![name_update in hello](img/hello-world-alice-in-wonderland.png)
 
 # Summary
 
