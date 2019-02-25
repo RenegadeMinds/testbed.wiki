@@ -560,7 +560,7 @@ If you get an error running build.sh, in your terminal run the following 2 comma
 
 	packages="libxayagame jsoncpp libglog gflags libzmq openssl"
 
-	g++ hello.cpp -o hello -Wall -Werror -pedantic -std=c++14 DGLOG_NO_ABBREVIATED_SEVERITIES `pkg-config --cflags ${packages}` `pkg-config --libs ${packages}` -pthread -lstdc++fs
+	g++ hello.cpp -o hello -Wall -Werror -pedantic -std=c++14 -DGLOG_NO_ABBREVIATED_SEVERITIES `pkg-config --cflags ${packages}` `pkg-config --libs ${packages}` -pthread -lstdc++fs
 
 That will build the hello executable file for you. 
 
