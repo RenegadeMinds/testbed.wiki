@@ -21,7 +21,7 @@ Install into default path `C:/msys64` then run MSYS2 (the 64-bit version and **N
 
 # Git
 
-Git is a prerequisite for the scripts used to compile libxayagame. You can get Git from several sources. 
+Git is a prerequisite for the scripts used to compile libxayagame and must be installed. You can get Git from several sources. 
 
 https://gitforwindows.org/
 
