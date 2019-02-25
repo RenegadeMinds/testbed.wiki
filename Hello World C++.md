@@ -717,6 +717,10 @@ Our flags to run hello are complete.
 
 Navigate in a command prompt to the hello executable. 
 
+### Regtest
+
+This is the network that you would use for development. It is here for informational purposes. You should likely run on mainnet.
+
 Running on the regtest chain will look like this:
 
 	./hello --xaya_rpc_url="http://user:password@localhost:18493" --game_rpc_port=29050  --storage_type=memory --datadir=/tmp/xayagame
@@ -724,6 +728,10 @@ Running on the regtest chain will look like this:
 Or on Windows like this:
 
 	hello.exe --xaya_rpc_url="http://user:password@localhost:18493" --game_rpc_port=29050 --storage_type=memory --datadir=/tmp/xayagame
+
+### Mainnet
+
+Real games run on mainnet. You should use this to see actual, real-world results. 
 
 Running on mainnet will look like this (these are the flags we created above):
 
