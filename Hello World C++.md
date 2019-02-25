@@ -1,6 +1,17 @@
 # Hello World C++
 
-99% of everything you need to know about creating games on the XAYA blockchain gaming platform is covered in this tutorial. Only a few topics aren't covered, such as game logic.
+99% of everything you need to know about creating games on the XAYA blockchain gaming platform is covered in this tutorial. Only a few topics aren't covered, such as game logic. 
+
+While this is long, it is thorough and you will learn many core concepts:
+
+1. Starting xayad with the proper flags
+1. Starting your game daemon with the proper flags
+1. Working with daemons (xayad and libxayagame)
+1. Calling libxayagame
+1. Getting a game state
+1. Making a move
+
+All of this will become clear as we build and run a concrete implementation.
 
 In this tutorial we're going to build a Hello World console application in C++ from scratch. Once we're finished, we'll run it, check its game state, then make a move and say hello to everyone. This involves several major steps. 
 
