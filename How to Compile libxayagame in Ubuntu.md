@@ -33,6 +33,7 @@ Some prerequisites.
 1. cmake-curses-gui
 1. libtoolize
 1. pkg-config
+1. git
 
 Other dependencies.
 
@@ -89,6 +90,10 @@ This is required for gflags.
 # pkg-config
 
 	sudo apt-get install pkg-config
+
+# git
+
+	sudo apt-get install git
 
 # JSON Libraries and Tools
 
@@ -239,8 +244,8 @@ We've not got all our dependencies installed and ready. It's time to get started
 
 Clone the libxayagame repository there and then navigate into it. 
 
-	cd ~/Downloads/libxayagame
 	git clone https://github.com/xaya/libxayagame.git
+	cd ~/Downloads/libxayagame	
 	./autogen.sh && ./configure && make && sudo make install
 	sudo ldconfig
 

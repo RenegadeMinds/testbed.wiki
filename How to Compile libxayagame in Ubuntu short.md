@@ -33,6 +33,7 @@ Some prerequisites.
 1. cmake-curses-gui
 1. libtoolize
 1. pkg-config
+1. git
 
 Other dependencies.
 
@@ -61,7 +62,7 @@ We'll do those all below.
 
 The following will install the prerequisites and dependencies for you. Copy and paste this in your terminal:
 
-	sudo apt-get install build-essential autoconf-archive cmake-curses-gui libtool pkg-config libjsoncpp-dev libjsonrpccpp-dev libjsonrpccpp-tools libzmq3-dev libsqlite3-dev liblmdb-dev libgoogle-glog-dev libssl-dev
+	sudo apt-get install build-essential autoconf-archive cmake-curses-gui libtool pkg-config git libjsoncpp-dev libjsonrpccpp-dev libjsonrpccpp-tools libzmq3-dev libsqlite3-dev liblmdb-dev libgoogle-glog-dev libssl-dev
 
 # Install gflags
 
@@ -157,8 +158,8 @@ We've not got all our dependencies installed and ready. It's time to get started
 
 Clone the libxayagame repository there and then navigate into it. 
 
-	cd ~/Downloads/libxayagame
 	git clone https://github.com/xaya/libxayagame.git
+	cd ~/Downloads/libxayagame	
 	./autogen.sh && ./configure && make && sudo make install
 	sudo ldconfig
 
