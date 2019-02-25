@@ -214,12 +214,15 @@ Extract the contents of the file into `~/Downloads/protobuf/` and navigate into 
 
 	cd ~/Downloads/protobuf
 
-Compile it.
+Make sure that you didn't extract the extra directory depth and that the files are in that folder. 
+
+Compiling will take some time. You can skip the "sudo make check" step to save time. 
 
 	sudo ./configure
 	sudo make
 	sudo make check
 	sudo make install
+	sudo ldconfig
 	protoc --version
 
 And now... on to libxayagame!
