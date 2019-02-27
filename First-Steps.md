@@ -1,5 +1,7 @@
 # First Steps Tutorial
 
+There are many tutorials and documents to help you get started, but let's get straight to some fast action by learning about XAYA and specifically xayad, the daemon engine at the core of the XAYA blockchain!
+
 The XAYA blockchain is a decentralised data-store.
 
 For minimal fees, people can create unique names (also called accounts) in the XAYA blockchain and update them with additional data (called values). The main attribute is that **only** the person who created a name has its private key to update this additional data. They cannot be stolen, forged or censored.
@@ -206,7 +208,7 @@ Your balance will be returned similar to this:
 
 Before we create a name, it would be useful to know what a name is. The short answer is that it's a unique ID that only the owner can control. Let's find out what that means. 
 
-From the [XAYA Specifications blockchain document](https://github.com/xaya/xaya_docs/blob/master/blockchain.md#name-and-value-restrictions-):
+From the [XAYA Specifications blockchain document](https://github.com/xaya/xaya/tree/master/doc/xaya/blockchain.md#name-and-value-restrictions-):
 
 <blockquote>
 
