@@ -1,8 +1,8 @@
 # How to Compile libxayagame
 
-In this tutorial, we'll compile libxayagame so that we can use it in other tutorials and even in our own games. 
+In this tutorial, we'll compile libxayagame for C++ so that we can use it in other tutorials and even in our own games. 
 
-# MSYS2
+## MSYS2
 
 Download MSYS2 x86_64 (https://www.msys2.org/) from this link: 
 
@@ -16,17 +16,19 @@ Update with pacman as follows.
 
 Click the X in the upper-right corner to close the terminal and restart MSYS2 MinGW 64-bit again. 
 
+## Build & Install libxayagame
+
 Next, run this command to get the script that will build libxayagame for you.
 
 	curl https://raw.githubusercontent.com/xaya/xaya_tutorials/master/build_files/build.sh > build.sh; ./build.sh
 
 Done!
 
-# CONGRATULATIONS! 
+## CONGRATULATIONS! 
 
-Congratulations! You've just built your own GSP using libxayagame. You can now proceed on to the Hello World in C++ tutorial where we'll put libxayagame to good use! 
+Congratulations! You've just built your own GSP using libxayagame. You can now proceed on to the [Hello World in C++ tutorial](Hello-World-C--) where we'll put libxayagame to good use! 
 
-# Update libxayagame
+## Update libxayagame
 
 We update libxayagame periodically. If you wish to update your build, enter the following into the same MSYS2 MinGW 64-bit terminal that you used above. 
 
