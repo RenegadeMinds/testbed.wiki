@@ -1,324 +1,324 @@
 == Blockchain ==
 
-getbestblockhash
+- getbestblockhash
 
-getblock "blockhash" ( verbosity ) 
+- getblock "blockhash" ( verbosity ) 
 
-getblockchaininfo
+- getblockchaininfo
 
-getblockcount
+- getblockcount
 
-getblockhash height
+- getblockhash height
 
-getblockheader "hash" ( verbose )
+- getblockheader "hash" ( verbose )
 
-getblockstats hash_or_height ( stats )
+- getblockstats hash_or_height ( stats )
 
-getchaintips
+- getchaintips
 
-getchaintxstats ( nblocks blockhash )
+- getchaintxstats ( nblocks blockhash )
 
-getdifficulty
+- getdifficulty
 
-getmempoolancestors txid ( verbose )
+- getmempoolancestors txid ( verbose )
 
-getmempooldescendants txid ( verbose )
+- getmempooldescendants txid ( verbose )
 
-getmempoolentry txid
+- getmempoolentry txid
 
-getmempoolinfo
+- getmempoolinfo
 
-getrawmempool ( verbose )
+- getrawmempool ( verbose )
 
-gettxout "txid" n ( include_mempool )
+- gettxout "txid" n ( include_mempool )
 
-gettxoutproof ["txid",...] ( blockhash )
+- gettxoutproof ["txid",...] ( blockhash )
 
-gettxoutsetinfo
+- gettxoutsetinfo
 
-preciousblock "blockhash"
+- preciousblock "blockhash"
 
-pruneblockchain
+- pruneblockchain
 
-savemempool
+- savemempool
 
-scantxoutset <action> ( <scanobjects> )
+- scantxoutset <action> ( <scanobjects> )
 
-verifychain ( checklevel nblocks )
+- verifychain ( checklevel nblocks )
 
-verifytxoutproof "proof"
+- verifytxoutproof "proof"
 
 
 
-== Control ==
+# Control
 
-getmemoryinfo ("mode")
+- getmemoryinfo ("mode")
 
-help ( "command" )
+- help ( "command" )
 
-logging ( <include> <exclude> )
+- logging ( <include> <exclude> )
 
-stop
+- stop
 
-uptime
+- uptime
 
 
 
-== Game ==
+# Game
 
-game_sendupdates "gameid" "fromblock" ("toblock")
+- game_sendupdates "gameid" "fromblock" ("toblock")
 
-trackedgames ("command" "gameid")
+- trackedgames ("command" "gameid")
 
 
 
-== Generating ==
+# Generating
 
-generate nblocks ( maxtries ) ( algo )
+- generate nblocks ( maxtries ) ( algo )
 
-generatetoaddress nblocks address (maxtries) (algo)
+- generatetoaddress nblocks address (maxtries) (algo)
 
 
 
-== Mining ==
+# Mining
 
-createauxblock <address>
+- createauxblock <address>
 
-creatework <address>
+- creatework <address>
 
-getauxblock (hash auxpow)
+- getauxblock (hash auxpow)
 
-getblocktemplate ( TemplateRequest )
+- getblocktemplate ( TemplateRequest )
 
-getmininginfo
+- getmininginfo
 
-getnetworkhashps ( nblocks height )
+- getnetworkhashps ( nblocks height )
 
-getwork ((hash) data)
+- getwork ((hash) data)
 
-prioritisetransaction <txid> <dummy value> <fee delta>
+- prioritisetransaction <txid> <dummy value> <fee delta>
 
-submitauxblock <hash> <auxpow>
+- submitauxblock <hash> <auxpow>
 
-submitblock "hexdata"  ( "dummy" )
+- submitblock "hexdata"  ( "dummy" )
 
-submitheader "hexdata"
+- submitheader "hexdata"
 
-submitwork (<hash>) <data>
+- submitwork (<hash>) <data>
 
 
 
-== Names ==
+# Names
 
-name_checkdb
+- name_checkdb
 
-name_history "name"
+- name_history "name"
 
-name_list ("name")
+- name_list ("name")
 
-name_pending ("name")
+- name_pending ("name")
 
-name_register "name" "value" ("options")
+- name_register "name" "value" ("options")
 
-name_scan ("start" ("count" ("options")))
+- name_scan ("start" ("count" ("options")))
 
-name_show "name"
+- name_show "name"
 
-name_update "name" "value" ("options")
+- name_update "name" "value" ("options")
 
-sendtoname "name" amount ( "comment" "comment_to" subtractfeefromamount replaceable conf_target "estimate_mode")
+- sendtoname "name" amount ( "comment" "comment_to" subtractfeefromamount replaceable conf_target "estimate_mode")
 
 
 
-== Network ==
+# Network
 
-addnode "node" "add|remove|onetry"
+- addnode "node" "add|remove|onetry"
 
-clearbanned
+- clearbanned
 
-disconnectnode "[address]" [nodeid]
+- disconnectnode "[address]" [nodeid]
 
-getaddednodeinfo ( "node" )
+- getaddednodeinfo ( "node" )
 
-getconnectioncount
+- getconnectioncount
 
-getnettotals
+- getnettotals
 
-getnetworkinfo
+- getnetworkinfo
 
-getnodeaddresses ( count )
+- getnodeaddresses ( count )
 
-getpeerinfo
+- getpeerinfo
 
-listbanned
+- listbanned
 
-ping
+- ping
 
-setban "subnet" "add|remove" (bantime) (absolute)
+- setban "subnet" "add|remove" (bantime) (absolute)
 
-setnetworkactive true|false
+- setnetworkactive true|false
 
 
 
-== Rawtransactions ==
+# Rawtransactions
 
-combinepsbt ["psbt",...]
+- combinepsbt ["psbt",...]
 
-combinerawtransaction ["hexstring",...]
+- combinerawtransaction ["hexstring",...]
 
-converttopsbt "hexstring" ( permitsigdata iswitness )
+- converttopsbt "hexstring" ( permitsigdata iswitness )
 
-createpsbt [{"txid":"id","vout":n},...] [{"address":amount},{"data":"hex"},...] ( locktime ) ( replaceable )
+- createpsbt [{"txid":"id","vout":n},...] [{"address":amount},{"data":"hex"},...] ( locktime ) ( replaceable )
 
-createrawtransaction [{"txid":"id","vout":n},...] [{"address":amount},{"data":"hex"},...] ( locktime ) ( replaceable )
+- createrawtransaction [{"txid":"id","vout":n},...] [{"address":amount},{"data":"hex"},...] ( locktime ) ( replaceable )
 
-decodepsbt "psbt"
+- decodepsbt "psbt"
 
-decoderawtransaction "hexstring" ( iswitness )
+- decoderawtransaction "hexstring" ( iswitness )
 
-decodescript "hexstring"
+- decodescript "hexstring"
 
-finalizepsbt "psbt" ( extract )
+- finalizepsbt "psbt" ( extract )
 
-fundrawtransaction "hexstring" ( options iswitness )
+- fundrawtransaction "hexstring" ( options iswitness )
 
-getrawtransaction "txid" ( verbose "blockhash" )
+- getrawtransaction "txid" ( verbose "blockhash" )
 
-namerawtransaction "hexstring" vout nameop
+- namerawtransaction "hexstring" vout nameop
 
-sendrawtransaction "hexstring" ( allowhighfees )
+- sendrawtransaction "hexstring" ( allowhighfees )
 
-signrawtransactionwithkey "hexstring" ["privatekey1",...] ( [{"txid":"id","vout":n,"scriptPubKey":"hex","redeemScript":"hex"},...] sighashtype )
+- signrawtransactionwithkey "hexstring" ["privatekey1",...] ( [{"txid":"id","vout":n,"scriptPubKey":"hex","redeemScript":"hex"},...] sighashtype )
 
-testmempoolaccept ["rawtxs"] ( allowhighfees )
+- testmempoolaccept ["rawtxs"] ( allowhighfees )
 
 
 
-== Util ==
+# Util
 
-createmultisig nrequired ["key",...] ( "address_type" )
+- createmultisig nrequired ["key",...] ( "address_type" )
 
-estimatesmartfee conf_target ("estimate_mode")
+- estimatesmartfee conf_target ("estimate_mode")
 
-signmessagewithprivkey "privkey" "message"
+- signmessagewithprivkey "privkey" "message"
 
-validateaddress "address"
+- validateaddress "address"
 
-verifymessage "address" "signature" "message"
+- verifymessage "address" "signature" "message"
 
 
 
-== Wallet ==
+# Wallet
 
-abandontransaction "txid"
+- abandontransaction "txid"
 
-abortrescan
+- abortrescan
 
-addmultisigaddress nrequired ["key",...] ( "label" "address_type" )
+- addmultisigaddress nrequired ["key",...] ( "label" "address_type" )
 
-backupwallet "destination"
+- backupwallet "destination"
 
-bumpfee "txid" ( options ) 
+- bumpfee "txid" ( options ) 
 
-createwallet "wallet_name" ( disable_private_keys )
+- createwallet "wallet_name" ( disable_private_keys )
 
-dumpprivkey "address"
+- dumpprivkey "address"
 
-dumpwallet "filename"
+- dumpwallet "filename"
 
-encryptwallet "passphrase"
+- encryptwallet "passphrase"
 
-getaddressesbylabel "label"
+- getaddressesbylabel "label"
 
-getaddressinfo "address"
+- getaddressinfo "address"
 
-getbalance ( "(dummy)" minconf include_watchonly )
+- getbalance ( "(dummy)" minconf include_watchonly )
 
-getnewaddress ( "label" "address_type" )
+- getnewaddress ( "label" "address_type" )
 
-getrawchangeaddress ( "address_type" )
+- getrawchangeaddress ( "address_type" )
 
-getreceivedbyaddress "address" ( minconf )
+- getreceivedbyaddress "address" ( minconf )
 
-getreceivedbylabel "label" ( minconf )
+- getreceivedbylabel "label" ( minconf )
 
-gettransaction "txid" ( include_watchonly )
+- gettransaction "txid" ( include_watchonly )
 
-getunconfirmedbalance
+- getunconfirmedbalance
 
-getwalletinfo
+- getwalletinfo
 
-importaddress "address" ( "label" rescan p2sh )
+- importaddress "address" ( "label" rescan p2sh )
 
-importmulti "requests" ( "options" )
+- importmulti "requests" ( "options" )
 
-importprivkey "privkey" ( "label" ) ( rescan )
+- importprivkey "privkey" ( "label" ) ( rescan )
 
-importprunedfunds
+- importprunedfunds
 
-importpubkey "pubkey" ( "label" rescan )
+- importpubkey "pubkey" ( "label" rescan )
 
-importwallet "filename"
+- importwallet "filename"
 
-keypoolrefill ( newsize )
+- keypoolrefill ( newsize )
 
-listaddressgroupings
+- listaddressgroupings
 
-listlabels ( "purpose" )
+- listlabels ( "purpose" )
 
-listlockunspent
+- listlockunspent
 
-listreceivedbyaddress ( minconf include_empty include_watchonly address_filter )
+- listreceivedbyaddress ( minconf include_empty include_watchonly address_filter )
 
-listreceivedbylabel ( minconf include_empty include_watchonly)
+- listreceivedbylabel ( minconf include_empty include_watchonly)
 
-listsinceblock ( "blockhash" target_confirmations include_watchonly include_removed )
+- listsinceblock ( "blockhash" target_confirmations include_watchonly include_removed )
 
-listtransactions (dummy count skip include_watchonly)
+- listtransactions (dummy count skip include_watchonly)
 
-listunspent ( minconf maxconf  ["addresses",...] [include_unsafe] [query_options])
+- listunspent ( minconf maxconf  ["addresses",...] [include_unsafe] [query_options])
 
-listwalletdir
+- listwalletdir
 
-listwallets
+- listwallets
 
-loadwallet "filename"
+- loadwallet "filename"
 
-lockunspent unlock ([{"txid":"txid","vout":n},...])
+- lockunspent unlock ([{"txid":"txid","vout":n},...])
 
-removeprunedfunds "txid"
+- removeprunedfunds "txid"
 
-rescanblockchain ("start_height") ("stop_height")
+- rescanblockchain ("start_height") ("stop_height")
 
-sendmany "" {"address":amount,...} ( minconf "comment" ["address",...] replaceable conf_target "estimate_mode")
+- sendmany "" {"address":amount,...} ( minconf "comment" ["address",...] replaceable conf_target "estimate_mode")
 
-sendtoaddress "address" amount ( "comment" "comment_to" subtractfeefromamount replaceable conf_target "estimate_mode")
+- sendtoaddress "address" amount ( "comment" "comment_to" subtractfeefromamount replaceable conf_target "estimate_mode")
 
-sethdseed ( "newkeypool" "seed" )
+- sethdseed ( "newkeypool" "seed" )
 
-setlabel "address" "label"
+- setlabel "address" "label"
 
-settxfee amount
+- settxfee amount
 
-signmessage "address" "message"
+- signmessage "address" "message"
 
-signrawtransactionwithwallet "hexstring" ( [{"txid":"id","vout":n,"scriptPubKey":"hex","redeemScript":"hex"},...] sighashtype )
+- signrawtransactionwithwallet "hexstring" ( [{"txid":"id","vout":n,"scriptPubKey":"hex","redeemScript":"hex"},...] sighashtype )
 
-unloadwallet ( "wallet_name" )
+- unloadwallet ( "wallet_name" )
 
-walletcreatefundedpsbt [{"txid":"id","vout":n},...] [{"address":amount},{"data":"hex"},...] ( locktime ) ( replaceable ) ( options bip32derivs )
+- walletcreatefundedpsbt [{"txid":"id","vout":n},...] [{"address":amount},{"data":"hex"},...] ( locktime ) ( replaceable ) ( options bip32derivs )
 
-walletlock
+- walletlock
 
-walletpassphrase "passphrase" timeout
+- walletpassphrase "passphrase" timeout
 
-walletpassphrasechange "oldpassphrase" "newpassphrase"
+- walletpassphrasechange "oldpassphrase" "newpassphrase"
 
-walletprocesspsbt "psbt" ( sign "sighashtype" bip32derivs )
+- walletprocesspsbt "psbt" ( sign "sighashtype" bip32derivs )
 
 
 
-== Zmq ==
+# Zmq
 
-getzmqnotifications
+- getzmqnotifications
 
