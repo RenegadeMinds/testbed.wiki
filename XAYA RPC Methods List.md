@@ -7,6 +7,7 @@ For more information on any given method, type `help <command>` in the console.
 For guidance and help with the most important methods for XAYA, see the [XAYA RPC Methods](XAYA-RPC-Methods) tutorial. 
 
 ## Blockchain
+
 - getbestblockhash
 - getblock "blockhash" ( verbosity ) 
 - getblockchaininfo
@@ -33,6 +34,7 @@ For guidance and help with the most important methods for XAYA, see the [XAYA RP
 - verifytxoutproof "proof"
 
 ## Control
+
 - getmemoryinfo ("mode")
 - help ( "command" )
 - logging ( &lt;include&gt; &lt;exclude&gt; )
@@ -40,14 +42,17 @@ For guidance and help with the most important methods for XAYA, see the [XAYA RP
 - uptime
 
 ## Game
+
 - game_sendupdates "gameid" "fromblock" ("toblock")
 - trackedgames ("command" "gameid")
 
 ## Generating
+
 - generate nblocks ( maxtries ) ( algo )
 - generatetoaddress nblocks address (maxtries) (algo)
 
 ## Mining
+
 - createauxblock &lt;address&gt;
 - creatework &lt;address&gt;
 - getauxblock (hash auxpow)
@@ -62,6 +67,7 @@ For guidance and help with the most important methods for XAYA, see the [XAYA RP
 - submitwork (&lt;hash&gt;) &lt;data&gt;
 
 ## Names
+
 - name_checkdb
 - name_history "name"
 - name_list ("name")
@@ -73,6 +79,7 @@ For guidance and help with the most important methods for XAYA, see the [XAYA RP
 - sendtoname "name" amount ( "comment" "comment_to" subtractfeefromamount replaceable conf_target "estimate_mode")
 
 ## Network
+
 - addnode "node" "add|remove|onetry"
 - clearbanned
 - disconnectnode "[address]" [nodeid]
@@ -88,6 +95,7 @@ For guidance and help with the most important methods for XAYA, see the [XAYA RP
 - setnetworkactive true|false
 
 ## Rawtransactions
+
 - combinepsbt ["psbt",...]
 - combinerawtransaction ["hexstring",...]
 - converttopsbt "hexstring" ( permitsigdata iswitness )
@@ -105,6 +113,7 @@ For guidance and help with the most important methods for XAYA, see the [XAYA RP
 - testmempoolaccept ["rawtxs"] ( allowhighfees )
 
 ## Util
+
 - createmultisig nrequired ["key",...] ( "address_type" )
 - estimatesmartfee conf_target ("estimate_mode")
 - signmessagewithprivkey "privkey" "message"
@@ -112,6 +121,7 @@ For guidance and help with the most important methods for XAYA, see the [XAYA RP
 - verifymessage "address" "signature" "message"
 
 ## Wallet
+
 - abandontransaction "txid"
 - abortrescan
 - addmultisigaddress nrequired ["key",...] ( "label" "address_type" )
@@ -167,5 +177,6 @@ For guidance and help with the most important methods for XAYA, see the [XAYA RP
 - walletprocesspsbt "psbt" ( sign "sighashtype" bip32derivs )
 
 ## Zmq
+
 - getzmqnotifications
 
