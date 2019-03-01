@@ -1,4 +1,10 @@
-# Blockchain
+# XAYA RPC Methods List
+
+The following can be obtained through the XAYA QT or Electron wallet console. 
+
+For more information on any given method, type "help &lt;command&gt;" in the console. 
+
+## Blockchain
 - getbestblockhash
 - getblock "blockhash" ( verbosity ) 
 - getblockchaininfo
@@ -24,22 +30,22 @@
 - verifychain ( checklevel nblocks )
 - verifytxoutproof "proof"
 
-# Control
+## Control
 - getmemoryinfo ("mode")
 - help ( "command" )
 - logging ( &lt;include&gt; &lt;exclude&gt; )
 - stop
 - uptime
 
-# Game
+## Game
 - game_sendupdates "gameid" "fromblock" ("toblock")
 - trackedgames ("command" "gameid")
 
-# Generating
+## Generating
 - generate nblocks ( maxtries ) ( algo )
 - generatetoaddress nblocks address (maxtries) (algo)
 
-# Mining
+## Mining
 - createauxblock &lt;address&gt;
 - creatework &lt;address&gt;
 - getauxblock (hash auxpow)
@@ -53,7 +59,7 @@
 - submitheader "hexdata"
 - submitwork (&lt;hash&gt;) &lt;data&gt;
 
-# Names
+## Names
 - name_checkdb
 - name_history "name"
 - name_list ("name")
@@ -64,7 +70,7 @@
 - name_update "name" "value" ("options")
 - sendtoname "name" amount ( "comment" "comment_to" subtractfeefromamount replaceable conf_target "estimate_mode")
 
-# Network
+## Network
 - addnode "node" "add|remove|onetry"
 - clearbanned
 - disconnectnode "[address]" [nodeid]
@@ -79,7 +85,7 @@
 - setban "subnet" "add|remove" (bantime) (absolute)
 - setnetworkactive true|false
 
-# Rawtransactions
+## Rawtransactions
 - combinepsbt ["psbt",...]
 - combinerawtransaction ["hexstring",...]
 - converttopsbt "hexstring" ( permitsigdata iswitness )
@@ -96,14 +102,14 @@
 - signrawtransactionwithkey "hexstring" ["privatekey1",...] ( [{"txid":"id","vout":n,"scriptPubKey":"hex","redeemScript":"hex"},...] sighashtype )
 - testmempoolaccept ["rawtxs"] ( allowhighfees )
 
-# Util
+## Util
 - createmultisig nrequired ["key",...] ( "address_type" )
 - estimatesmartfee conf_target ("estimate_mode")
 - signmessagewithprivkey "privkey" "message"
 - validateaddress "address"
 - verifymessage "address" "signature" "message"
 
-# Wallet
+## Wallet
 - abandontransaction "txid"
 - abortrescan
 - addmultisigaddress nrequired ["key",...] ( "label" "address_type" )
@@ -158,6 +164,6 @@
 - walletpassphrasechange "oldpassphrase" "newpassphrase"
 - walletprocesspsbt "psbt" ( sign "sighashtype" bip32derivs )
 
-# Zmq
+## Zmq
 - getzmqnotifications
 
