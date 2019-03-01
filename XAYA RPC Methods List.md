@@ -1,8 +1,8 @@
 # XAYA RPC Methods List
 
-The following can be obtained through the XAYA QT or Electron wallet console. 
+The following can be obtained through the XAYA QT or Electron wallet console by typing `help`. 
 
-For more information on any given method, type "help &lt;command&gt;" in the console. 
+For more information on any given method, type `help <command>` in the console. 
 
 For guidance and help with the most important methods for XAYA, see the [XAYA RPC Methods](XAYA-RPC-Methods) tutorial. 
 
