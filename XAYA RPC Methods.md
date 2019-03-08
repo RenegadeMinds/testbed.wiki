@@ -1,6 +1,6 @@
 # XAYA RPC Methods
 
-XAYA has many RPC methods over and above those available in Bitcoin. These are some notable ones that will be valuable to you in building your game. 
+XAYA has many RPC methods over and above those available in Bitcoin. These are some notable ones that will be valuable to you in building your game. (A [quick list is here](XAYA-RPC-Methods-List). [Complete reference material is here](XAYA-RPC-Methods-Reference).)
 
 - name_list ("name")
 - name_register "name" "value" ("options")
@@ -157,7 +157,7 @@ This will likely be the most important RPC call for most game developers as it i
 
 ## name_scan
 
-This returns a list of names existing on the XAYA blockchain at the current block height. It takes optional arguments.
+This returns a list of names existing on the XAYA blockchain starting at the "start" name. It takes optional arguments.
 
 - **start**: The name to start scanning at
 - **count**: The number of names to return
@@ -281,7 +281,7 @@ Had another name been pending at the time, it would have appeared in that list.
 
 This method returns the complete history of a name. It is generally not needed, and requires the blockchain to be specifically organised to use this method (you cannot run this method in a default XAYA wallet installation). 
 
-The XAYA wallet (QT or Electron) or xayad must be run with the `-namehistory` flag set for this RPC method to be used. See [Startup Flags](Prerequisites#startup-flags) and [Daemon Flags](Daemon-Flags) for more information. 
+The XAYA wallet (QT or Electron) or xayad must be run with the `-namehistory` option set for this RPC method to be used. See [Daemon Options](Daemon-Options) for more information. 
 
 
 

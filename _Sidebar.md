@@ -6,6 +6,16 @@
 * [Step 0: Blockchain Basics](Blockchain-Basics)
 * [Step 1: xayad](First-steps) &lt;⸺ start here <!-- Using the two-em dash here - U+2E3A -->
 * [Step 2: The Game State Processor](The-Game-Processor)
+* [Step 3a: libxayagame Component Relationships](libxayagame-Component-Relationships)
+* [Step 3b: Compile libxayagame in Windows](How-to-Compile-libxayagame-in-Windows)
+* [Step 3b: Compile libxayagame in Ubuntu](How-to-Compile-libxayagame-in-Ubuntu-short)
+* [Step 4: Run xayad for Games](Running-xayad-for-Games)
+* [Step 5: Hello World! in C++](Hello-World-C--)
+* [Step 5: Hello World! in C#](Hello-World!)
+* [Step 6a: Mover Overview](Mover)
+* [Step 6b: Mover Console](Mover-Console-Tutorial)
+* [Step 6c: Mover Unity](Unity-Mover-Tutorial)
+
 <!-- * [Prerequisites](Prerequisites) -->
 
 ### XAYA Specifications
@@ -18,13 +28,15 @@
 
 ### Tools
 
-* [Getting Started with Regtestnet](Regtestnet)
-* [Getting Started with xaya-cli](xaya-cli)
+* [xayad](Running-xayad-for-Games)
+* [xaya-cli](xaya-cli)
+* [Regtest](Regtestnet)
 
 ### libxayagame
 
 * [libxayagame Component Relationships](libxayagame-Component-Relationships)
 * [How to Compile libxayagame in Ubuntu](How-to-Compile-libxayagame-in-Ubuntu-short)
+* [How to Compile libxayagame in Windows](How-to-Compile-libxayagame-in-Windows)
 
 #### Tutorials
 
@@ -48,6 +60,8 @@
 ### RPC Methods
 
 * [XAYA RPC Methods](XAYA-RPC-Methods)
+	* [Quick List](XAYA-RPC-Methods-List)
+	* [Complete Reference](XAYA-RPC-Methods-Reference)
 
 #### Tutorials
 
@@ -57,7 +71,7 @@
 
 * [Get a Wallet](get-a-wallet)
 * [XAYA Electron wallet help](Electron-Help)
-* [Daemon Startup Flags](Daemon-Flags)
+* [Daemon Options](Daemon-Options)
 
 ### Miscellaneous
 

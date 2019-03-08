@@ -2,7 +2,7 @@
 
 XAYA provides a convenient solution for developers to put their games up to 100% on the blockchain. The following materials can help you get started quickly. 
 
-The XAYA blockchain (daemon) is a decentralised data store. There are 3 main components to a XAYA application or game.
+The XAYA blockchain is a decentralised data store. There are 3 main components to a XAYA application or game.
 
 1. XAYA daemon
 2. Game state processor
@@ -32,7 +32,53 @@ Read and complete the [**Step 1: xayad** tutorial here](First-steps) before you 
 
 In the [**Step 2: The Game State Processor** tutorial here](The-Game-Processor) we learn about the XAYA Game State Processor (GSP) and its relationship to other components. 
 
-<!-- # Step 3: The Front End
+# Step 3: libxayagame
+
+The core of the GSP is libxayagame. It does much of the heavy lifting for blockchain operations, and nicely isolates developers from that complexity so that they can focus on creating their games.
+
+Read [libxayagame Component Relationships](libxayagame-Component-Relationships) for a high-level overview of libxayagame and how it interacts with other components. 
+
+In order to stay up-to-date with the latest improvements and feature additions, it's recommended to compile libxayagame on your own. Using git will keep your libxayagame code fresh with the latest version and compiling is very simple with the provided scripts in the "HOW TO" documents below. 
+
+See [here to compile libxayagame in Windows](How-to-Compile-libxayagame-in-Windows) or [here to compile libxayagame in Ubuntu](How-to-Compile-libxayagame-in-Ubuntu-short).
+
+# Step 4: Run xayad for Games
+
+In Step 1 above we learned about the XAYA daemon, xayad, and how to issue some RPC commands to it. There was quite a bit in there. 
+
+[Running xayad for Games](Running-xayad-for-Games) is very short and well worth the 3 minutes it takes to read to refresh your memory and get a solid grasp on just what the **most important** options are for you to run xayad properly.
+
+If you encounter any errors while trying to run a game or program, the first thing to check is whether or not xayad is running properly. 
+
+# Step 5: Hello World!
+
+Hello World is a simple XAYA game that you can build. Once you've finished, you'll have mastered 90% of everything you need to know to build your own games on the XAYA platform.
+
+[Hello World in C++](Hello-World-C--) is a long, thorough tutorial where you code every line and where every line is explained in detail. 
+
+[Hello World in C#](Hello-World!) is a quicker tutorial that focuses on the bare basics of the XAYA platform. Pre-compiled binaries for libxayagame are included with the sample solution so you can run it immediately, set break points, and dive straight into the code. The tutorial itself includes videos and walks you through all the most important aspects of building a game on the XAYA platform without getting into too much nitty-gritty details. For those details, the code is extensively commented, and you can study those on your own. 
+
+Keep in mind that **BOTH** those versions of Hello World are for **THE EXACT SAME GAME** and if you want to play the game, you can equally use either one. 
+
+You could easily write your own version in Python, Ruby, or any other modern programming language. 
+
+# Step 6: Mover
+
+Now that you've got some experience with the platform, it's time to look at implementing game logic. Hello World didn't have any significant game logic, but with Mover we have some very simple game logic to examine.
+
+Start with the [Mover Sample Game Overview](Mover). This is a high-level overview to explain the various moving parts and concepts behind Mover. 
+
+Once you've completed that, you can dive into the code. 
+
+Again, we have multiple tutorials for you, depending upon your preferences. 
+
+The [Mover Console Tutorial](Mover-Console-Tutorial) is a C# console application with a code walk-through. Much of what is in the code walk-through you've already seen in Hello World, so those portions you can skip. The main content to focus on is how the game logic is implemented in the 3 callbacks.
+
+The [Mover Sample Game in C# with Unity](Unity-Mover-Tutorial) tutorial is substantially the same as the Mover Console Tutorial, but adds in a front end with Unity. This is closer to a "real world" example of a game. Again, as above, the main content to focus on is how the game logic is implemented in the 3 callbacks. 
+
+Both the Mover console and Mover Unity games are **the exact same game**, just as with Hello World above. You could easily write your own Mover game in Java, Ruby, Python, or any other modern programming language just by porting the code for the callbacks properly and then wiring up libxayagame as described in other documents. 
+
+<!-- # Step 7: The Front End
 
 **STUB - coming soon...**
 

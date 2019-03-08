@@ -7,7 +7,7 @@ They are generally made up of 3 parts.
 ![]()
 
 
-The XAYA blockchain (daemon) is a decentralised data store.
+The XAYA blockchain is a decentralised data store.
 
 For a small fee (that goes to miners who secure the chain) It allows you to create and store “names or words or any string of characters” in the blockchain that are unique.
 
