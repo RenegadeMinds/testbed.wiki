@@ -45,7 +45,7 @@ Also see [Bitcoin Developer Reference](https://bitcoin.org/en/developer-referenc
 
 ## <a href="XAYA-RPC-Methods-Reference#Game">Game<a>
 
-- game_sendupdates "gameid" "fromblock" ("toblock")
+- <a href="XAYA-RPC-Methods-Reference#game_sendupdates>game_sendupdates</a> "gameid" "fromblock" ("toblock")
 - <a href="XAYA-RPC-Methods-Reference#trackedgames">trackedgames<a> ("command" "gameid")
 
 ## <a href="XAYA-RPC-Methods-Reference#Generating">Generating<a>
