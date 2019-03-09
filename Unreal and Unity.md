@@ -12,4 +12,4 @@ The front end is done in Unreal or Unity, so you'll be writing code for that as 
 
 However, the game logic portion can be in any language, so you can write this in C++ or C# or even Haskell or Erlang if you so choose. The choice is yours.
 
-For an example of this in practice, see the XAYAWrapper project in the [xayalib_unity](https://github.com/xaya/xayalib_unity) repository.
+<!-- For an example of this in practice, see the XAYAWrapper project in the [xayalib_unity](https://github.com/xaya/xayalib_unity) repository. -->
