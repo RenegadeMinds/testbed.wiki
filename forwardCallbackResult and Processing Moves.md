@@ -47,7 +47,10 @@ To be more specific, the `blockData` parameter returns `moves` which is an array
 	  "reqtoken": "1fba0f4f9e76a65b1f09f3ea40a59af8"
 	}
 
-As such, when we say "moves" or "move", it is that data in `blockData` that we are referring to.
+As such, when we say "moves" or "move", it is that data in `blockData` that we are referring to, along with any moves that remain in the game state, such as the persistent effects of a "vampire necklace" or anything similar. i.e. Moves come from 2 sources:
+
+1. The value from a name_update operation that we get through the `blockData` parameter
+2. Remaining move information that exists in the game state that we get through the `oldState` parameter
 
 # Moving On... (ok, bad pun)
 
