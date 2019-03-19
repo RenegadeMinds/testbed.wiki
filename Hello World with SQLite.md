@@ -206,24 +206,24 @@ However, as our game state is now stored in the SQLite database server, we must 
 Json::Value
 GetStateAsJson (sqlite3* db) override
 {
-Json::Value state(Json::objectValue);
+  Json::Value state(Json::objectValue);
 
-auto* stmt = PrepareStatement (R"(
-  SELECT `name`, `msg` FROM `messages`
-)");
-while (true)
-  {
-	const int rc = sqlite3_step (stmt);
-	if (rc == SQLITE_DONE)
-	  break;
-	CHECK_EQ (rc, SQLITE_ROW);
+  auto* stmt = PrepareStatement (R"(
+    SELECT `name`, `msg` FROM `messages`
+  )");
+  while (true)
+    {
+      const int rc = sqlite3_step (stmt);
+      if (rc == SQLITE_DONE)
+        break;
+      CHECK_EQ (rc, SQLITE_ROW);
 
-	const std::string name = GetStringColumn (stmt, 0);
-	const std::string msg = GetStringColumn (stmt, 1);
-	state[name] = msg;
-  }
+      const std::string name = GetStringColumn (stmt, 0);
+      const std::string msg = GetStringColumn (stmt, 1);
+      state[name] = msg;
+    }
 
-return state;
+  return state;
 }
 ```
 
