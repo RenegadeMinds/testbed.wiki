@@ -70,11 +70,15 @@ We'll use these methods later when we get to the main method.
 
 In the previous tutorial, we used a CachingGame.
 
-	class HelloWorld : public xaya::CachingGame
+```c++
+class HelloWorld : public xaya::CachingGame
+```
 
 However, SQLiteGame offers many advantages, and that's what this tutorial is about.
 
-	class HelloWorld : public xaya::SQLiteGame
+```c++
+class HelloWorld : public xaya::SQLiteGame
+```
 
 From this point on, our HelloWorld class will be radically different than previously. 
 
