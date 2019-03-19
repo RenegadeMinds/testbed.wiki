@@ -202,30 +202,30 @@ In the previous tutorial, we extracted JSON from a `xaya::GameStateData` object.
 However, as our game state is now stored in the SQLite database server, we must query the database.
 
 
-  ```c++
-  Json::Value
-  GetStateAsJson (sqlite3* db) override
+```c++
+Json::Value
+GetStateAsJson (sqlite3* db) override
+{
+Json::Value state(Json::objectValue);
+
+auto* stmt = PrepareStatement (R"(
+  SELECT `name`, `msg` FROM `messages`
+)");
+while (true)
   {
-    Json::Value state(Json::objectValue);
+	const int rc = sqlite3_step (stmt);
+	if (rc == SQLITE_DONE)
+	  break;
+	CHECK_EQ (rc, SQLITE_ROW);
 
-    auto* stmt = PrepareStatement (R"(
-      SELECT `name`, `msg` FROM `messages`
-    )");
-    while (true)
-      {
-        const int rc = sqlite3_step (stmt);
-        if (rc == SQLITE_DONE)
-          break;
-        CHECK_EQ (rc, SQLITE_ROW);
-
-        const std::string name = GetStringColumn (stmt, 0);
-        const std::string msg = GetStringColumn (stmt, 1);
-        state[name] = msg;
-      }
-
-    return state;
+	const std::string name = GetStringColumn (stmt, 0);
+	const std::string msg = GetStringColumn (stmt, 1);
+	state[name] = msg;
   }
-  ```
+
+return state;
+}
+```
 
 In the while loop, we get records using the [sqlite3_step](https://sqlite.org/c3ref/step.html) method and then get the name and message in strings using our `GetStringColumn` from above and store those in the game state, `state[name] = msg`.  
 
