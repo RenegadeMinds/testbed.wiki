@@ -108,6 +108,159 @@ Note that again, all of these methods are overrides of libxayagame methods.
 
 ### SetupSchema
 
+The `SetupSchema` method sets up the basic database schema.  This method is called on each start of the game daemon. It should make sure that the database schema is set up correctly.  It can also be used to upgrade the existing schema in the database, for instance when the game daemon is updated to a new version.
+
+```c++
+void
+SetupSchema (sqlite3* db) override
+{
+auto* stmt = PrepareStatement (R"(
+  CREATE TABLE IF NOT EXISTS `messages` (
+	`name` TEXT PRIMARY KEY,
+	`msg` TEXT NOT NULL
+  )
+)");
+CHECK_EQ (sqlite3_step (stmt), SQLITE_DONE);
+}
+```
+
+### GetInitialStateBlock
+
+The `GetInitialStateBlock` method is the same as [`GetInitialStateInternal` in the previous tutorial](Hello-World-C--#write-the-getinitialstateinternal-method). 
+
+### InitialiseState
+
+For our Hello World game, the initial state is simply an empty database (nobody has said anything so far). But we could set some hardcoded initial message here if we wanted, for instance. 
+
+```c++
+void
+InitialiseState (sqlite3* db) override { }
+```
+
+### UpdateState
+
+The `UpdateState` method updates the game state for a new block with (potentially) moves.
+
+Most of the method is the same as in the previous tutorial's UpdateState method. However, there are some significant differences. 
+
+First, the signature is different. Compare the following (hello.cpp first and hellosqlite.cpp second). 
+
+```c++
+xaya::GameStateData
+UpdateState (const xaya::GameStateData& oldState,
+		   const Json::Value& blockData) override
+
+void
+UpdateState (sqlite3* db, const Json::Value& blockData) override
+```
+
+In the previous tutorial, we had to construct the new game state, but as Hello World is so simple, merely updating the database with a new entry is sufficient to update the game state. 
+
+Consequently, this portion from the previous tutorial is no longer needed.
+
+```c++
+std::istringstream in(oldState);
+Json::Value state;
+in >> state;
+```
+
+Getting moves from the `blockData` variable is the same as it was in the previous tutorial. 
+
+However, at the end of our loop, instead of this:
+
+```c++
+state[name] = message.asString ();
+```
+
+We simply update the database as follows.
+
+
+```c++
+auto* stmt = PrepareStatement (R"(
+  INSERT OR REPLACE INTO `messages`
+	(`name`, `msg`) VALUES (?1, ?2)
+)");
+BindString (stmt, 1, name);
+BindString (stmt, 2, message.asString ());
+CHECK_EQ (sqlite3_step (stmt), SQLITE_DONE);
+```
+
+This may seem more complex, but it's relatively simple, and after the loop finishes, we no longer need to return values as we did previously like this:
+
+```c++
+std::ostringstream out;
+out << state;
+return out.str ();
+```
+
+Because we've updated the game state in the database and can simply query it there. 
+
+### GetStateAsJson
+
+In the previous tutorial, we extracted JSON from a `xaya::GameStateData` object.
+
+However, as our game state is now stored in the SQLite database server, we must query the database.
+
+
+  ```c++
+  Json::Value
+  GetStateAsJson (sqlite3* db) override
+  {
+    Json::Value state(Json::objectValue);
+
+    auto* stmt = PrepareStatement (R"(
+      SELECT `name`, `msg` FROM `messages`
+    )");
+    while (true)
+      {
+        const int rc = sqlite3_step (stmt);
+        if (rc == SQLITE_DONE)
+          break;
+        CHECK_EQ (rc, SQLITE_ROW);
+
+        const std::string name = GetStringColumn (stmt, 0);
+        const std::string msg = GetStringColumn (stmt, 1);
+        state[name] = msg;
+      }
+
+    return state;
+  }
+  ```
+
+In the while loop, we get records using the [sqlite3_step](https://sqlite.org/c3ref/step.html) method and then get the name and message in strings using our `GetStringColumn` from above and store those in the game state, `state[name] = msg`.  
+
+Once the server returns `SQLITE_DONE`, we exit the loop and return our complete game state. 
+
+### HelloWorld Class Summary
+
+1. SetupSchema: We set up a database schema
+1. GetInitialStateBlock: We set the proper block to start the game at
+1. InitialiseState: We could set an initial state if we wished
+1. UpdateState: We updated the game state directly in the SQLite database
+1. GetStateAsJson: We queried the database to get a game state
+
+
+## main
+
+There are some minor differences in flags as we didn't use the `storage_type` flag. You can check those differences on your own.
+
+The major difference then between our previous main method and our SQLite main method, respectively, can be seen below.
+
+```c++
+HelloWorld logic;
+const int res = xaya::DefaultMain (config, "helloworld", logic);
+
+HelloWorld logic;
+const int res = xaya::SQLiteMain (config, "helloworld", logic);
+```
+
+And we got our reorg and undo work done for free as libxayagame automatically manages it with SQLiteGame.
+
+Wasn't that just ridiculously easy? 
+
+
+
+
 
 
 
