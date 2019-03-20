@@ -4,13 +4,17 @@ In this Hello World tutorial we look at using SQLite in libxayagame.
 
 There are several advantages:
 
-- You don't need to create undo data
-- You don't need to create a backwards callback
+- You don't need to create undo data or a backwards callback
 - All your reorg work is done for you **automatically** through libxayagame!
+- You can have **MASSIVE** game worlds
+
+Creating undo data and backwards callbacks can be a significant amount of work, and particularly for complex games. See [here](Mover-Console-Tutorial#forwardcallbackresult-and-processing-moves) and [here](Mover-Console-Tutorial#backwardcallbackresult-and-undoing-a-game-state-step) in the Mover console tutorial for what it takes to create undo data and a backwards callback. With all that work done automatically through libxayagame, it's often a better choice to use a `xaya::SQLiteGame` rather than a `xaya::CachingGame`. 
+
+Using `SQLiteGame` also allows for **MASSIVE** game states. As we'll see below, the game state is updated in the database piece by piece, and we never pass around a full game state. Instead, we query the database for what small parts we need then update the game UI as needed. This allows for game states to grow to gigabytes of data. Thus, with `SQLiteGame`, your game world has virtually unlimited potential. 
 
 Much of what is in this tutorial is already covered in the [Hello World in C++ tutorial](Hello-World-C--), so we won't go over that again. If you've not already finished the Hello World in C++ tutorial, you may wish to do so before proceeding.
 
-What we will cover here are the differences between the Hello World in C++ tutorial's hello.cpp and the hellosqlite.cpp file for this tutorial.
+What we will cover here is how to create a SQLite game with libxayagame. 
 
 ## Includes
 
@@ -23,19 +27,13 @@ The first differences for hellosqlite.cpp are some new includes:
 
 These include the sqlitegame classes in libxayagame and the actual SQLite 3 database software. 
 
-Also, instead of `#include <sstream>`, in this tutorial we use `#include <string>`.
+<!-- Also, instead of `#include <sstream>`, in this tutorial we use `#include <string>`. -->
 
 ## DEFINE_xxx
 
-Recall from the previous tutorial that we must set a storage type. Here we will simply delete that part from the previous tutorial because we know that we're going to use SQLite. So the following:
+Recall from the previous tutorial that we must set a storage type. Here we don't use the `storage_type` definition because we know that we're going to use SQLite. 
 
-```c++
-DEFINE_string (storage_type, "memory",
-			   "The type of storage to use for game data"
-			   " (memory, sqlite or lmdb)");
-```
-
-Is removed in hellosqlite.cpp. 
+When you run this version of Hello World, you'll need to adjust the parameters that you send in through the command line, i.e. remove the `storage_type` parameter from the previous tutorial. 
 
 ## Helper Methods
 
@@ -46,8 +44,8 @@ void
 BindString (sqlite3_stmt* stmt, const int ind, const std::string& val)
 {
   CHECK_EQ (sqlite3_bind_text (stmt, ind, &val[0], val.size (),
-							   SQLITE_TRANSIENT),
-			SQLITE_OK);
+                               SQLITE_TRANSIENT),
+            SQLITE_OK);
 }
 ```
 
@@ -86,9 +84,9 @@ Recall our methods in the previous tutorial:
 
 ```c++
 xaya::GameStateData GetInitialStateInternal (unsigned& height, 
-		std::string& hashHex) override
+      std::string& hashHex) override
 xaya::GameStateData UpdateState (const xaya::GameStateData& oldState,
-		const Json::Value& blockData) override 
+      const Json::Value& blockData) override 
 Json::Value GameStateToJson (const xaya::GameStateData& state) override
 ```
 
@@ -97,10 +95,10 @@ This time around, our HelloWorld class will look like this:
 ```c++
 void SetupSchema (sqlite3* db) override
 void GetInitialStateBlock (unsigned& height, 
-		std::string& hashHex) const override
+     std::string& hashHex) const override
 void InitialiseState (sqlite3* db) override
 void UpdateState (sqlite3* db, 
-		const Json::Value& blockData) override
+     const Json::Value& blockData) override
 Json::Value GetStateAsJson (sqlite3* db) override
 ```
 
@@ -114,13 +112,13 @@ The `SetupSchema` method sets up the basic database schema.  This method is call
 void
 SetupSchema (sqlite3* db) override
 {
-auto* stmt = PrepareStatement (R"(
-  CREATE TABLE IF NOT EXISTS `messages` (
-	`name` TEXT PRIMARY KEY,
-	`msg` TEXT NOT NULL
-  )
-)");
-CHECK_EQ (sqlite3_step (stmt), SQLITE_DONE);
+  auto* stmt = PrepareStatement (R"(
+    CREATE TABLE IF NOT EXISTS `messages` (
+      `name` TEXT PRIMARY KEY,
+      `msg` TEXT NOT NULL
+      )
+    )");
+  CHECK_EQ (sqlite3_step (stmt), SQLITE_DONE);
 }
 ```
 
@@ -148,7 +146,7 @@ First, the signature is different. Compare the following (hello.cpp first and he
 ```c++
 xaya::GameStateData
 UpdateState (const xaya::GameStateData& oldState,
-		   const Json::Value& blockData) override
+             const Json::Value& blockData) override
 
 void
 UpdateState (sqlite3* db, const Json::Value& blockData) override
@@ -178,8 +176,8 @@ We simply update the database as follows.
 ```c++
 auto* stmt = PrepareStatement (R"(
   INSERT OR REPLACE INTO `messages`
-	(`name`, `msg`) VALUES (?1, ?2)
-)");
+    (`name`, `msg`) VALUES (?1, ?2)
+  )");
 BindString (stmt, 1, name);
 BindString (stmt, 2, message.asString ());
 CHECK_EQ (sqlite3_step (stmt), SQLITE_DONE);
