@@ -10,7 +10,7 @@ There are several advantages:
 
 Creating undo data and backwards callbacks can be a significant amount of work, and particularly for complex games. See [here](Mover-Console-Tutorial#forwardcallbackresult-and-processing-moves) and [here](Mover-Console-Tutorial#backwardcallbackresult-and-undoing-a-game-state-step) in the Mover console tutorial for what it takes to create undo data and a backwards callback. With all that work done automatically through libxayagame, it's often a better choice to use a `xaya::SQLiteGame` rather than a `xaya::CachingGame`. 
 
-Using `SQLiteGame` also allows for **MASSIVE** game states. As we'll see below, the game state is updated in the database piece by piece, and we never pass around a full game state. Instead, we query the database for what small parts we need then update the game UI as needed. This allows for game states to grow to gigabytes of data. Thus, with `SQLiteGame`, your game world has virtually unlimited potential. 
+Using `SQLiteGame` also allows for **MASSIVE** game states. As we'll see below, the game state is updated in the database piece by piece. Further, with a SQLite game, we never *need* to pass around a full game state. Instead, we can query the database for what small parts we need then update the game UI as required. This allows for game states to grow to gigabytes of data. Thus, with `SQLiteGame`, your game world has virtually unlimited potential. 
 
 Much of what is in this tutorial is already covered in the [Hello World in C++ tutorial](Hello-World-C--), so we won't go over that again. If you've not already finished the Hello World in C++ tutorial, you may wish to do so before proceeding.
 
@@ -26,8 +26,6 @@ The first differences for hellosqlite.cpp are some new includes:
 ```
 
 These include the sqlitegame classes in libxayagame and the actual SQLite 3 database software. 
-
-<!-- Also, instead of `#include <sstream>`, in this tutorial we use `#include <string>`. -->
 
 ## DEFINE_xxx
 
