@@ -37,32 +37,38 @@ When you run this version of Hello World, you'll need to adjust the parameters t
 
 ## Helper Methods
 
-To work with SQLite, we need a couple methods to [bind strings](https://sqlite.org/c3ref/bind_blob.html) in a [SQLite prepared statement](https://sqlite.org/c3ref/stmt.html) and to get a column string value from a SQLite statement. (Refer to the links for SQLite documentation. See [SQLITE_TRANSIENT](https://sqlite.org/c3ref/c_static.html) here.)
-	
+To work with SQLite, we need a couple methods to [bind strings](https://sqlite.org/c3ref/bind_blob.html) in a [SQLite prepared statement](https://sqlite.org/c3ref/stmt.html) and to get a column string value from a SQLite statement. (Refer to the links for SQLite documentation. See [SQLITE_TRANSIENT here](https://sqlite.org/c3ref/c_static.html) and [SQLITE_OK here](https://sqlite.org/rescode.html#ok).)
+
+### BindString
+
 ```c++
 void
-BindString (sqlite3_stmt* stmt, const int ind, const std::string& val)
+BindString (sqlite3_stmt* stmt, const int pos, const std::string& val)
 {
-  CHECK_EQ (sqlite3_bind_text (stmt, ind, &val[0], val.size (),
+  CHECK_EQ (sqlite3_bind_text (stmt, pos, &val[0], val.size (),
                                SQLITE_TRANSIENT),
             SQLITE_OK);
 }
 ```
 
-Our returned value from `BindString` is stored in `val`. 
+`BindString` is called multiple times. It updates values for our prepared SQL statement with the values, `val`, for a position, `pos`, i.e. a column, inside the statement. 
 
-In `GetStringColumn` we call [`sqlite3_column_text`](https://sqlite.org/c3ref/column_blob.html) to get the column and then cast and return the column. 
+Note that the position is a position inside of the prepared SQL statement and not a database index. Refer to [SetupSchema](#setupschema) below to see that `name` is in position 1 and `msg` is in position 2, and [UpdateState](#updatestate) for how `BindString` is used. 
+
+### GetStringColumn
+
+In `GetStringColumn` we call [`sqlite3_column_text`](https://sqlite.org/c3ref/column_blob.html) to get a column's value from a record set and then cast and return the column's value as a string. 
 
 ```c++
 std::string
-GetStringColumn (sqlite3_stmt* stmt, const int ind)
+GetStringColumn (sqlite3_stmt* stmt, const int pos)
 {
-  const unsigned char* str = sqlite3_column_text (stmt, ind);
+  const unsigned char* str = sqlite3_column_text (stmt, pos);
   return reinterpret_cast<const char*> (str);
 }
 ```
 
-We'll use these methods later when we get to the main method.
+We'll use these methods later when we get to the [`UpdateState`](#UpdateState) and [`GetStateAsJson`](#GetStateAsJson) methods.
 
 ## HelloWorld Class
 
