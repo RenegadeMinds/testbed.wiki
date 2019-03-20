@@ -41,6 +41,10 @@ To work with SQLite, we need a couple methods to [bind strings](https://sqlite.o
 
 ### BindString
 
+`BindString` is called multiple times. It updates values for our prepared SQL statement with the value, `val`, for a position, `pos`, i.e. a column, inside the statement. 
+
+Note that the position is a position inside of the prepared SQL statement and not a database index. Refer to [SetupSchema](#setupschema) below to see that `name` is in position 1 and `msg` is in position 2, and [UpdateState](#updatestate) for how `BindString` is used. 
+
 ```c++
 void
 BindString (sqlite3_stmt* stmt, const int pos, const std::string& val)
@@ -50,10 +54,6 @@ BindString (sqlite3_stmt* stmt, const int pos, const std::string& val)
             SQLITE_OK);
 }
 ```
-
-`BindString` is called multiple times. It updates values for our prepared SQL statement with the values, `val`, for a position, `pos`, i.e. a column, inside the statement. 
-
-Note that the position is a position inside of the prepared SQL statement and not a database index. Refer to [SetupSchema](#setupschema) below to see that `name` is in position 1 and `msg` is in position 2, and [UpdateState](#updatestate) for how `BindString` is used. 
 
 ### GetStringColumn
 
@@ -130,11 +130,15 @@ SetupSchema (sqlite3* db) override
 
 ### GetInitialStateBlock
 
-The `GetInitialStateBlock` method is the same as [`GetInitialStateInternal` in the previous tutorial](Hello-World-C--#write-the-getinitialstateinternal-method). 
+The `GetInitialStateBlock` method is similar to [`GetInitialStateInternal` in the previous tutorial](Hello-World-C--#write-the-getinitialstateinternal-method), but there are some important differences.
+
+The `GetInitialStateBlock` method returns the block height and corresponding block hash at which the game "starts".  At that block, the initial state (as defined by `InitialiseState`) is stored in the database and processing of moves starts.  Everything before that block is ignored completely. 
 
 ### InitialiseState
 
-For our Hello World game, the initial state is simply an empty database (nobody has said anything so far). But we could set some hardcoded initial message here if we wanted, for instance. 
+The `InitialiseState` method initialises the state in the database to what the initial game state at the "starting block" should be.  This method is called exactly once, before the processing of moves starts.
+
+For our Hello World game, the initial state is simply an empty database (nobody has said anything so far). However, we could set some hardcoded initial message here if we wanted, for instance. 
 
 ```c++
 void
@@ -158,26 +162,9 @@ void
 UpdateState (sqlite3* db, const Json::Value& blockData) override
 ```
 
-In the previous tutorial, we had to construct the new game state, but as Hello World is so simple, merely updating the database with a new entry is sufficient to update the game state. 
+In the previous tutorial, we had to construct the new game state and update it. However, with a SQLiteGame we merely update the database with any new moves. That is, our game state *is* the database. 
 
-Consequently, this portion from the previous tutorial is no longer needed.
-
-```c++
-std::istringstream in(oldState);
-Json::Value state;
-in >> state;
-```
-
-Getting moves from the `blockData` variable is the same as it was in the previous tutorial. 
-
-However, at the end of our loop, instead of this:
-
-```c++
-state[name] = message.asString ();
-```
-
-We simply update the database as follows.
-
+Getting moves from the `blockData` variable is substantially the same as it was in the previous tutorial. Once we have our new move, we then update the database as follows. 
 
 ```c++
 auto* stmt = PrepareStatement (R"(
@@ -189,22 +176,13 @@ BindString (stmt, 2, message.asString ());
 CHECK_EQ (sqlite3_step (stmt), SQLITE_DONE);
 ```
 
-This may seem more complex, but it's relatively simple, and after the loop finishes, we no longer need to return values as we did previously like this:
-
-```c++
-std::ostringstream out;
-out << state;
-return out.str ();
-```
-
-Because we've updated the game state in the database and can simply query it there. 
+With the database/game state now updated, we can query it in the front end to update the GUI. 
 
 ### GetStateAsJson
 
 In the previous tutorial, we extracted JSON from a `xaya::GameStateData` object.
 
-However, as our game state is now stored in the SQLite database server, we must query the database.
-
+However, as our game state is now stored in the SQLite database, we must query the database.
 
 ```c++
 Json::Value
@@ -261,6 +239,11 @@ const int res = xaya::SQLiteMain (config, "helloworld", logic);
 And we got our reorg and undo work done for free as libxayagame automatically manages it with SQLiteGame.
 
 Wasn't that just ridiculously easy? 
+
+
+
+
+
 
 
 
