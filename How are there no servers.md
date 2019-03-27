@@ -65,6 +65,14 @@ You can think of it this way:
 1. The GSP processes all game logic that would be done on either the server or the client and passes that to the front end. (The GSP runs on the client/node.)
 1. The front end displays the game state, or more simply, it just displays the game for people to play.
 
+## TADA! Done.
+
+It's really that simple. 
+
+While there's a truckload of code behind all of that, that's what happens.
+
+Pure. Blockchain. Magic.
+
 
 
 
