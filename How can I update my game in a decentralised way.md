@@ -12,6 +12,7 @@ Run the following command in xaya-cli:
 
 It will return a result similar to this:
 
+```json
     {
       "name": "g/tftr",
       "name_encoding": "utf8",
@@ -23,10 +24,12 @@ It will return a result similar to this:
       "height": 435477,
       "ismine": false
     }
+```
 
 The name's value is:
 
 
+```json
 	{
 	  "g": {
 		"tftr": [
@@ -41,9 +44,11 @@ The name's value is:
 		]
 	  }
 	}
+```
 
 Game names can contain information just as regular player names. So, consider the following:
 
+```json
 	{
 	  "g": {
 		"mygamename": {
@@ -58,6 +63,7 @@ Game names can contain information just as regular player names. So, consider th
 		}
 	  }
 	}
+```
 
 Inside your game you could then process that information and decide whether or not to force an update. You could also update the prices of items inside of your store or change the values associated with specific items. 
 
