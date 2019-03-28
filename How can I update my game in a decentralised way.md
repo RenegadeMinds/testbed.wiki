@@ -13,56 +13,56 @@ Run the following command in xaya-cli:
 It will return a result similar to this:
 
 ```json
-    {
-      "name": "g/tftr",
-      "name_encoding": "utf8",
-      "value": "{\"g\":{\"tftr\":[{\"o\":50,\"m\":{\"rid\":\"IAWFtULLBNjYhzjkV39ipg\",\"aid\":\"p/DonRinkula\",\"ab\":false}}]}}",
-      "value_encoding": "ascii",
-      "txid": "b1e2d82fb5b8a70bb499b0f48b2c4656c8004caedc732ace74d50b5dca6cc3eb",
-      "vout": 1,
-      "address": "CdPCK2yKsHiPTER4W6tthjmpJ8C8ifLJUz",
-      "height": 435477,
-      "ismine": false
-    }
+{
+  "name": "g/tftr",
+  "name_encoding": "utf8",
+  "value": "{\"g\":{\"tftr\":[{\"o\":50,\"m\":{\"rid\":\"IAWFtULLBNjYhzjkV39ipg\",\"aid\":\"p/DonRinkula\",\"ab\":false}}]}}",
+  "value_encoding": "ascii",
+  "txid": "b1e2d82fb5b8a70bb499b0f48b2c4656c8004caedc732ace74d50b5dca6cc3eb",
+  "vout": 1,
+  "address": "CdPCK2yKsHiPTER4W6tthjmpJ8C8ifLJUz",
+  "height": 435477,
+  "ismine": false
+}
 ```
 
 The name's value is:
 
 
 ```json
-	{
-	  "g": {
-		"tftr": [
-		  {
-			"o": 50,
-			"m": {
-			  "rid": "IAWFtULLBNjYhzjkV39ipg",
-			  "aid": "p/DonRinkula",
-			  "ab": false
-			}
-		  }
-		]
+{
+  "g": {
+	"tftr": [
+	  {
+		"o": 50,
+		"m": {
+		  "rid": "IAWFtULLBNjYhzjkV39ipg",
+		  "aid": "p/DonRinkula",
+		  "ab": false
+		}
 	  }
-	}
+	]
+  }
+}
 ```
 
 Game names can contain information just as regular player names. So, consider the following:
 
 ```json
-	{
-	  "g": {
-		"mygamename": {
-		  "minimumversion": "1.2.3",
-		  "newestversion": "2.3.4",
-		  "newestrelease": "https://example.com/mygame.zip",
-		  "economy": {
-			"pricesheet": "https://example.com/prices.xml",
-			"itemsheet": "https://example.com/items.xml",
-			"deprecatedorobsoletedata": "https://example.com/deprecated.xml"
-		  }
-		}
+{
+  "g": {
+	"mygamename": {
+	  "minimumversion": "1.2.3",
+	  "newestversion": "2.3.4",
+	  "newestrelease": "https://example.com/mygame.zip",
+	  "economy": {
+		"pricesheet": "https://example.com/prices.xml",
+		"itemsheet": "https://example.com/items.xml",
+		"deprecatedorobsoletedata": "https://example.com/deprecated.xml"
 	  }
 	}
+  }
+}
 ```
 
 Inside your game you could then process that information and decide whether or not to force an update. You could also update the prices of items inside of your store or change the values associated with specific items. 
