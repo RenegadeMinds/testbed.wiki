@@ -65,8 +65,6 @@ Remember, that JSON is arbitrary and can hold any value that you wish, such as a
 
 For example, you may wish to send individual parameter changes inside of an array, or you may wish to send a list of URLs such as follows.
 
-Game names can contain information just as regular player names. So, consider the following:
-
 ```json
 {
   "cmd": {
