@@ -86,7 +86,7 @@ Once you have whatever data you've sent to yourself, you can then process that i
 
 For example, inside your game you could decide whether or not to force an update. You could also update the prices of items inside of your store or change the values associated with specific items. 
 
-While it may seem that this isn't truly decentralised, in one sense that's true because the game isn't entirely autonomous and relies on the developer to "feed & nurture" it for updates and the like. However, in a more practical sense, if we know the rules of the game, then this is certainly an acceptable method to keep games up-to-date and fresh with new content. 
+While it may seem that this isn't truly decentralised, in one sense that's true because the game isn't entirely autonomous and relies on the developer to "feed & nurture" it for updates and the like. However, in a more practical sense, if we know the rules of the game, then this is certainly an acceptable method to keep games fresh and up-to-date with new content. 
 
 
 
