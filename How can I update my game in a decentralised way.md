@@ -6,68 +6,89 @@ To update your game, you must be able to update your game's name, e.g. "g/mv", "
 
 Inside your game, you should have some update logic. e.g. "if the game version is lower than the minimum game version contained in the latest game name update, then display a mandatory update notice."
 
-Run the following command in xaya-cli:
+[libxayagame has this functionality already built in](https://github.com/xaya/xaya/blob/master/doc/xaya/games.md#games) through the `cmd` command that you receive inside of the `blockData` parameter in the various callbacks, e.g. the forward callback where you write game logic.
 
-    xaya-cli name_show g/tftr
+To use the `cmd` command inside of `blockData`, you simply send a `name_update` to the blockchain with arbitrary JSON that you determine similar to the following:
 
-It will return a result similar to this:
+```cli
+name_update "g/mygamename" "{\"cmd\":{\"type\":\"setparam\",\"name\":\"goldprice\",\"value\":\"100\"},\"other stuff\":\"this is all ignored for cmd\"}"
+```
+
+The JSON for that is:
 
 ```json
 {
-  "name": "g/tftr",
-  "name_encoding": "utf8",
-  "value": "{\"g\":{\"tftr\":[{\"o\":50,\"m\":{\"rid\":\"IAWFtULLBNjYhzjkV39ipg\",\"aid\":\"p/DonRinkula\",\"ab\":false}}]}}",
-  "value_encoding": "ascii",
-  "txid": "b1e2d82fb5b8a70bb499b0f48b2c4656c8004caedc732ace74d50b5dca6cc3eb",
-  "vout": 1,
-  "address": "CdPCK2yKsHiPTER4W6tthjmpJ8C8ifLJUz",
-  "height": 435477,
-  "ismine": false
+  "cmd":
+    {
+      "type": "setparam",
+      "name": "goldprice",
+      "value": 100
+    },
+  "other stuff": "ignored"
 }
 ```
 
-The name's value is:
-
+Inside of your forward callback with your game logic, you'll then receive a `cmd` with the JSON that you updated your game name with inside of the `blockData` parameter similar to the following. 
 
 ```json
 {
-  "g": {
-	"tftr": [
-	  {
-		"o": 50,
-		"m": {
-		  "rid": "IAWFtULLBNjYhzjkV39ipg",
-		  "aid": "p/DonRinkula",
-		  "ab": false
-		}
-	  }
-	]
-  }
+  "block": {
+	"hash": "dda7eccde4857742e5000bd66cf72154ce26c22876582654bc8b8d78dadbce8c",
+	"height": 558369,
+	"parent": "18f72c91c7b9223e9c7d0525216277e4016d748a2c81be4ba9d4a2b30eaed92d",
+	"rngseed": "b36747498ce183b9da32b3ab6e0d72f2a17aa06859c08cf1d1e91907cb09dddc",
+	"timestamp": 1549056526
+  },
+  "moves": [
+	{
+	  "move": {
+		"m": "Hello world!"
+	  },
+	  "name": "ALICE",
+	  "out": {
+		"CMBPmRos5QADg2T8kvkQhMaMV5WzpzfedR": 3443.7832612
+	  },
+	  "txid": "edd0d7a7662a1b5f8ded16e333f114eb5bea343a432e6c72dfdbdcfef6bf4d44"
+	}
+  ],
+  "reqtoken": "1fba0f4f9e76a65b1f09f3ea40a59af8",
+  "cmd":
+    {
+      "type": "setparam",
+      "name": "goldprice",
+      "value": 100
+    }
 }
 ```
+
+Remember, that JSON is arbitrary and can hold any value that you wish, such as an array of values or whatever best fits your needs.
+
+For example, you may wish to send individual parameter changes inside of an array, or you may wish to send a list of URLs such as follows.
 
 Game names can contain information just as regular player names. So, consider the following:
 
 ```json
 {
-  "g": {
-	"mygamename": {
-	  "minimumversion": "1.2.3",
-	  "newestversion": "2.3.4",
-	  "newestrelease": "https://example.com/mygame.zip",
-	  "economy": {
-		"pricesheet": "https://example.com/prices.xml",
-		"itemsheet": "https://example.com/items.xml",
-		"deprecatedorobsoletedata": "https://example.com/deprecated.xml"
-	  }
-	}
+  "cmd": {
+    "minimumversion": "1.2.3",
+    "newestversion": "2.3.4",
+    "newestrelease": "https://example.com/mygame.zip",
+    "economy": {
+    "pricesheet": "https://example.com/prices.xml",
+    "itemsheet": "https://example.com/items.xml",
+    "deprecatedorobsoletedata": "https://example.com/deprecated.xml"
+   }
   }
 }
 ```
 
-Inside your game you could then process that information and decide whether or not to force an update. You could also update the prices of items inside of your store or change the values associated with specific items. 
+You could also hard code those URL values inside of your game and instead publish hashes of the files. You'd download those files and hash them to verify that they are correct. 
 
-While it may seem that this isn't truly decentralised, in one way that's true, but in another way, if we know the rules of the game, then this is certainly an acceptable method to keep games up-to-date and fresh with new content. 
+Once you have whatever data you've sent to yourself, you can then process that inside of the game logic.
+
+For example, iInside your game you could decide whether or not to force an update. You could also update the prices of items inside of your store or change the values associated with specific items. 
+
+While it may seem that this isn't truly decentralised, in one sense that's true because the game isn't entirely autonomous and relies on the developer to "feed & nurture" it for updates and the like. However, in a more practical sense, if we know the rules of the game, then this is certainly an acceptable method to keep games up-to-date and fresh with new content. 
 
 
 
