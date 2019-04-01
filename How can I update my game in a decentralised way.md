@@ -80,7 +80,7 @@ For example, you may wish to send individual parameter changes inside of an arra
 }
 ```
 
-You could also hard code those URL values inside of your game and instead publish hashes of the files. You'd download those files and hash them to verify that they are correct. 
+You could also hard code those URL values inside of your game and instead publish hashes of the files. You would then download those files and hash them to verify that they are correct. 
 
 Once you have whatever data you've sent to yourself, you can then process that inside of the game logic.
 
