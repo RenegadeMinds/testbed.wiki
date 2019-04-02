@@ -50,6 +50,8 @@ The following diagram is analogous to the diagram above for a game server with t
 
 The XAYA "client" is a node that connects to the network via P2P and all nodes then relay information to each other. This happens incredibly fast and is near real time, just as the above network with a game server is near real time. 
 
+**NOTE:** Servers are generally on top of internet backbones and enjoy a speed advantage over P2P networks where additional node jumps may be required. Delays between fast servers at 10+ ms and P2P networks at 50~250 ms may be signficant in some games, but insignificant in other games. However, as the advantage/disadvantage applies equally to all players, the games are still fair. 
+
 This is how the server is replaced, i.e. with P2P nodes. 
 
 ### Another Way to See It
@@ -64,6 +66,10 @@ You can think of it this way:
 1. The GSP gets data from the database/blockchain, i.e. through the XAYA daemon.
 1. The GSP processes all game logic that would be done on either the server or the client and passes that to the front end. (The GSP runs on the client/node.)
 1. The front end displays the game state, or more simply, it just displays the game for people to play.
+
+You can visualise the role movement as shown in the following diagram.
+
+![Role movement for decentralisation](img/)
 
 ## TADA! Done.
 
