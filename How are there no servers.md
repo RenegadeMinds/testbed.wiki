@@ -69,7 +69,7 @@ You can think of it this way:
 
 You can visualise the role movement as shown in the following diagram.
 
-![Role movement for decentralisation](img/)
+![Role movement for decentralisation](img/role-transversal-of-servers-to-p2p.png)
 
 ## TADA! Done.
 
