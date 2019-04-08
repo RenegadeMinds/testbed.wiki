@@ -1,10 +1,17 @@
 # How can I update my game in a decentralised way?
 
-Once a blockchain game is running, it's effectively unstoppable. Updating game logic is a normal part of game development, otherwise games run the risk of becoming stagnant.
+Once a blockchain game is running, it's effectively unstoppable. However, updating game logic is a normal part of game development, otherwise games run the risk of becoming stagnant or boring.
 
 To update your game, you must be able to update your game's name, e.g. "g/mv", "g/helloworld", "g/tftr", etc. Your game's name can contain update information. 
 
-Inside your game, you should have some update logic. e.g. "if the game version is lower than the minimum game version contained in the latest game name update, then display a mandatory update notice."
+These updates have 2 distinct natures:
+
+1. Parameter updates that do not fundamentally change the game logic, such as item prices or item property values, e.g. the damage a special sword does, etc. 
+1. Hard forks where fundamental game logic is updated
+
+Here we are mainly considering the first nature where new items may be introduced, or item properties are updated. A common example of this kind of update is for balancing the game to ensure fair and fun gameplay. There are of course other update methods, and this is simply one convenient option for you to consider. 
+
+Inside your game, you should have some update logic. e.g. "if the game version is lower than the minimum game version contained in the latest game name update, then display an update notice," or "if there are new property values for items, use those going forward." 
 
 [libxayagame has this functionality already built in](https://github.com/xaya/xaya/blob/master/doc/xaya/games.md#games) through the `cmd` command that you receive inside of the `blockData` parameter in the various callbacks, e.g. the forward callback where you write game logic.
 
@@ -80,13 +87,30 @@ For example, you may wish to send individual parameter changes inside of an arra
 }
 ```
 
-You could also hard code those URL values inside of your game and instead publish hashes of the files. You would then download those files and hash them to verify that they are correct. 
+A better way to do that is to hard code the URLs into your game and in the JSON value publish a checksum or hash of the file, e.g. a SHA-256 hash. So, for example, the above may instead look similar to this:
+
+```json
+{
+  "cmd": {
+    "minimumversion": "1.2.3",
+    "newestversion": "2.3.4",
+    "newestrelease": "DEB00FD27B22B8DF141BAA66FF2DD748E6F2CBF8E0B4934E78E4809E6DF898D5",
+    "economy": {
+    "pricesheet": "AFA06B55D961084F66C8572E1BB6B661979446D8D671FE9C02B750488ADFF168",
+    "itemsheet": "8510B849BB22CD7B063B465DF80AAE0194D25DDAB68D3735896FD53057220987",
+    "deprecatedorobsoletedata": "653B267B9891D367C1659ADE0531B75EAF75806A1BEECF34DCDD9F8BC6ED4FA3"
+   }
+  }
+}
+```
+
+With those URLs hard coded inside of your gamem you could then download those files and hash them to verify that they are correct. 
 
 Once you have whatever data you've sent to yourself, you can then process that inside of the game logic.
 
 For example, inside your game you could decide whether or not to force an update. You could also update the prices of items inside of your store or change the values associated with specific items. 
 
-While it may seem that this isn't truly decentralised, in one sense that's true because the game isn't entirely autonomous and relies on the developer to "feed & nurture" it for updates and the like. However, in a more practical sense, if we know the rules of the game, then this is certainly an acceptable method to keep games fresh and up-to-date with new content. 
+While it may seem that this isn't truly decentralised (because you as the developer aren't really "decentralised"), in one sense that's true because the game isn't entirely autonomous and relies on you as the developer to "feed & nurture" it for updates and the like. However, in a more practical sense, if we know the rules of the game, then this is certainly an acceptable method to keep games fresh and up-to-date with new content so that games are still engaging and fun for people to play. 
 
 
 
