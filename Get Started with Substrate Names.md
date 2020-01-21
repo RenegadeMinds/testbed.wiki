@@ -143,4 +143,6 @@ The Events panel will update with the new event similar to as shown below.
 
 You can see in the `NameData` JSON that the name "My name" (encoded in hex) has a new owner, i.e. the address that you copied from charlie.
 
+# More Information
 
+For more information, see the [README.md document in the Xaya substrate-names GitHub repository](https://github.com/xaya/substrate-na).
