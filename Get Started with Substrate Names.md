@@ -32,14 +32,15 @@ Next, build and start the blockchain node.
 
     cd substrate-names/node
     cargo build --release
-    target/release/node purge-chain --dev
     target/release/node --dev
 
 The terminal will begin displaying blocks being produced. 
 
 ![Blocks are produced](img/Blocks-being-produced.png)
 
-To reset the blockchain, use the `purge-chain` command as above.
+To reset the blockchain, use the `purge-chain` command as shown below.
+
+    target/release/node purge-chain --dev
 
 ## Start the Front End
 
