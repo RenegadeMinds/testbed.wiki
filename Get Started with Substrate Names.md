@@ -44,14 +44,6 @@ The terminal will begin displaying blocks being produced.
 
 To reset the blockchain, use the `purge-chain` command as above.
 
-If you don't have `cargo` installed, you can install it as follows.
-
-    sudo apt-get install cargo
-
-If compiling fails, update your version of `rustc`. 
-
-    sudo apt-get install rustc
-
 ## Start the Front End
 
 Next, open up a new terminal and start the front end. 
