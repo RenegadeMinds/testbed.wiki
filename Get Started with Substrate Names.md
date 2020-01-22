@@ -1,6 +1,6 @@
 # Get Started with Substrate Names
 
-The [Xaya Substrate Names library](https://github.com/xaya/substrate-names) adds name functionality to [Substrate](https://substrate.dev/)-based blockchains.
+The [Xaya Substrate Names pallet](https://github.com/xaya/substrate-names) adds name functionality to [Substrate](https://substrate.dev/)-based blockchains.
 
 This tutorial uses Ubuntu Linux. 
 
@@ -8,27 +8,25 @@ This tutorial uses Ubuntu Linux.
 
 You must first get Substrate. To do that, follow the [Substrate "Set Up Your Computer" tutorial](https://substrate.dev/docs/en/next/tutorials/creating-your-first-substrate-chain/setup#prerequisites).
 
-In short, their tutorial instructs you to run the following commands:
+In short, run the following commands to setup your compter:
 
     curl https://getsubstrate.io -sSf | bash -s -- --fast
     source $HOME/.cargo/env
     sudo apt-get install node.js
-    sudo apt-get install yarn
-    git clone https://github.com/substrate-developer-hub/substrate-node-template
-    git clone https://github.com/substrate-developer-hub/substrate-front-end-template
+    curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | sudo apt-key add -
+    echo "deb https://dl.yarnpkg.com/debian/ stable main" | sudo tee /etc/apt/sources.list.d/yarn.list
+    sudo apt update && sudo apt install yarn
     rustup update nightly
     rustup update stable
     rustup target add wasm32-unknown-unknown --toolchain nightly
-    cd substrate-node-template/
-    cargo build --release
 
 Compiling Substrate can take some time. 
 
 ![Compiling Substrate](img/Compiling-Substrate.png)
 
-## Get Xaya Substrate Names Library
+## Get Xaya Substrate Names Pallet
 
-Open a terminal and clone the Xaya Substrate Names library.
+Open a terminal and clone the Xaya Substrate Names pallet.
 
     git clone https://github.com/xaya/substrate-names.git
 
