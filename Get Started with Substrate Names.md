@@ -20,6 +20,8 @@ In short, run the following commands to setup your compter:
     rustup update nightly
     rustup update stable
     rustup target add wasm32-unknown-unknown --toolchain nightly
+    sudo apt-get install cargo
+    sudo apt-get install rustc
 
 ## Get Xaya Substrate Names Pallet
 
