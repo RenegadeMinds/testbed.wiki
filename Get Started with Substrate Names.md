@@ -13,15 +13,12 @@ In short, run the following commands to setup your compter:
     sudo apt-get install curl
     curl https://getsubstrate.io -sSf | bash -s -- --fast
     source $HOME/.cargo/env
-    sudo apt-get install node.js
     curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | sudo apt-key add -
     echo "deb https://dl.yarnpkg.com/debian/ stable main" | sudo tee /etc/apt/sources.list.d/yarn.list
     sudo apt update && sudo apt install yarn
     rustup update nightly
     rustup update stable
     rustup target add wasm32-unknown-unknown --toolchain nightly
-    sudo apt-get install cargo
-    sudo apt-get install rustc
 
 ## Get Xaya Substrate Names Pallet
 
