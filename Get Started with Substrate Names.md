@@ -21,10 +21,6 @@ In short, run the following commands to setup your compter:
     rustup update stable
     rustup target add wasm32-unknown-unknown --toolchain nightly
 
-Compiling Substrate can take some time. 
-
-![Compiling Substrate](img/Compiling-Substrate.png)
-
 ## Get Xaya Substrate Names Pallet
 
 Open a terminal and clone the Xaya Substrate Names pallet.
