@@ -127,7 +127,7 @@ The Events panel will update with the new event similar to as shown below.
 
 You can see in the `NameData` JSON that the name "My name" (encoded in hex) has a new owner, i.e. the address that you copied from charlie.
 
-# Create a Name with no Value
+### Create a Name with no Value
 
 When you create a name using the `update` function, the value (input number 2) field is mandatory and cannot be empty.
 
