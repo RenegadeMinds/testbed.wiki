@@ -10,6 +10,7 @@ You must first get Substrate. To do that, follow the [Substrate "Set Up Your Com
 
 In short, run the following commands to setup your compter:
 
+    sudo apt-get install curl
     curl https://getsubstrate.io -sSf | bash -s -- --fast
     source $HOME/.cargo/env
     sudo apt-get install node.js
@@ -69,12 +70,6 @@ It will also open a browser window showing the front end.
 
 ![Substrate names front end](img/Substrate-names-front-end.png)
 
-If you get an error, [update your version of yarn](https://yarnpkg.com/lang/en/docs/install/#debian-stable).
-
-    curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | sudo apt-key add -
-    echo "deb https://dl.yarnpkg.com/debian/ stable main" | sudo tee /etc/apt/sources.list.d/yarn.list
-    sudo apt update && sudo apt install yarn
-
 Later you can start the front end without the `yarn install` command.
 
 ## Test Name Operations
@@ -104,9 +99,7 @@ You'll see some output in the Events panel to the right of the Extrinsics sectio
     Name: 0x4d79206e616d65
     Event when a name is newly created.
 
-The name and value are hex encoded. `0x4d79206e616d65` is "My name" in text and `0x536f6d652076616c7565` is "Some value" in text. 
-
-You can update an existing name using the same procedure above. 
+The name and value are hex encoded. `0x4d79206e616d65` is "My name" and `0x536f6d652076616c7565` is "Some value". 
 
 If you try to create a name that already exists, or update a name that you do not own, you will receive an error message in the Events panel similar to as follows:
 
@@ -114,6 +107,8 @@ If you try to create a name that already exists, or update a name that you do no
     system:ExtrinsicFailed:: (phase={"ApplyExtrinsic":1})-21
     DispatchError: Other, DispatchInfo: {"weight":10000,"class":"normal","paysFee":true}
     An extrinsic failed.
+
+Make sure that you have the proper account selected in the account selector drop down menu in the upper-right corner of the page. 
 
 If you do not have enough coins, you may receive an error message below the call button:
 
@@ -123,6 +118,7 @@ If you do not have enough coins, you may receive an error message below the call
 
 You can also transfer names to a new owner using their address. 
 
+1. Ensure that the ALICE account is selected in the account selector drop down menu in the upper-right corner of the page (or whichever account you used in "Create or Update a Name" above)
 1. At the top of the page, copy the address for "charlie"
 1. Under Extrinsics, select `name` in the first drop down menu
 1. Select `transfer` in the second drop down menu
@@ -140,6 +136,19 @@ The Events panel will update with the new event similar to as shown below.
     Event when a name is updated (or created).
 
 You can see in the `NameData` JSON that the name "My name" (encoded in hex) has a new owner, i.e. the address that you copied from charlie.
+
+# Create a Name with no Value
+
+When you create a name using the `update` function, the value (input number 2) field is mandatory and cannot be empty.
+
+If you wish to create a name with no initial value attached to it, you must instead use the `transfer` function. You can use the address for the same account when you do this. The Events panel will update similar to as follows:
+
+    X Blocks Ago
+    names:NameUpdated:: (phase={"ApplyExtrinsic":1})-26
+    Name: 0x4d7920666f75727468206e616d65, NameData: {"value":"0x","owner":"5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY","expiration":null}
+    Event when a name is updated (or created).
+
+Note that the value field in the JSON is "0x", so the value is empty. 
 
 # More Information
 
