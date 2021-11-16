@@ -1,5 +1,5 @@
-# LIBXAYAGAME BUILD SCRIPT
-# ========================
+# LIBXAYAGAME BUILD SCRIPT 
+# ======================== 
 # This script is the same as the tutorial. There is no 
 # error checking or anything fancy here.
 # Comment out or delete the "read -p..." lines to run

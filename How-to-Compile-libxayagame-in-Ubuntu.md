@@ -2,9 +2,9 @@
 
 This will help you to compile `libxayagame` in Ubuntu so you can use it in other tutorials and in your own games. 
 
-Most dependencies can simply be installed, but some you will need to build and install from source.
+Most dependencies can simply be installed, but some you will need to build and install from source. 
 
-You can optionally download the [install-libxayagame.sh](install-libxayagame.sh) script and run it. It runs the same commands as below, but will prompt you to continue at each new stage.
+You can optionally download the [install-libxayagame.sh](install-libxayagame.sh) script and run it. It runs the same commands as below, but will prompt you to continue at each new stage. 
 
 ## Prepare to Build and Install libxayagame
 
